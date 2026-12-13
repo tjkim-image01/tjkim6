@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TJKIM 포털 — 확장 사이트로 가는 입구 (기획안 029 샘플)</title>
+  <meta name="description" content="TJKIM COLLECTION(운영 ㈜티메카코리아)을 가운데 두고 소장품 검색과 확장 사이트 25곳으로 안내하는 포털형 회사 사이트 시안.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- C01 맨 위 띠 -->
+<div class="sample-banner">
+  <div class="wrap">
+    <span>기획안 029 샘플 — 데이터·사진은 시안용 · 확장 사이트 주소는 모두 제안</span>
+    <a href="../index.html">← 기획안 목록</a>
+  </div>
+</div>
+
+<!-- C02 머리글 -->
+<header class="site-header" id="top">
+  <div class="wrap head-row">
+    <a class="logo" href="#top" aria-label="TJKIM COLLECTION 포털 홈">
+      <span class="logo-mark" aria-hidden="true">TJ</span>
+      <span class="logo-text">
+        <strong>TJKIM COLLECTION</strong>
+        <small>Tmecca Korea, Inc. · Since 1998</small>
+      </span>
+    </a>
+
+    <div class="search" id="search">
+      <form class="search-box" role="search" id="searchForm" autocomplete="off">
+        <label class="sr-only" for="q">통합 검색 — 소장품과 확장 사이트</label>
+        <svg class="search-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="소장품 · 확장 사이트 통합 검색 (예: 하멜, 동해, 감정, 선물)"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" aria-describedby="searchHint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button type="submit" class="search-btn" data-en="Search">검색</button>
+      </form>
+      <div class="search-pop" id="searchPop" hidden>
+        <div id="searchList" role="listbox" aria-label="검색 결과"></div>
+        <p class="search-foot" id="searchHint">↑↓ 로 고르고 Enter · Esc 로 닫기 · 소장품은 사진 있는 1,870점 안에서 찾습니다</p>
+      </div>
+      <div class="sr-only" id="searchLive" aria-live="polite"></div>
+    </div>
+
+    <div class="head-tools">
+      <div class="lang-toggle" role="group" aria-label="언어 선택">
+        <button type="button" data-lang="ko" aria-pressed="true">KOR</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+      <a class="btn btn--navy btn--sm" href="#consult" data-en="Inquire">상담 신청</a>
+      <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="brand-bar" aria-label="주 메뉴">
+    <div class="wrap">
+      <ul class="nav" id="mainNav">
+        <li class="nav-portal"><a href="#board" data-en="All Sites">서비스 바로가기</a></li>
+        <li class="nav-portal"><a href="#guide" data-en="Find Your Way">목적별 길찾기</a></li>
+        <li class="nav-portal"><a href="#sitemap" data-en="Site Map">연결 구조</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li><a href="#about" data-en="About">회사소개</a></li>
+        <li><a href="#services" data-en="Services">사업분야</a></li>
+        <li><a href="#collection" data-en="Collection">소장 컬렉션</a></li>
+        <li><a href="#proposals" data-en="Clients">실적</a></li>
+        <li><a href="#press" data-en="Press">언론보도</a></li>
+        <li><a href="#consult" data-en="Contact">문의</a></li>
+      </ul>
+      <p class="bar-note"><b id="siteCount">25</b><span data-en="extension sites (proposed)">개 확장 사이트 · 주소는 제안</span></p>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap portal">
+
+    <!-- ===== 본문 왼쪽 ===== -->
+    <div class="col-main">
+
+      <!-- C03 첫 화면 + C04 숫자 띠 -->
+      <section class="panel hero" aria-labelledby="heroTitle">
+        <div class="hero-body">
+          <div class="hero-text">
+            <span class="kicker" data-en="Archival Heritage &amp; Institutional Supply">TJKIM COLLECTION · 운영 ㈜티메카코리아</span>
+            <h1 id="heroTitle" data-en="Original records of Korea, as the world saw it — trusted since 1998.">한국을 기록한 세계의 원본 자료, <br>25년 넘게 쌓아 온 신뢰</h1>
+            <p data-en="We source, authenticate and supply original antique maps, rare books and prints related to Korea for museums, libraries and universities.">16–19세기 서양 고지도·고서·판화 원본을 발굴하고 검증하여 박물관·도서관·대학·연구기관에 공급합니다.</p>
+            <div class="hero-actions">
+              <a class="btn btn--navy" href="#services" data-en="Our Services">사업분야 보기</a>
+              <a class="btn btn--line" href="#consult" data-catalog data-en="Request Catalogue">컬렉션 카탈로그 요청</a>
+            </div>
+          </div>
+          <figure class="hero-fig">
+            <img src="../assets/img/06-orbis-terrarum.jpg" alt="페트로 플란시오의 양반구 세계지도 (1594) 영인본" width="1024" height="723">
+            <figcaption>페트로 플란시오, 양반구 세계지도 (1594) · 영인본</figcaption>
+          </figure>
+        </div>
+        <dl class="stats" aria-label="주요 숫자">
+          <div><dt data-en="Founded in New Jersey">창립 (미국 뉴저지)</dt><dd>1998</dd></div>
+          <div><dt data-en="Items in collection">소장 자료</dt><dd><span id="statTotal">9,136</span><small>점</small></dd></div>
+          <div><dt data-en="Korea-related">한국 관련 자료</dt><dd><span id="statKorea">3,187</span><small>점</small></dd></div>
+          <div><dt data-en="Photographed">사진 정리</dt><dd><span id="statPhoto">6,245</span><small>점</small></dd></div>
+          <div><dt data-en="Korea Rep. (since 2009)">한국 대표 (2009~)</dt><dd>IMCoS</dd></div>
+        </dl>
+        <p class="note">2026.12 소장 목록(고지도·고서·판화·기타 4개 분류)과 사진 색인 집계 기준</p>
+      </section>
+
+      <!-- C17-① 서비스 바로가기 판 -->
+      <section class="panel" id="board" aria-labelledby="boardTitle">
+        <div class="panel-head">
+          <h2 id="boardTitle"><span data-en="Extension Sites">서비스 바로가기</span> <small id="boardCount"></small></h2>
+          <div class="seg" role="group" aria-label="보기 방식">
+            <button type="button" data-view="grid" aria-pressed="true">칸</button>
+            <button type="button" data-view="list" aria-pressed="false">목록</button>
+          </div>
+        </div>
+        <p class="panel-lead">TJKIM COLLECTION 이 운영할 확장 사이트입니다. 칸을 누르면 각 기획안 샘플로 갑니다. 칸 아래 이름은 <b>○○.tjkimcollection.com</b> 주소의 앞부분으로, 모두 <b class="tag-prop">제안</b> 이며 아직 열려 있지 않습니다.</p>
+        <ul class="tiles" id="tiles"></ul>
+      </section>
+
+      <!-- C17-② 목적별 길찾기 -->
+      <section class="panel" id="guide" aria-labelledby="guideTitle">
+        <div class="panel-head">
+          <h2 id="guideTitle" data-en="Find Your Way">목적별 길찾기</h2>
+          <span class="panel-sub">무엇을 하고 싶으세요?</span>
+        </div>
+        <div class="gtabs" role="tablist" aria-label="목적" id="guideTabs"></div>
+        <div id="guidePanels"></div>
+      </section>
+
+      <!-- C05 사업분야 + C06 절차 + C07 서류 -->
+      <section class="panel" id="services" aria-labelledby="svcTitle">
+        <div class="panel-head">
+          <h2 id="svcTitle" data-en="Services">사업분야 <small>회사가 직접 맡는 일</small></h2>
+          <a class="more" href="#consult">상담 신청 →</a>
+        </div>
+        <ul class="svc">
+          <li>
+            <span class="svc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <h3 data-en="Original Materials">원본 자료 판매</h3>
+            <p>16–19세기 서양 고지도, 고서, 판화, 고문서 가운데 한국과 관련된 원본을 선별해 공급합니다.</p>
+            <span class="svc-tag">고지도 · 고서 · 판화 · 고문서</span>
+          </li>
+          <li>
+            <span class="svc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
+            <h3 data-en="Institutional Supply">기관 납품·소장품 구축</h3>
+            <p>박물관·도서관·대학의 수집 방향에 맞춰 자료를 제안하고, 출처 기록과 감정서를 함께 제공합니다.</p>
+            <span class="svc-tag">Institutional Acquisition</span>
+          </li>
+          <li>
+            <span class="svc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+            <h3 data-en="Overseas Sourcing">해외 구매대행</h3>
+            <p>해외 경매와 고서점에서 대리 응찰·구매를 맡고, 학술 원서 구매도 대행합니다.</p>
+            <span class="svc-tag">Auction &amp; Book Sourcing</span>
+          </li>
+          <li>
+            <span class="svc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M8.5 11l1.8 1.8L14 9.2"/></svg></span>
+            <h3 data-en="Appraisal &amp; Exhibitions">감정·자문·전시 기획</h3>
+            <p>자료의 상태와 출처를 검토해 의견을 드리고, 고지도·고서 전시의 구성과 해설을 함께 기획합니다.</p>
+            <span class="svc-tag">Provenance &amp; Curation <a href="../004/index.html">→ 004</a> <a href="../011/index.html">→ 011</a></span>
+          </li>
+        </ul>
+
+        <h3 class="sub-h" id="process" data-en="Process">진행 절차 <small>모든 사업분야는 같은 다섯 단계로 진행합니다</small></h3>
+        <ol class="steps">
+          <li><b>상담</b><span>기관의 수집 목적·주제·예산 범위·일정을 듣습니다.</span></li>
+          <li><b>자료 제안</b><span>소장품과 해외 시장에서 맞는 자료를 골라 목록으로 제안합니다.</span></li>
+          <li><b>검증 서류</b><span>감정서·출처 기록·상태 보고서를 준비해 검토를 돕습니다.</span></li>
+          <li><b>계약·배송</b><span>기관 절차에 맞춰 계약하고, 포장·운송을 갖춰 전달합니다.</span></li>
+          <li><b>사후 관리</b><span>보존·전시·추가 수집에 관한 문의를 계속 지원합니다.</span></li>
+        </ol>
+        <ul class="docs" aria-label="제공 서류">
+          <li><b>감정서</b><span>제작자·연도·판본 등 자료의 진위에 대한 의견</span></li>
+          <li><b>출처 기록</b><span>구입 경로와 이전 소장 이력 (Provenance)</span></li>
+          <li><b>상태 보고서</b><span>종이·채색·제본 상태와 보존 처리 이력</span></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- ===== 오른쪽 패널 ===== -->
+    <aside class="col-side" aria-label="회사 안내 패널">
+
+      <section class="panel side-cta" aria-labelledby="ctaTitle">
+        <h2 id="ctaTitle">기관 담당자이신가요?</h2>
+        <p>박물관 · 도서관 · 대학 · 기업 담당자께는 회사가 직접 자료를 제안하고 감정서 · 출처 기록을 함께 드립니다.</p>
+        <a class="btn btn--navy btn--block" href="#consult" data-en="Request a Consultation">상담 신청</a>
+        <a class="btn btn--line btn--block" href="#consult" data-catalog data-en="Request Catalogue">컬렉션 카탈로그 요청</a>
+        <ul class="cta-links">
+          <li><a href="../013/index.html">기관 컬렉션 제안실</a></li>
+          <li><a href="../002/index.html">전문가 아카이브</a></li>
+        </ul>
+      </section>
+
+      <section class="panel pick" aria-labelledby="pickTitle">
+        <div class="panel-head">
+          <h2 id="pickTitle" data-en="Piece of the Day">오늘의 한 점</h2>
+          <span class="pick-nav">
+            <button type="button" id="pickPrev" aria-label="이전 한 점">‹</button>
+            <span id="pickPos" aria-live="polite">1 / 30</span>
+            <button type="button" id="pickNext" aria-label="다음 한 점">›</button>
+          </span>
+        </div>
+        <div id="pickBody"></div>
+      </section>
+
+      <section class="panel" id="about" aria-labelledby="aboutTitle">
+        <div class="panel-head"><h2 id="aboutTitle" data-en="About">회사 소개</h2></div>
+        <div class="about-text">
+          <p>1998년 미국 뉴저지에서 시작해 1999년 8월 서울에 ㈜티메카코리아를 설립했습니다. 해외 도서 공급으로 출발해 미국 공립학교 교과서를 국내에 처음 소개했고, 대학·연구소·국공립도서관에 자료를 공급해 왔습니다.</p>
+          <p>2009년부터 국제고지도수집가협회(IMCoS) 한국 대표를 맡고 있으며, 한국을 기록한 서양 고지도를 알리는 전시와 동해 표기 활동을 이어 왔습니다. 2026년, 그동안 모은 자료를 <strong>TJKIM COLLECTION</strong> 이라는 이름으로 기관에 소개합니다.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="history" aria-labelledby="histTitle">
+        <div class="panel-head"><h2 id="histTitle" data-en="History">연혁</h2><span class="panel-sub">1998–2026</span></div>
+        <ol class="hist">
+          <li><time>1998</time>뉴저지 창업 — 미국 뉴저지에서 Tmecca 시작</li>
+          <li><time>1999</time>㈜티메카코리아 설립 (8월, 서울) · 해외 도서 공급</li>
+          <li><time>2003</time>OECD·IMF·ADB 한국 딜러</li>
+          <li><time>2005</time>IDEA Group 한국 독점 딜러</li>
+          <li><time>2008</time>동해 병행표기 운동</li>
+          <li><time>2009</time>IMCoS 한국 대표 · findcorea.com 개설</li>
+          <li><time>2011</time>하버드대 동해 관련 고지도 전시</li>
+          <li><time>2012</time>동해 단독표기 지구본 전시 (교보문고)</li>
+          <li><time>2014</time>IMCoS 서울국제심포지엄 (국립중앙도서관)</li>
+          <li><time>2015</time>서울 인사동 전시장 개관</li>
+          <li class="now"><time>2026</time>TJKIM COLLECTION 출범</li>
+        </ol>
+        <p class="note">출처: tmecca.com 회사 소개 (2026 항목은 이번 기획에서 추가)</p>
+      </section>
+
+      <section class="panel" id="press" aria-labelledby="pressTitle">
+        <div class="panel-head"><h2 id="pressTitle" data-en="Press">언론보도</h2></div>
+        <ul class="plist">
+          <li><span>서울시도서관, 동해 표기 지구본 전시</span><time datetime="2014-04">2014.04</time></li>
+          <li><span>뉴욕도서관에 지구본 기증</span><time datetime="2012-01">2012.01</time></li>
+          <li><span>KBS, 독도 문구 보도</span><time datetime="2010-08">2010.08</time></li>
+        </ul>
+        <p class="note">출처: tmecca.com 언론 보도 게시판</p>
+      </section>
+
+      <section class="panel" id="news" aria-labelledby="newsTitle">
+        <div class="panel-head"><h2 id="newsTitle" data-en="News">새 소식</h2><span class="ex-badge">모두 예시</span></div>
+        <ul class="plist news">
+          <li><em>공지</em><span>확장 사이트 주소가 정해지면 이 자리에 안내합니다</span><time>예시</time></li>
+          <li><em>매장</em><span>연희동 매장 영업시간 공지 자리 (정할 것)</span><time>예시</time></li>
+          <li><em>경매</em><span>월간 경매 출품 목록 공개 알림 자리</span><time>예시</time></li>
+          <li><em>강의</em><span>수집인문학자 강의 새 회차 공개 알림 자리</span><time>예시</time></li>
+          <li><em>연재</em><span>한 점의 이야기 이번 주 글 알림 자리</span><time>예시</time></li>
+        </ul>
+        <p class="note">실제 소식이 아닙니다. 운영이 시작되면 실제 공지로 바꿉니다.</p>
+      </section>
+
+      <section class="panel" id="offices" aria-labelledby="offTitle">
+        <div class="panel-head"><h2 id="offTitle" data-en="Offices &amp; Store">오피스 · 매장</h2></div>
+        <ul class="offices">
+          <li><b>서울 Seoul</b><span class="otag">KOREA</span><p>㈜티메카코리아 · 국내 기관 상담</p></li>
+          <li><b>뉴저지 New Jersey</b><span class="otag">USA</span><p>Tmecca, Inc. · 1998년 창업 · 해외 거래</p></li>
+          <li class="store"><b>연희동 매장</b><span class="otag">STORE</span><p>서울 서대문구 증가로 12 연희우체국 2층 · 영업시간은 정할 것</p><a href="../021/index.html">매장 영상 보기 (021) →</a></li>
+        </ul>
+        <p class="note">전화 · 상세 주소는 실제 사이트에서 게재합니다 (시안에서는 생략).</p>
+      </section>
+
+    </aside>
+  </div>
+
+  <div class="wrap wide-row">
+    <!-- C10 대표 소장품 -->
+    <section class="panel" id="collection" aria-labelledby="colTitle">
+      <div class="panel-head">
+        <h2 id="colTitle" data-en="Featured Collection">대표 소장품</h2>
+        <a class="more" href="#consult" data-catalog data-en="Request full list →">전체 목록 열람 요청 →</a>
+      </div>
+      <p class="panel-lead">사진 정리가 끝난 소장품 가운데 1900년 이전·한국 관련 자료를 분야별로 골랐습니다. 카드를 누르면 자세히 볼 수 있습니다. <b>가격은 상담으로</b> 안내합니다.</p>
+      <div class="ctabs" role="tablist" aria-label="소장 분야" id="colTabs"></div>
+      <div id="colPanels"></div>
+      <p class="note">사진을 못 불러오면 품번 카드로 바뀝니다. “영인본 지도” 탭은 티메카 영인본입니다. 9,136점 전체 탐색은 <a href="../002/index.html">002 TJKIM ARCHIVE</a> 에서.</p>
+    </section>
+
+    <!-- C11 기관 제안 사례 -->
+    <section class="panel" id="proposals" aria-labelledby="propTitle">
+      <div class="panel-head">
+        <h2 id="propTitle"><span data-en="Proposal Sets">기관 제안 사례</span> <small class="warn">(예시 구성 — 실제 납품 실적 아님)</small></h2>
+        <a class="more" href="../013/index.html">013 기관 제안실 →</a>
+      </div>
+      <div class="sets" id="propSets"></div>
+    </section>
+
+    <section class="panel partners" id="partners" aria-labelledby="partTitle">
+      <div class="panel-head"><h2 id="partTitle" data-en="Institutions">함께한 기관</h2><span class="ex-badge">빈 자리</span></div>
+      <p class="panel-lead">납품·전시·기증 실적은 해당 기관의 공개 동의를 받은 뒤에만 이름을 게재합니다.</p>
+      <ul class="slots">
+        <li>기관명 (공개 동의 후 게재)</li><li>기관명 (공개 동의 후 게재)</li><li>기관명 (공개 동의 후 게재)</li>
+        <li>기관명 (공개 동의 후 게재)</li><li>기관명 (공개 동의 후 게재)</li><li>기관명 (공개 동의 후 게재)</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- C17-③ 연결 구조 -->
+  <section class="sitemap" id="sitemap" aria-labelledby="mapTitle">
+    <div class="wrap">
+      <div class="panel-head">
+        <h2 id="mapTitle" data-en="How the Sites Connect">연결 구조 <small>포털 → 확장 사이트 → 이어지는 길</small></h2>
+      </div>
+      <p class="panel-lead">포털은 방문자를 여섯 갈래로 보냅니다. 점선은 각 기획서에 적힌 “다음 사이트로 넘겨주기”입니다. 칸에 마우스를 올리거나 Tab 으로 초점을 주면 그 칸의 길만 진하게 보입니다.</p>
+      <div class="smap" id="smap">
+        <svg class="smap-svg" id="smapSvg" aria-hidden="true"></svg>
+        <div class="smap-hub" id="smapHub">
+          <b>TJKIM COLLECTION 포털</b>
+          <span>www.tjkimcollection.com <i class="tag-prop">제안</i></span>
+          <small>회사 · 기관 상담 · 통합 검색</small>
+        </div>
+        <div class="smap-cols" id="smapCols"></div>
+      </div>
+      <h3 class="sub-h" data-en="Hand-offs">이어지는 길 <small>한 사이트에서 끝나지 않는 일</small></h3>
+      <ol class="handoffs" id="handoffs"></ol>
+    </div>
+  </section>
+
+  <!-- C15 상담 신청 + C16 카탈로그 요청 -->
+  <section class="consult" id="consult" aria-labelledby="consultTitle">
+    <div class="wrap consult-grid">
+      <div class="consult-intro">
+        <h2 id="consultTitle" data-en="Request a Consultation">상담 신청</h2>
+        <p>기관명과 관심 분야를 남겨 주시면 담당자가 메일로 연락드립니다. 카탈로그가 필요하시면 관심 분야에서 “컬렉션 카탈로그 요청”을 고르세요.</p>
+        <ul>
+          <li>견적·계약은 기관 절차(공문·조달)에 맞춰 진행</li>
+          <li>감정서·출처 기록·상태 보고서 제공</li>
+          <li>한국어 / English 상담</li>
+        </ul>
+        <p class="consult-alt">개인 손님이신가요? <a href="#guide">목적별 길찾기</a>에서 맞는 확장 사이트를 찾아보세요.</p>
+      </div>
+      <div class="form-card">
+        <form id="consultForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="org"><span data-en="Institution">기관명</span><i>*</i></label>
+              <input id="org" name="org" type="text" placeholder="예: ○○대학교 도서관" autocomplete="organization" required>
+              <span class="err">기관명을 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="person"><span data-en="Contact person">담당자</span><i>*</i></label>
+              <input id="person" name="person" type="text" placeholder="성함 / 직함" autocomplete="name" required>
+              <span class="err">담당자 성함을 입력해 주세요.</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email"><span data-en="Email">이메일</span><i>*</i></label>
+              <input id="email" name="email" type="email" placeholder="name@institution.ac.kr" autocomplete="email" required>
+              <span class="err">올바른 이메일 주소를 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="phone"><span data-en="Phone">전화</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="선택" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="topic"><span data-en="Area of interest">관심 분야</span><i>*</i></label>
+            <select id="topic" name="topic" required>
+              <option value="">선택해 주세요</option>
+              <option value="buy">원본 구매</option>
+              <option value="inst">기관 납품</option>
+              <option value="sourcing">해외 구매대행</option>
+              <option value="appraisal">감정·자문</option>
+              <option value="exhibit">전시 기획</option>
+              <option value="catalog">컬렉션 카탈로그 요청</option>
+            </select>
+            <span class="err">관심 분야를 골라 주세요.</span>
+          </div>
+          <div class="field">
+            <label for="msg"><span data-en="Message">내용</span></label>
+            <textarea id="msg" name="msg" placeholder="수집 주제, 희망 일정, 필요한 서류 등을 적어 주세요."></textarea>
+          </div>
+          <div class="field field--check">
+            <label class="check"><input id="agree" name="agree" type="checkbox" required> <span>개인정보 수집·이용에 동의합니다 (상담 회신 목적)<i>*</i></span></label>
+            <span class="err">개인정보 수집·이용에 동의해 주세요.</span>
+          </div>
+          <div class="form-foot">
+            <small>시안이라 전송되지 않아요. 입력 내용은 어디에도 보내지 않습니다.</small>
+            <button class="btn btn--navy" type="submit" data-en="Submit">상담 신청하기</button>
+          </div>
+        </form>
+        <div class="confirm" id="confirmBox" role="status" aria-live="polite" tabindex="-1">
+          <h3>상담 신청이 접수되었습니다 <small>(시안)</small></h3>
+          <p>시안 화면이라 실제로 전송되지 않았습니다. 실제 사이트에서는 담당자가 메일로 연락드립니다.</p>
+          <dl id="confirmList"></dl>
+          <button class="btn btn--navy btn--sm" type="button" id="resetForm">새 신청 작성</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- C18 바닥글 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <strong>TJKIM COLLECTION</strong>
+        <p>운영 ㈜티메카코리아 / Tmecca, Inc. · Since 1998 · Seoul &amp; New Jersey</p>
+        <p class="biz">사업자 정보: 상호 · 대표 · 사업자등록번호 · 통신판매업 신고번호 (정할 것 — 시안에서는 비움)</p>
+      </div>
+      <div class="family">
+        <label for="familySel" data-en="Family sites">패밀리 사이트</label>
+        <div class="family-row">
+          <select id="familySel"></select>
+          <button type="button" class="btn btn--sm btn--brass" id="familyGo" data-en="Go">이동</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <nav aria-label="하단 메뉴">
+        <a href="#about">회사소개</a><a href="#services">사업분야</a><a href="#collection">소장 컬렉션</a><a href="#press">언론보도</a><a href="#consult">상담 신청</a>
+      </nav>
+      <div class="foot-tools">
+        <div class="lang-toggle lang-toggle--foot" role="group" aria-label="언어 선택 (바닥글)">
+          <button type="button" data-lang="ko" aria-pressed="true">KOR</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+        </div>
+        <a class="to-top" href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Tmecca, Inc. · 기획안 029 샘플 · 시안용 데이터</p>
+  </div>
+</footer>
+
+<!-- 소장품 상세 창 -->
+<dialog class="item-dlg" id="itemDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-inner" id="dlgBody"></div>
+</dialog>
+
+<script src="../assets/maps.js"></script>
+<script src="../assets/items-sample.js"></script>
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

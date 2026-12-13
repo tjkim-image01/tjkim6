@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM SHOP — 기획안 032 샘플 (그림 쇼핑몰형)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=navy1">
+</head>
+<body>
+
+<div class="proto">
+  <span>기획안 032 샘플 — 데이터·사진은 시안용 · 가격·순위·후기·판매 상태는 모두 예시</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="hd" id="hd">
+  <div class="hd-row wrap">
+    <button class="icon-btn only-m" id="menuOpen" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="logo" href="#/" aria-label="TJKIM SHOP 홈">TJKIM<span>SHOP</span></a>
+
+    <nav class="gnb only-d" id="gnb" aria-label="주요 메뉴">
+      <a href="#list?top=1" data-mega>베스트</a>
+      <a href="#list?cat=MAP" data-mega>옛 지도</a>
+      <a href="#list?cat=PRINT" data-mega>판화·포스터</a>
+      <a href="#list?cat=BOOK" data-mega>고서</a>
+      <a href="#list?cat=REPRO" data-mega>프린트·액자</a>
+      <a href="#list?cat=OBJECT" data-mega>오브제</a>
+      <a href="#home/themes" data-mega>테마</a>
+    </nav>
+
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">작품 검색</label>
+      <input id="q" type="search" placeholder="제목 · 제작자 · 품번" autocomplete="off">
+      <button type="submit" aria-label="검색">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </form>
+
+    <div class="hd-actions">
+      <button class="icon-btn" id="wishOpen" aria-label="찜 목록 열기">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span class="cnt" id="wishCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="cartOpen" aria-label="장바구니 열기">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cnt" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 메가메뉴 (데스크톱) — 한 가지 분류표: 종류 × 테마 -->
+  <div class="mega" id="mega" hidden>
+    <div class="wrap mega-grid" id="megaGrid"></div>
+  </div>
+</header>
+
+<!-- 모바일 메뉴 서랍 -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="side side-left" id="navDrawer" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="side-head">
+    <span class="logo">TJKIM<span>SHOP</span></span>
+    <button class="icon-btn" data-close-side aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="side-body" id="navDrawerBody"></div>
+</aside>
+
+<!-- 장바구니 · 찜 서랍 -->
+<aside class="side side-right" id="bag" aria-label="장바구니와 찜" aria-hidden="true">
+  <div class="side-head">
+    <div class="bag-tabs" role="tablist">
+      <button role="tab" data-bagtab="cart" aria-selected="true">장바구니 <span id="bagCartN">0</span></button>
+      <button role="tab" data-bagtab="wish" aria-selected="false">찜 <span id="bagWishN">0</span></button>
+    </div>
+    <button class="icon-btn" data-close-side aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="side-body" id="bagBody"></div>
+  <div class="bag-foot" id="bagFoot"></div>
+</aside>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <div class="logo">TJKIM<span>SHOP</span></div>
+      <p>옛 지도 · 판화 · 고서 원본과 복제 프린트를 공간별 · 주제별 · 가격대별로 고르는 그림 쇼핑몰 (기획안 032 시안).</p>
+      <p class="ft-note">작품 정보는 소장 목록 샘플(공개 열)에서 가져왔습니다. 가격은 가격대 등급(A~D)으로만 표시한 <b>예시</b>이고, 순위·판매 상태·후기도 예시입니다. 실제 결제·전송은 되지 않습니다.</p>
+    </div>
+    <div>
+      <h4>고객 안내</h4>
+      <ul>
+        <li>진품 반품: 받은 날부터 7일, 상태 그대로일 때 <em>(예시 · 정할 것)</em></li>
+        <li>복제 프린트는 상품명에 ‘복제’를 함께 표시</li>
+        <li>해외 배송: 국외 반출 제한 대상인지 확인 후 안내</li>
+      </ul>
+    </div>
+    <div>
+      <h4>함께 보는 기획안</h4>
+      <ul class="ft-links">
+        <li><a href="../005/">005 · 첫 번째 수집 (입문 상점)</a></li>
+        <li><a href="../009/">009 · 굿즈 숍</a></li>
+        <li><a href="../021/">021 · 매장</a></li>
+        <li><a href="../022/">022 · 선물 포장</a></li>
+        <li><a href="../003/">003 · 회사 사이트</a></li>
+        <li><a href="../index.html">기획안 목록</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ft-biz">
+    <dl>
+      <div><dt>상호</dt><dd>TJKIM COLLECTION</dd></div>
+      <div><dt>대표</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>사업자등록번호</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>통신판매업 신고</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>주소</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>고객센터</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>개인정보 관리 책임자</dt><dd class="tbd">정할 것</dd></div>
+    </dl>
+    <p>© TJKIM COLLECTION · 기획안 032 시안</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/maps.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

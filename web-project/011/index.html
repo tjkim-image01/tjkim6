@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감정 · 보존 상담소 — TJKIM COLLECTION · 기획안 011 샘플</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="proto-banner">
+  <span><b>기획안 011 샘플</b> — 데이터·사진·요금은 시안용, 폼은 아무것도 보내지 않아요</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-main">TJKIM COLLECTION</span>
+      <span class="logo-sub">감정 · 보존 상담소</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav">메뉴</button>
+    <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="#check">무엇일까?</a>
+      <a href="#photo">사진으로 먼저 보기</a>
+      <a href="#visit">방문 예약</a>
+      <a href="#price">요금</a>
+      <a href="#report">소견서 견본</a>
+      <a href="#proof">다뤄 온 것들</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───── 첫 화면 ───── -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">옛 지도 · 고서 · 판화 · 문서</p>
+        <h1>우리 집 옛 물건,<br><span>봐 주세요.</span></h1>
+        <p class="lead">다락에서 나온 지도, 할아버지 책장의 옛 책, 벽에 오래 걸린 판화. 25년 넘게 이런 물건을 사고, 살피고, 기록해 온 수집가가 같이 봐 드립니다. 무엇인지, 어떤 상태인지, 어떻게 두면 오래가는지.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#photo">사진으로 먼저 보기</a>
+          <a class="btn btn-ghost" href="#visit">방문 감정 예약</a>
+        </div>
+        <ul class="hero-facts" aria-label="상담소 소개">
+          <li><b class="mono">25<small>년+</small></b><span>옛 자료를 다뤄 온 시간</span></li>
+          <li><b class="mono" id="factTotal">9,136</b><span>직접 기록한 소장품</span></li>
+          <li><b class="mono">3<small>일</small></b><span>사진 답장 목표 (예시)</span></li>
+        </ul>
+      </div>
+      <figure class="bench" aria-label="돋보기로 살펴보는 소장품 사진">
+        <div class="bench-sheet" id="benchSheet"></div>
+        <div class="loupe" id="loupe" aria-hidden="true"><div class="loupe-img" id="loupeImg"></div></div>
+        <div class="tag-card" id="benchTag">
+          <span class="tag-hole" aria-hidden="true"></span>
+          <span class="tag-k">상태 기록</span>
+          <span class="tag-v" id="benchCond">—</span>
+        </div>
+        <figcaption id="benchCap">—</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───── 서비스 ───── -->
+  <section class="sec services" id="services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">01</p>
+        <h2 id="svcTitle">이런 걸 도와 드려요</h2>
+        <p>팔라고 권하지 않습니다. 먼저 무엇인지 알고, 잘 두는 법을 아는 것이 순서예요.</p>
+      </header>
+      <ol class="svc-list">
+        <li class="svc">
+          <span class="svc-ico" aria-hidden="true">①</span>
+          <h3>사진으로 먼저 보기</h3>
+          <p>사진 몇 장을 보내면 "더 볼 만한지"부터 짧게 답해 드려요. 들고 오기 전에 먼저.</p>
+          <p class="svc-meta"><span>온라인</span><span>3일 안 답장 (예시)</span></p>
+        </li>
+        <li class="svc">
+          <span class="svc-ico" aria-hidden="true">②</span>
+          <h3>방문 감정</h3>
+          <p>상담소에 실물을 가져오면 종이 · 인쇄 · 표기를 같이 보며 설명해 드려요. 필요하면 소견서를 씁니다.</p>
+          <p class="svc-meta"><span>예약제</span><span>1시간 · 5점까지 (예시)</span></p>
+        </li>
+        <li class="svc">
+          <span class="svc-ico" aria-hidden="true">③</span>
+          <h3>보존 · 수리 연결</h3>
+          <p>찢김 · 벌레 구멍 · 얼룩처럼 손을 대야 할 때, 직접 고치지 말고 전문 보존 처리실로 이어 드려요.</p>
+          <p class="svc-meta"><span>소개</span><span>처리는 전문가가</span></p>
+        </li>
+        <li class="svc">
+          <span class="svc-ico" aria-hidden="true">④</span>
+          <h3>중성지 액자 · 보관 조언</h3>
+          <p>산성 매트, 직사광선, 습기는 옛 종이의 적이에요. 액자 · 상자 · 보관 장소를 물건에 맞게 골라 드려요.</p>
+          <p class="svc-meta"><span>상담</span><span>액자 공방 연결</span></p>
+        </li>
+        <li class="svc">
+          <span class="svc-ico" aria-hidden="true">⑤</span>
+          <h3>보험 · 상속 목록 문서</h3>
+          <p>여러 점을 사진 · 크기 · 상태 · 참고 등급과 함께 표로 정리해 드려요. 가족이 나눌 때, 보험에 들 때.</p>
+          <p class="svc-meta"><span>문서</span><span>10점부터 (예시)</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───── 체크리스트 ───── -->
+  <section class="sec check" id="check" aria-labelledby="chkTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">02</p>
+        <h2 id="chkTitle">내 물건은 무엇일까?</h2>
+        <p>물건을 앞에 두고 아래 질문에 답해 보세요. 정답이 아니라 <b>가늠</b>이에요. 결과에 맞춰 사진 찍는 법을 알려 드려요.</p>
+      </header>
+
+      <div class="check-grid">
+        <form class="quiz" id="quiz" aria-describedby="quizHelp">
+          <p id="quizHelp" class="sr-only">질문마다 하나를 고르면 오른쪽 결과가 바로 바뀝니다.</p>
+          <div id="quizQs"></div>
+          <button type="reset" class="btn btn-text" id="quizReset">처음부터 다시</button>
+        </form>
+
+        <aside class="verdict" id="verdict" aria-live="polite">
+          <p class="verdict-k">가늠 결과</p>
+          <div id="verdictBody"></div>
+        </aside>
+      </div>
+
+      <div class="damage">
+        <h3>손상 자가 점검 <small>보이는 것에 모두 표시</small></h3>
+        <div class="damage-grid" id="damageGrid" role="group" aria-label="보이는 손상 고르기"></div>
+        <div class="damage-out" id="damageOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 사진 접수 ───── -->
+  <section class="sec photo" id="photo" aria-labelledby="phTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">03</p>
+        <h2 id="phTitle">사진으로 먼저 보기</h2>
+        <p>사진은 이 브라우저 안에서 <b>미리보기만</b> 돼요. 시안이라 어디로도 전송되지 않습니다.</p>
+      </header>
+
+      <form class="intake" id="intake" novalidate>
+        <div class="intake-shots">
+          <p class="field-k">이렇게 다섯 장이면 충분해요</p>
+          <ol class="shot-guide" id="shotGuide"></ol>
+          <label class="drop" id="drop">
+            <input type="file" id="photoInput" accept="image/*" multiple>
+            <span class="drop-big">사진 고르기</span>
+            <span class="drop-small">또는 여기에 끌어 놓기 · 최대 8장</span>
+          </label>
+          <ul class="previews" id="previews" aria-label="고른 사진 미리보기"></ul>
+          <p class="note-exif">휴대폰 사진에는 찍은 장소(위치정보)가 들어 있을 수 있어요. 실제 서비스에서는 받을 때 지웁니다 <span class="flag">확인 필요</span></p>
+        </div>
+
+        <div class="intake-fields">
+          <fieldset>
+            <legend class="field-k">어떤 물건인가요</legend>
+            <div class="chips" id="kindChips">
+              <label><input type="radio" name="kind" value="map"><span>지도</span></label>
+              <label><input type="radio" name="kind" value="book"><span>책</span></label>
+              <label><input type="radio" name="kind" value="print"><span>판화 · 그림</span></label>
+              <label><input type="radio" name="kind" value="doc"><span>문서 · 편지</span></label>
+              <label><input type="radio" name="kind" value="unknown" checked><span>모르겠어요</span></label>
+            </div>
+          </fieldset>
+
+          <div class="row2">
+            <label class="field"><span class="field-k">대략 크기</span>
+              <input type="text" name="size" placeholder="예: 가로 70 × 세로 40 cm" autocomplete="off"></label>
+            <label class="field"><span class="field-k">어떻게 갖게 되셨나요</span>
+              <select name="origin">
+                <option value="">고르기</option>
+                <option>물려받았어요</option>
+                <option>직접 샀어요</option>
+                <option>선물 받았어요</option>
+                <option>잘 모르겠어요</option>
+              </select></label>
+          </div>
+
+          <fieldset>
+            <legend class="field-k">궁금한 것 <small>여러 개 골라도 돼요</small></legend>
+            <div class="chips chips-multi">
+              <label><input type="checkbox" name="ask" value="what"><span>이게 무엇인지</span></label>
+              <label><input type="checkbox" name="ask" value="real"><span>진짜인지</span></label>
+              <label><input type="checkbox" name="ask" value="keep"><span>어떻게 보관할지</span></label>
+              <label><input type="checkbox" name="ask" value="frame"><span>액자를 바꾸고 싶어요</span></label>
+              <label><input type="checkbox" name="ask" value="list"><span>보험 · 상속 목록</span></label>
+              <label><input type="checkbox" name="ask" value="sell"><span>팔 생각도 있어요</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field"><span class="field-k">물건에 대해 아는 것</span>
+            <textarea name="story" rows="3" placeholder="예: 할머니 댁 다락에서 나왔어요. 뒷면에 한자 도장이 있어요."></textarea></label>
+
+          <div class="row2">
+            <label class="field"><span class="field-k">이름 <b class="req">*</b></span>
+              <input type="text" name="name" required autocomplete="name"></label>
+            <label class="field"><span class="field-k">연락처 (전화 또는 이메일) <b class="req">*</b></span>
+              <input type="text" name="contact" required autocomplete="email"></label>
+          </div>
+
+          <label class="agree"><input type="checkbox" name="agree" required>
+            <span>이름 · 연락처 · 사진을 답장에만 쓰고, 답장 뒤 30일 안에 지우는 데 동의해요. <span class="flag">확인 필요</span></span></label>
+
+          <div class="intake-foot">
+            <p class="fee-line">사진 확인 요금 <b class="mono" id="intakeFee">1만 원</b> <span class="ex">예시</span></p>
+            <button type="submit" class="btn btn-primary">접수증 미리 보기</button>
+          </div>
+          <p class="form-err" id="intakeErr" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="receipt" id="receipt" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <!-- ───── 방문 예약 ───── -->
+  <section class="sec visit" id="visit" aria-labelledby="vTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">04</p>
+        <h2 id="vTitle">방문 감정 예약</h2>
+        <p>실물을 직접 보는 시간이에요. 날짜와 시간을 고르면 예약 요약이 나와요. <b>시안이라 실제로 예약되지는 않아요.</b></p>
+      </header>
+
+      <div class="visit-grid">
+        <div class="cal" id="cal">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+            <p class="cal-title" id="calTitle" aria-live="polite">—</p>
+            <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-days" id="calDays" role="grid" aria-labelledby="calTitle"></div>
+          <p class="cal-legend"><span class="lg lg-open"></span>예약 가능 <span class="lg lg-few"></span>얼마 안 남음 <span class="lg lg-off"></span>쉬는 날 · 마감 <span class="ex">일정은 예시</span></p>
+        </div>
+
+        <div class="slots">
+          <p class="field-k" id="slotDate">날짜를 먼저 골라 주세요</p>
+          <div class="slot-list" id="slotList" role="group" aria-labelledby="slotDate"></div>
+
+          <fieldset class="vopts">
+            <legend class="field-k">어디서</legend>
+            <div class="chips">
+              <label><input type="radio" name="place" value="studio" checked><span>상담소로 가져갈게요</span></label>
+              <label><input type="radio" name="place" value="home"><span>집으로 와 주세요 (출장)</span></label>
+            </div>
+          </fieldset>
+          <label class="field count-field"><span class="field-k">몇 점인가요</span>
+            <span class="stepper">
+              <button type="button" id="cntMinus" aria-label="한 점 줄이기">−</button>
+              <output id="cntOut" class="mono">3</output>
+              <button type="button" id="cntPlus" aria-label="한 점 늘리기">+</button>
+            </span>
+          </label>
+          <div class="booking" id="booking" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 요금 ───── -->
+  <section class="sec price" id="price" aria-labelledby="prTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">05</p>
+        <h2 id="prTitle">요금 <span class="ex ex-lg">모두 예시</span></h2>
+        <p>아래 금액은 사업 구조를 보여 주기 위한 <b>예시</b>예요. 실제 요금은 정해지지 않았어요.</p>
+      </header>
+      <div class="tiers" id="tiers"></div>
+      <div class="estimator">
+        <label for="estRange" class="field-k">물건이 몇 점인가요? <b class="mono" id="estN">5</b>점</label>
+        <input type="range" id="estRange" min="1" max="40" value="5">
+        <ul class="est-out" id="estOut"></ul>
+        <p class="fine">위탁 판매(018)나 경매(010)로 이어지면 상담료 일부를 수수료에서 빼 드리는 방식도 검토 중 (예시).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 소견서 견본 ───── -->
+  <section class="sec report" id="report" aria-labelledby="rpTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">06</p>
+        <h2 id="rpTitle">감정 소견서는 이렇게 생겼어요</h2>
+        <p>TJ Kim 소장품 한 점으로 만든 <b>견본</b>이에요. 물건 정보와 상태 기록은 소장품 목록 그대로이고, 권고 문장 · 등급은 서식을 보여 주기 위한 예시예요.</p>
+      </header>
+      <article class="paper" id="paper" aria-label="감정 소견서 견본"></article>
+      <div class="paper-actions">
+        <button type="button" class="btn btn-ghost" id="printBtn">견본 인쇄해 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 다뤄 온 것들 ───── -->
+  <section class="sec proof" id="proof" aria-labelledby="pfTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">07</p>
+        <h2 id="pfTitle">이런 것들을 다뤄 왔어요</h2>
+        <p>옛 지도 · 고서 · 판화 · 문서 · 생활 유물. 한 점 한 점 크기와 상태를 적어 온 기록이 이 상담소의 바탕이에요.</p>
+      </header>
+      <ul class="counts" id="counts"></ul>
+      <div class="proof-tabs" role="tablist" aria-label="분류 고르기" id="proofTabs"></div>
+      <ul class="proof-grid" id="proofGrid"></ul>
+      <p class="fine">사진과 설명은 TJ Kim 소장품 목록에서 가져왔어요. 상태 기록이 있는 물건을 먼저 보여 줍니다.</p>
+    </div>
+  </section>
+
+  <!-- ───── 보관 상식 ───── -->
+  <section class="sec care" aria-labelledby="careTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">08</p>
+        <h2 id="careTitle">상담 전에, 집에서 할 수 있는 것</h2>
+      </header>
+      <div class="care-grid">
+        <div class="care-col care-do">
+          <h3>해도 좋아요</h3>
+          <ul>
+            <li>깨끗하고 마른 손으로, 양손으로 받쳐 들기</li>
+            <li>직사광선이 안 드는 서늘한 방에 눕혀 두기</li>
+            <li>중성지(무산성 종이)나 깨끗한 흰 종이 사이에 끼워 두기</li>
+            <li>책은 세워 두되 너무 빽빽하게 꽂지 않기</li>
+            <li>지금 모습 그대로 사진 찍어 두기</li>
+          </ul>
+        </div>
+        <div class="care-col care-dont">
+          <h3>하지 마세요</h3>
+          <ul>
+            <li>찢어진 곳에 셀로판테이프 붙이기</li>
+            <li>물티슈 · 지우개로 얼룩 지우기</li>
+            <li>다리미로 접힌 곳 펴기</li>
+            <li>비닐봉지에 꽉 싸서 습한 곳에 두기</li>
+            <li>오래된 액자를 혼자 뜯기 (뒤에 붙은 종이도 정보예요)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 다음 길 ───── -->
+  <section class="sec next" aria-labelledby="nxTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no mono">09</p>
+        <h2 id="nxTitle">감정 다음에는</h2>
+        <p>대부분은 "잘 보관하기"로 끝나요. 그래도 다른 길이 필요하다면.</p>
+      </header>
+      <div class="next-grid">
+        <a class="next-card next-main" href="../018/index.html">
+          <span class="next-k">팔고 싶다면</span>
+          <b>위탁 판매 장터 <span class="mono">018</span></b>
+          <span>감정을 마친 물건을 맡기면 검수 · 사진 · 설명을 붙여 대신 팔아 드려요.</span>
+          <span class="next-go">018 기획안 보기 →</span>
+        </a>
+        <a class="next-card" href="../010/index.html">
+          <span class="next-k">시장에 값을 물어보고 싶다면</span>
+          <b>월간 경매 <span class="mono">010</span></b>
+          <span>가격을 정하기 어려운 물건은 경매로.</span>
+          <span class="next-go">010 보기 →</span>
+        </a>
+        <a class="next-card" href="../004/index.html">
+          <span class="next-k">보여 주고 싶다면</span>
+          <b>대여 · 전시 <span class="mono">004</span></b>
+          <span>잘 보존된 물건은 벽 위에서 이야기가 돼요.</span>
+          <span class="next-go">004 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 묻는 것 + 법 메모 ───── -->
+  <section class="sec faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <div>
+        <header class="sec-head">
+          <p class="sec-no mono">10</p>
+          <h2 id="faqTitle">자주 묻는 것</h2>
+        </header>
+        <details>
+          <summary>감정을 받으면 얼마에 팔 수 있는지 알 수 있나요?</summary>
+          <p>소견서에는 숫자 대신 "시장 참고 등급"을 적어요. 감정은 <b>전문가의 의견</b>이고, 그 값에 팔리거나 사 준다는 약속이 아니에요.</p>
+        </details>
+        <details>
+          <summary>진짜인지 가짜인지 확실히 말해 주나요?</summary>
+          <p>사진만으로는 확실히 말하기 어려워요. 실물을 보고, 본 범위 안에서 판단 근거와 함께 의견을 적습니다. 더 확인이 필요하면 그렇게 적어요.</p>
+        </details>
+        <details>
+          <summary>감정한 물건을 TJ Kim 이 사 가기도 하나요?</summary>
+          <p>감정한 사람이 사는 쪽이 되면 공정하지 않아요. 상담소에서는 사지 않고, 팔기를 원하면 위탁(018)으로만 안내하는 원칙을 검토 중이에요.</p>
+        </details>
+        <details>
+          <summary>물건을 맡겨야 하나요?</summary>
+          <p>방문 감정은 그 자리에서 보고 돌려드려요. 소견서 작성에 시간이 필요하면 사진을 더 찍어 두고 물건은 가져가세요.</p>
+        </details>
+      </div>
+      <aside class="legal" aria-labelledby="legalTitle">
+        <h3 id="legalTitle">만들기 전에 확인할 것 <span class="flag">확인 필요</span></h3>
+        <ul>
+          <li><b>감정은 의견입니다.</b> 시장 가격 · 매입가 보증이 아니라는 문구와 책임 범위를 소견서 · 약관에 넣기.</li>
+          <li><b>유료 감정 규정</b> — 미술품 감정업 신고(미술진흥법), 옛 자료 매매 관련 규정이 이 서비스에 해당하는지 전문가 확인.</li>
+          <li><b>개인정보</b> — 이름 · 연락처 · 사진(집 안 · 위치정보) 수집 동의, 보관 기간, 파기 방법. 상속 목록의 가족 정보.</li>
+          <li><b>맡긴 물건</b> — 보관 중 파손 · 분실 책임, 보험.</li>
+          <li><b>사업 · 세금</b> — 사업자 업종, 부가세, 결제 수단.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="logo-main">TJKIM COLLECTION</p>
+      <p>감정 · 보존 상담소 — 옛 지도 · 고서 · 판화 · 문서</p>
+    </div>
+    <p class="footer-note">이 페이지는 <b>기획안 011 샘플</b>입니다. 요금 · 일정 · 등급 · 답장 기간은 모두 예시이며, 사진 접수와 예약은 이 브라우저 안에서만 동작하고 어디로도 전송되지 않습니다. 소장품 정보는 TJ Kim 소장품 목록의 공개 열만 썼습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

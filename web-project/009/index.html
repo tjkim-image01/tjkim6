@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM COLLECTION · Print Shop — 기획안 009 샘플</title>
+<meta name="description" content="소장 옛 지도·판화로 만든 복제 아트프린트, 액자, 문구, 달력, 퍼즐 (기획안 009 샘플)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-bar">
+  <span>기획안 009 샘플 — 사진·가격은 시안용</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="처음으로">
+      <span class="brand-name">TJKIM COLLECTION</span>
+      <span class="brand-sub">Print Shop</span>
+    </a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="#shop">상품</a>
+      <a href="#paper">문구·달력·퍼즐</a>
+      <a href="#wall">벽 미리보기</a>
+      <a href="#gift">선물</a>
+      <a href="#b2b">기관 주문</a>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="장바구니 열기">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.1a1.6 1.6 0 0 1-1.6 1.4H8.2a1.6 1.6 0 0 1-1.6-1.4L5.5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span class="cart-label">장바구니</span>
+      <span class="cart-count" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO : CSS 거실 벽 연출 -->
+  <section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="hs-wall"></div>
+      <div class="hs-light"></div>
+      <div class="hs-frames" id="heroFrames"></div>
+      <div class="hs-floor"></div>
+      <div class="hs-bench">
+        <div class="hs-bench-top"></div>
+        <div class="hs-bench-legs"><i></i><i></i></div>
+        <div class="hs-books"><i></i><i></i><i></i></div>
+        <div class="hs-vase"><span class="stem s1"></span><span class="stem s2"></span><span class="stem s3"></span><b></b></div>
+        <div class="hs-bowl"></div>
+      </div>
+      <div class="hs-plant"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">ART PRINTS · STATIONERY · OBJECTS</p>
+      <h1>300년 된 지도를<br>우리 집에</h1>
+      <p class="lead">진품은 못 사도, 옛 지도는 걸 수 있습니다. TJKIM COLLECTION 소장 옛 지도·판화를 고품질 <b>복제 아트프린트</b>와 생활 굿즈로 만들었습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-navy" href="#shop">프린트 고르기</a>
+        <a class="btn btn-line" href="#wall">우리 집 벽에 걸어 보기</a>
+      </div>
+      <p class="hero-caption" id="heroCaption"></p>
+    </div>
+  </section>
+
+  <!-- 컬렉션 띠 -->
+  <section class="strip" aria-label="컬렉션">
+    <div class="wrap strip-inner" id="collectionStrip"></div>
+  </section>
+
+  <!-- 복제품 안내 -->
+  <section class="notice wrap">
+    <div class="notice-card">
+      <span class="notice-tag">복제품(아트프린트) 상점</span>
+      <p>이곳의 모든 상품은 <b>저작권이 끝난 옛 지도·판화를 다시 찍은 복제품</b>입니다. 상품마다 “이 그림의 원본” 카드가 붙어 있고, 원본은 TJKIM COLLECTION 이 소장하고 있습니다. 진품 옛 지도를 찾으신다면 <a href="../005/index.html">진품 입문 상점(기획안 005)</a>으로 가세요.</p>
+    </div>
+  </section>
+
+  <!-- 목록 -->
+  <section class="shop wrap" id="shop">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">SHOP</p>
+        <h2>프린트 · 액자 · 굿즈</h2>
+      </div>
+      <p class="sec-note">가격은 모두 <b>예시</b>입니다. 프린트는 주문을 받은 뒤 찍어 보내는 주문형 제작으로 기획했습니다.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="f-group" data-key="type">
+        <span class="f-label">종류</span>
+        <div class="chips"></div>
+      </div>
+      <div class="f-group" data-key="size">
+        <span class="f-label">크기</span>
+        <div class="chips"></div>
+      </div>
+      <div class="f-group" data-key="price">
+        <span class="f-label">가격대</span>
+        <div class="chips"></div>
+      </div>
+      <div class="f-group" data-key="tone">
+        <span class="f-label">색감</span>
+        <div class="chips"></div>
+      </div>
+    </div>
+    <div class="result-bar">
+      <p id="resultCount"></p>
+      <div class="result-right">
+        <span class="active-coll" id="activeColl" hidden></span>
+        <label class="sort">정렬
+          <select id="sortSel">
+            <option value="rec">추천순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+            <option value="old">오래된 원본순</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-row"><button class="btn btn-line" id="moreBtn" type="button">더 보기</button></div>
+  </section>
+
+  <!-- 문구 · 달력 · 퍼즐 -->
+  <section class="paper" id="paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">PAPER &amp; PLAY</p>
+          <h2>지도 한 장이 문구가 되기까지</h2>
+        </div>
+        <p class="sec-note">지도의 바다 · 장식 · 제목 부분을 확대해 엽서와 포장지로, 한국 관련 지도 12점은 달력으로 만들었습니다.</p>
+      </div>
+      <div class="paper-grid">
+        <article class="pp-card pp-post">
+          <div class="pp-visual" id="postFan"></div>
+          <div class="pp-body">
+            <span class="badge">복제품 · 문구</span>
+            <h3>옛 지도 부분 엽서 8장</h3>
+            <p>한 장의 지도에서 바다의 배, 바람을 부는 얼굴, 제목 장식만 잘라 엽서로. <span class="muted">(지도 부분 확대)</span></p>
+            <div class="pp-foot"><b data-price-of="post-sea"></b><button class="btn btn-sm btn-navy" data-open="post-sea" type="button">자세히</button></div>
+          </div>
+        </article>
+        <article class="pp-card pp-cal">
+          <div class="pp-visual">
+            <div class="cal-mini" id="calMini"></div>
+          </div>
+          <div class="pp-body">
+            <span class="badge">복제품 · 달력</span>
+            <h3>“열두 달의 코레아” 2027</h3>
+            <p>조선왕국전도부터 도성도까지, 한국이 그려진 옛 지도 12점이 한 달에 한 장씩.</p>
+            <div class="pp-foot"><b data-price-of="cal-wall"></b><button class="btn btn-sm btn-navy" data-open="cal-wall" type="button">달력 넘겨 보기</button></div>
+          </div>
+        </article>
+        <article class="pp-card pp-puzzle">
+          <div class="pp-visual">
+            <div class="puzzle-box" id="puzzleBox"></div>
+          </div>
+          <div class="pp-body">
+            <span class="badge">복제품 · 퍼즐</span>
+            <h3>1000조각 “조선왕국전도 1735”</h3>
+            <p>당빌의 조선왕국전도를 1000조각으로. 맞추다 보면 지명이 하나씩 눈에 들어옵니다.</p>
+            <div class="pp-foot"><b data-price-of="puzzle-1735"></b><button class="btn btn-sm btn-navy" data-open="puzzle-1735" type="button">자세히</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 벽 미리보기 -->
+  <section class="wall-sec wrap" id="wall">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">TRY ON YOUR WALL</p>
+        <h2>벽 미리보기</h2>
+      </div>
+      <p class="sec-note">지도를 고르고, 벽 색과 액자를 바꿔 보세요. 크기에 맞춰 소파 위에 걸린 모습이 바로 바뀝니다.</p>
+    </div>
+    <div class="wall-layout">
+      <div class="room" id="homeRoom"></div>
+      <div class="wall-panel">
+        <p class="wp-label">지도</p>
+        <div class="wp-thumbs" id="wallThumbs"></div>
+        <div id="homeRoomControls"></div>
+        <div class="wp-price">
+          <span>이 구성 예시 가격</span>
+          <b id="homeRoomPrice"></b>
+        </div>
+        <div class="wp-actions">
+          <button class="btn btn-navy" id="homeRoomAdd" type="button">장바구니 담기</button>
+          <button class="btn btn-line" id="homeRoomOpen" type="button">상품 자세히</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 선물 -->
+  <section class="gift" id="gift">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">GIFTS</p>
+          <h2>상황별 선물</h2>
+        </div>
+        <p class="sec-note">엽서 세트와 달력을 함께 사면 두 상품 10% 묶음 할인 (예시).</p>
+      </div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </div>
+  </section>
+
+  <!-- 해 본 일 -->
+  <section class="story wrap">
+    <div class="story-inner">
+      <div class="story-num">
+        <b>2010</b>
+        <span>동해·독도 관련 서양 고지도로 만든 문구, 뉴욕 국제선물용품전시회 출품</span>
+      </div>
+      <div class="story-num">
+        <b>16종</b>
+        <span>tmecca 에서 팔아 온 영인본 지도 — 이 상점의 첫 프린트 라인</span>
+      </div>
+      <div class="story-text">
+        <p class="eyebrow">WHY PRINTS</p>
+        <h2>이미 해 본 일입니다</h2>
+        <p>tmecca 는 옛 지도로 문구를 만들어 해외 전시에 내놓았고, 영인본 지도를 꾸준히 팔아 왔습니다. 저작권이 끝난 옛 지도·판화는 한 번 고해상으로 찍으면 계속 찍어 낼 수 있습니다. 진품이 수십만 원부터라면, 프린트와 엽서는 누구나 살 수 있는 첫걸음입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기관 주문 -->
+  <section class="b2b" id="b2b">
+    <div class="wrap b2b-inner">
+      <div class="b2b-copy">
+        <p class="eyebrow">FOR MUSEUMS &amp; COMPANIES</p>
+        <h2>기관 주문 · 대량 견적</h2>
+        <p>박물관 숍 납품용 기념품 세트(엽서 + 책갈피 + 스티커), 기업 기념품, 행사 답례품을 수량과 납기에 맞춰 만듭니다.</p>
+        <ul class="b2b-points">
+          <li><b>박물관 숍</b> 기념품 세트 도매 · 기관 이름 띠지</li>
+          <li><b>기업 기념품</b> 액자 프린트 · 달력 · 포장지</li>
+          <li><b>외국 손님 선물</b> “Korea on old maps” 영어 안내 카드</li>
+        </ul>
+        <div class="souvenir" id="souvenirSet"></div>
+      </div>
+      <form class="b2b-form" id="b2bForm" novalidate>
+        <div class="form-row two">
+          <label>기관 · 회사 이름<input name="org" required placeholder="예: ○○박물관 뮤지엄숍"></label>
+          <label>담당자<input name="name" required placeholder="이름"></label>
+        </div>
+        <label>연락처 · 이메일<input name="contact" required placeholder="010-0000-0000 또는 메일 주소"></label>
+        <label>상품
+          <select name="product" id="b2bProduct"></select>
+        </label>
+        <div class="form-row two">
+          <label>수량<input name="qty" type="number" min="50" step="10" value="300" required></label>
+          <label>납기 (받을 날짜)<input name="due" type="date" required></label>
+        </div>
+        <label>요청 사항<textarea name="memo" rows="3" placeholder="기관 로고 띠지, 포장 방식, 원하는 지도 등"></textarea></label>
+        <div class="b2b-est" id="b2bEst"></div>
+        <button class="btn btn-terra btn-block" type="submit">견적 요청 보내기</button>
+        <p class="form-note">샘플 화면입니다. 실제로 전송되지 않습니다.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="brand-name">TJKIM COLLECTION · Print Shop</p>
+      <p class="muted">수집가 TJ Kim (tmecca) 소장 옛 지도·판화의 복제 아트프린트와 굿즈. 모든 상품은 복제품이며 원본은 판매하지 않습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../001/index.html">소장품 둘러보기 (001)</a>
+      <a href="../005/index.html">진품 입문 상점 (005)</a>
+      <a href="00.기획서.md">기획서 009</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 상품 상세 -->
+<div class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="sheet-backdrop" data-close-detail></div>
+  <div class="sheet-panel">
+    <button class="x-btn" type="button" data-close-detail aria-label="닫기">×</button>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- 장바구니 -->
+<div class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="장바구니" hidden>
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head">
+      <h3 id="cartTitle">장바구니</h3>
+      <button class="x-btn" type="button" data-close-cart aria-label="닫기">×</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/maps.js"></script>
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

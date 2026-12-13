@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수집인문학자 강의 · 책 — 기획안 025</title>
+<style>
+  :root { --ink:#2A1A14; --red:#7C3A2D; --paper:#F4EEE3; --line:#D9CDB8; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif; color:var(--ink); background:var(--paper); display:flex; flex-direction:column; }
+  .banner { background:var(--ink); color:#F4EEE3; font-size:13px; padding:7px 16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .banner a { color:#F2B8A8; }
+  header { display:flex; align-items:center; gap:16px; padding:12px 18px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-family:'Noto Serif KR',serif; font-size:19px; margin:0; }
+  header h1 small { font-family:var(--mono); font-size:11px; color:var(--red); display:block; letter-spacing:.08em; }
+  .modes { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .modes button, .modes a { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 12px; border-radius:999px; cursor:pointer; text-decoration:none; }
+  .modes button[aria-pressed="true"] { background:var(--red); border-color:var(--red); color:#fff; }
+  .modes button:disabled { opacity:.45; cursor:not-allowed; }
+  .status { font-size:12.5px; padding:8px 18px; background:#fff8ec; border-bottom:1px solid var(--line); }
+  .status code { font-family:var(--mono); background:#efe6d4; padding:1px 5px; border-radius:4px; }
+  .status b { color:var(--red); }
+  main { flex:1; min-height:0; display:flex; }
+  iframe { flex:1; width:100%; border:0; background:#fff; }
+  .shots { display:none; flex:1; overflow:auto; padding:20px; gap:16px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); align-content:start; }
+  .shots.on { display:grid; }
+  .shots figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .shots img { width:100%; height:320px; object-fit:cover; object-position:top; display:block; }
+  .shots figcaption { font-size:13px; padding:8px 10px; }
+</style>
+</head>
+<body>
+<div class="banner">기획안 025 — tjkim4 『수집인문학자』 강의 사이트를 이 묶음에 연결한 화면 <a href="../index.html">← 기획안 목록</a> <a href="00.기획서.md">기획서</a></div>
+<header>
+  <h1><small>025 · COLLECTING HUMANITIES</small>수집인문학자 강의 · 책</h1>
+  <div class="modes" role="group" aria-label="보기 고르기">
+    <button type="button" id="mLocal" aria-pressed="false">로컬 (편집 모드)</button>
+    <button type="button" id="mPublic" aria-pressed="false">검토용 공개본</button>
+    <button type="button" id="mShots" aria-pressed="false">화면 갈무리</button>
+    <a id="openNew" href="#" target="_blank" rel="noopener">새 창으로 ↗</a>
+  </div>
+</header>
+<div class="status" id="status" role="status">로컬 서버를 찾는 중…</div>
+<main>
+  <iframe id="frame" title="수집인문학 강의 사이트" hidden></iframe>
+  <div class="shots" id="shots">
+    <figure><img src="design/sample-desktop.png" alt="첫 화면" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+    <figure><img src="design/curriculum-desktop.png" alt="커리큘럼" loading="lazy"><figcaption>커리큘럼 29강</figcaption></figure>
+    <figure><img src="design/lecture-desktop.png" alt="강의 화면" loading="lazy"><figcaption>강의 화면 (소장품 도판)</figcaption></figure>
+    <figure><img src="design/item-desktop.png" alt="소장품 화면" loading="lazy"><figcaption>소장품 하나</figcaption></figure>
+    <figure><img src="design/sample-mobile.png" alt="휴대폰 첫 화면" loading="lazy"><figcaption>휴대폰</figcaption></figure>
+  </div>
+</main>
+<script>
+(function () {
+  var LOCAL = 'http://127.0.0.1:5431/';
+  var PUBLIC = 'https://tjkim-image01.github.io/collecting-humanities/';
+  var frame = document.getElementById('frame'), shots = document.getElementById('shots');
+  var status = document.getElementById('status'), openNew = document.getElementById('openNew');
+  var btn = { local: document.getElementById('mLocal'), pub: document.getElementById('mPublic'), shots: document.getElementById('mShots') };
+  var localUp = false;
+
+  function show(mode) {
+    Object.keys(btn).forEach(function (k) { btn[k].setAttribute('aria-pressed', String(k === mode)); });
+    if (mode === 'shots') { frame.hidden = true; shots.classList.add('on'); openNew.href = 'design/sample-desktop.png'; }
+    else {
+      var url = mode === 'local' ? LOCAL : PUBLIC;
+      shots.classList.remove('on'); frame.hidden = false;
+      if (frame.getAttribute('src') !== url) frame.src = url;
+      openNew.href = url;
+    }
+    status.innerHTML = mode === 'local'
+      ? '<b>로컬 서버</b>에 연결됐어요. 강의 화면에서 <b>편집 모드</b>를 켜면 그 자리에서 고치고 원본에 저장돼요. 오른쪽 대화창 글도 저장돼요.'
+      : mode === 'pub'
+      ? '<b>검토용 공개본</b>을 보고 있어요 (보기만). 편집하려면 tjkim4 폴더에서 <code>npm run site</code> 또는 「두 사이트 열기.command」를 실행한 뒤 <b>로컬</b>을 누르세요.'
+      : '저장해 둔 화면 갈무리예요 (tjkim4 design/shots, 2026-11-29).';
+    try { localStorage.setItem('tj025.mode', mode); } catch (e) {}
+  }
+
+  btn.local.onclick = function () { if (localUp) show('local'); };
+  btn.pub.onclick = function () { show('pub'); };
+  btn.shots.onclick = function () { show('shots'); };
+
+  // 로컬 서버가 켜져 있는지 확인 (응답 내용은 읽지 않음)
+  var done = false;
+  function decide(up) {
+    if (done) return; done = true; localUp = up;
+    btn.local.disabled = !up;
+    btn.local.title = up ? '' : '로컬 서버가 꺼져 있어요 (npm run site)';
+    var saved = null; try { saved = localStorage.getItem('tj025.mode'); } catch (e) {}
+    show(up && saved !== 'pub' && saved !== 'shots' ? 'local' : (saved === 'shots' ? 'shots' : 'pub'));
+  }
+  setTimeout(function () { decide(false); }, 1500);
+  try {
+    fetch(LOCAL, { mode: 'no-cors', cache: 'no-store' }).then(function () { decide(true); }, function () { decide(false); });
+  } catch (e) { decide(false); }
+})();
+</script>
+</body>
+</html>

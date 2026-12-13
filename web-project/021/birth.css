@@ -1,0 +1,219 @@
+/* 005의 타임캡슐. 매장 사진과 해설, 예약 양식에는 적용하지 않는다. */
+#birth,#birthDetail{
+  --cream:var(--paper-l);
+  --brown:var(--ink);
+  --brown-2:var(--ink2);
+  --muted:var(--mute);
+  --accent:var(--walnut);
+  --accent-soft:#E7EBF3;
+  --secondary:var(--walnut-l);
+  --secondary-soft:var(--paper);
+  --shadow:0 2px 6px rgba(14,22,38,.05),0 10px 28px rgba(14,22,38,.07);
+  --radius:12px;
+  color:var(--brown);line-height:1.6
+}
+#birth{background:var(--paper-l);padding:clamp(42px,5vw,76px) 0}
+:is(#birth,#birthDetail) :is(h2,h3){font:700 1em/1.3 var(--serif);margin:0;letter-spacing:-.01em}
+#birth .eyebrow{display:inline;margin:0}
+#birth .eyebrow::before{display:none}
+#birth .sub{color:var(--brown-2);margin:6px 0 0}
+#birth .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--secondary);font-weight:700}
+:is(#birth,#birthDetail) .price-note{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin:0}
+/* finder */
+#birth .finder{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:44px}
+#birth .finder-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#birth .finder h2{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
+#birth .year-box{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 8px 18px;background:var(--cream)}
+#birth .year-box>label{font-size:13px;color:var(--brown-2);margin-right:6px;white-space:nowrap}
+#birth .year-box input{width:3.6em;min-width:0;font-family:var(--serif);font-weight:700;font-size:40px;color:var(--accent);border:0;background:transparent;text-align:center;padding:0;-moz-appearance:textfield}
+#birth .year-box input::-webkit-outer-spin-button,#birth .year-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#birth .year-box input:focus{outline:none}
+#birth .year-box:focus-within{border-color:var(--accent)}
+#birth .year-step{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:22px;line-height:1;color:var(--brown-2)}
+#birth .year-step:enabled:hover{border-color:var(--accent);color:var(--accent)}
+#birth .slider-zone{margin:34px 0 10px;position:relative}
+#birth .histo{display:flex;align-items:flex-end;gap:2px;height:44px;padding:0 9px}
+#birth .histo i{flex:1;background:#EBDCC8;border-radius:2px 2px 0 0;min-height:2px;transition:background .2s}
+#birth .histo i.on{background:var(--accent)}
+#birth .histo i.ab{background:#c9b799}
+#birth .histo i.ab.on{background:var(--accent)}
+#birth input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:linear-gradient(to right,var(--secondary) 0 var(--p,75%),var(--paper-d) var(--p,75%) 100%);margin:6px 0 0;cursor:pointer}
+#birth input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 2px 8px rgba(14,22,38,.3)}
+#birth input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 2px 8px rgba(14,22,38,.3)}
+#birth .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+#birth .finder-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
+#birth .finder-note{margin:0;font-size:15px;color:var(--brown-2)}
+#birth .finder-note b{color:var(--brown);font-family:var(--serif)}
+#birth .finder-note .near{color:var(--accent);font-weight:700}
+
+/* cards */
+#birth .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#birth .card{width:100%;min-width:0;font:inherit;color:inherit;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s, box-shadow .2s;border:1px solid #F4E7D8;text-align:left;padding:0}
+#birth .card:hover{transform:translateY(-4px);box-shadow:0 4px 10px rgba(14,22,38,.06),0 18px 36px rgba(14,22,38,.12)}
+#birth .card:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+#birth .finder-grid .card{background:#fcf8f0}
+#birth .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+:is(#birth,#birthDetail) .card-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+:is(#birth,#birthDetail) .chip-cat{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)}
+:is(#birth,#birthDetail) .chip-year{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F3E6D6;color:var(--brown-2)}
+:is(#birth,#birthDetail) .chip-near{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+:is(#birth,#birthDetail) .chip-kor{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #E5D3BF;color:var(--brown-2)}
+#birth .card h3{font-size:17px;line-height:1.38;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+#birth .card .maker{font-size:13px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#birth .card .blurb{font-size:14px;color:var(--brown-2);margin:2px 0 0}
+#birth .card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+:is(#birth,#birthDetail) .price{font-weight:700;font-size:16px}
+:is(#birth,#birthDetail) .price small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+#birth .more{font-size:13px;color:var(--secondary);font-weight:700;white-space:nowrap}
+
+/* object art (typographic placeholder) */
+:is(#birth,#birthDetail) .art{position:relative;aspect-ratio:4/3;overflow:hidden;background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.6),transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(150,100,50,.16),transparent 55%);
+}
+:is(#birth,#birthDetail) .art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(120,80,40,.14);pointer-events:none}
+:is(#birth,#birthDetail) .art .sheet{position:absolute;inset:14% 18%;border:1px solid rgba(14,22,38,.18);background:rgba(255,252,245,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;box-shadow:2px 3px 0 rgba(14,22,38,.06)}
+:is(#birth,#birthDetail) .art .icon{width:42px;height:42px;color:rgba(14,22,38,.55)}
+:is(#birth,#birthDetail) .art .label{font-family:var(--serif);font-style:italic;font-size:12px;color:rgba(14,22,38,.62);line-height:1.3;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+:is(#birth,#birthDetail) .art .no{position:absolute;left:10px;bottom:8px;font:10px/1 ui-monospace,Menlo,monospace;color:rgba(14,22,38,.45);letter-spacing:.04em}
+:is(#birth,#birthDetail) .art .stamp{position:absolute;top:10px;right:10px;width:62px;height:62px;border-radius:50%;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);box-shadow:0 0 0 3px rgba(255,255,255,.75),0 0 0 4px rgba(187,40,94,.55),0 4px 10px rgba(187,40,94,.35);z-index:2}
+:is(#birth,#birthDetail) .art .stamp b{font-family:var(--serif);font-size:17px;line-height:1}
+:is(#birth,#birthDetail) .art .stamp small{font-size:8px;letter-spacing:.18em;opacity:.9;margin-top:2px}
+:is(#birth,#birthDetail) .art .stamp.nodate b{font-size:12px}
+:is(#birth,#birthDetail) .art.MAP{background-color:#E6EBDD}
+:is(#birth,#birthDetail) .art.MAP .sheet{background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(19,41,75,.12) 17px 18px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(19,41,75,.12) 17px 18px)}
+:is(#birth,#birthDetail) .art.BOOK{background-color:#F2E1CB}
+:is(#birth,#birthDetail) .art.BOOK .sheet{inset:12% 26%;border-left:8px solid rgba(122,92,46,.55);border-radius:2px 6px 6px 2px;background:rgba(255,250,240,.7)}
+:is(#birth,#birthDetail) .art.PRINT{background-color:#F8E0D2}
+:is(#birth,#birthDetail) .art.PRINT .sheet{inset:12% 24%;outline:6px solid rgba(255,255,255,.8);outline-offset:-14px;background:rgba(255,250,240,.7)}
+:is(#birth,#birthDetail) .art.OBJECT{background-color:#E8E2DA}
+:is(#birth,#birthDetail) .art.OBJECT .sheet{inset:16% 26%;border-radius:50% 50% 14px 14px/36% 36% 14px 14px;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.8),rgba(255,250,240,.45))}
+
+#birth .year-step:disabled{cursor:default;opacity:.38}
+#birth .card-foot{flex-wrap:wrap}
+#birth .finder-head>div:first-child{flex:1 1 420px}
+#birth .histo{padding-inline:11px}
+#birth input[type=range]{display:block}
+#birth .ticks{margin-top:16px}
+
+/* modal */
+#birthDetail{border:0;border-radius:18px;padding:0;max-width:960px;width:calc(100% - 32px);max-height:calc(100vh - 48px);background:var(--cream);color:var(--brown);box-shadow:0 30px 80px rgba(14,22,38,.35)}
+#birthDetail::backdrop{background:rgba(14,22,38,.55);backdrop-filter:blur(2px)}
+#birthDetail .modal-close:focus{outline:none}
+#birthDetail .modal-close:focus-visible{outline:2px solid var(--secondary)}
+#birthDetail .modal-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);z-index:3}
+#birthDetail .modal-body{display:grid;grid-template-columns:1fr 1.15fr;gap:0}
+#birthDetail .m-left{padding:28px;background:var(--paper);display:flex;flex-direction:column;gap:20px}
+#birthDetail .m-right{padding:32px 32px 28px;display:flex;flex-direction:column;gap:16px}
+#birthDetail .m-right h2{font-size:24px;padding-right:36px;word-break:keep-all;overflow-wrap:anywhere}
+#birthDetail .m-maker{color:var(--brown-2);margin:-8px 0 0;font-size:14px}
+#birthDetail .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px;background:#fff;border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+#birthDetail .spec dt{color:var(--muted)}
+#birthDetail .spec dd{margin:0;overflow-wrap:anywhere}
+#birthDetail .story{background:#fff;border-radius:12px;border:1px solid var(--line);padding:18px 20px;position:relative}
+#birthDetail .story h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#birthDetail .story h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#birthDetail .story ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#birthDetail .story li{font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+#birthDetail .story li b{color:var(--secondary);white-space:nowrap;font-size:13px}
+#birthDetail .story .auto{font-size:11px;color:var(--muted);margin:10px 0 0}
+#birthDetail .m-price{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#birthDetail .m-price .price{font-size:24px;font-family:var(--serif)}
+/* ---------- photos ---------- */
+:is(#birth,#birthDetail) .art img.birth-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:transparent;transition:opacity .35s}
+:is(#birth,#birthDetail) .art img.birth-photo.is-missing,:is(#birth,#birthDetail) .art.no-photo img.birth-photo{display:none}
+:is(#birth,#birthDetail) .art.has-photo:not(.no-photo)::after{box-shadow:inset 0 0 0 1px rgba(14,22,38,.06)}
+:is(#birth,#birthDetail) .art .stamp{z-index:3}
+:is(#birth,#birthDetail) .art .cat-ov{position:absolute;left:10px;top:10px;z-index:3;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--secondary);box-shadow:0 1px 4px rgba(14,22,38,.15)}
+#birth .card .card-meta .chip-cat{display:none}
+#birthDetail .birth-gallery{display:flex;flex-direction:column;gap:10px}
+#birthDetail .birth-gallery .art{border-radius:10px;aspect-ratio:4/3}
+#birthDetail .birth-gallery .art img.birth-photo{object-fit:contain;background:var(--paper-d)}
+#birthDetail .birth-gallery .art .stamp{width:80px;height:80px;top:14px;right:14px}
+#birthDetail .birth-gallery .art .stamp b{font-size:22px}
+#birthDetail .birth-gallery .art .icon{width:60px;height:60px}
+#birthDetail .birth-gallery .art .label{font-size:14px;-webkit-line-clamp:3}
+#birthDetail .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+#birthDetail .thumbs.all-missing{display:none}
+#birthDetail .thumb{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--paper);box-shadow:0 1px 4px rgba(14,22,38,.12)}
+#birthDetail .thumb.on{border-color:var(--accent)}
+#birthDetail .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+#birthDetail .thumb img.is-missing{display:none}
+#birthDetail .thumb span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:16px;color:var(--brown-2)}
+#birthDetail .g-note{margin:0;font-size:12px;color:var(--muted)}
+#birthDetail .birth-gallery .art.no-photo ~ .g-note,#birthDetail .birth-gallery .thumbs.all-missing ~ .g-note{display:none}
+#birth .card .art.has-photo:not(.no-photo) .stamp{width:52px;height:52px;top:8px;right:8px}
+#birth .card .art.has-photo:not(.no-photo) .stamp b{font-size:14px}
+#birth .card .art.has-photo:not(.no-photo) .stamp small{font-size:7px}
+
+#birthDetail{overscroll-behavior:contain}
+#birthDetail .modal-close{z-index:4}
+#birthDetail .m-left,#birthDetail .m-right{min-width:0}
+#birthDetail .store-hint{font-size:14px;margin:0;color:var(--ink2)}
+#birthDetail .store-hint strong{display:block;font:600 16px var(--mono);margin-top:6px}
+#birthDetail .story li{grid-template-columns:auto minmax(0,1fr)}
+@media (max-width:1060px){
+  #birth .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #birth .finder{padding:28px}
+}
+@media (max-width:860px){
+  #birthDetail .modal-body{grid-template-columns:minmax(0,1fr)}
+  #birthDetail .m-left{padding:20px 48px 20px 20px}
+  #birthDetail .m-right{padding:20px}
+  #birthDetail .birth-gallery .art{max-height:44vh}
+}
+@media (max-width:560px){
+  #birth .wrap{padding:0 16px}
+  #birth .finder{padding:22px 16px;border-radius:16px}
+  #birth .year-box{width:100%;justify-content:space-between}
+  #birth .year-box input{font-size:34px}
+  #birth .histo{height:32px;gap:1px}
+  #birth .card-grid{grid-template-columns:1fr;gap:14px}
+  #birth .card{display:grid;grid-template-columns:118px 1fr}
+  #birth .card .art{aspect-ratio:auto;height:100%;min-height:150px}
+  #birth .card .art .sheet{inset:14% 14%}
+  #birth .card .art .label,#birth .card .art .no{display:none}
+  #birth .card .art .stamp{width:46px;height:46px;top:6px;right:6px}
+  #birth .card .art .stamp b{font-size:13px}
+  #birth .card .art .stamp small{display:none}
+  #birth .card .art .icon{width:30px;height:30px}
+  #birth .card-body{padding:12px 14px 14px}
+  #birth .card h3{font-size:15px}
+  #birth .ticks span:nth-child(2),#birth .ticks span:nth-child(3){display:none}
+  #birth .card .art .cat-ov{display:none}
+  #birth .card .card-meta .chip-cat{display:inline-block}
+  #birthDetail .m-left,#birthDetail .m-right{padding:20px 16px}
+  #birthDetail .m-right h2{font-size:20px}
+  #birthDetail .birth-gallery .art .stamp{width:56px;height:56px;top:auto;bottom:10px;right:10px}
+  #birthDetail .birth-gallery .art .stamp b{font-size:15px}
+
+  #birth .finder h2{font-size:clamp(20px,5.95vw,26px)}
+  #birth .finder-head{gap:16px}
+  #birth .finder-head .sub{font-size:14px}
+  #birth .year-box{padding:8px;gap:3px}
+  #birth .year-box label{margin:0}
+  #birth .year-box input{width:3em}
+  #birth .year-step{width:40px;height:40px}
+  #birth .card{grid-template-columns:34% minmax(0,1fr)}
+  #birth .card-body{padding:12px}
+  #birth .card-foot{gap:2px 6px}
+  #birth .card .art.has-photo:not(.no-photo) .stamp{width:42px;height:42px}
+  #birth .blurb{font-size:13px}
+  #birth .price{font-size:14px}
+  #birth .more{font-size:12px}
+  #birthDetail{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+  #birthDetail .story li{grid-template-columns:1fr;gap:2px}
+  #birthDetail .birth-gallery .art{aspect-ratio:4/3}
+}
+@media (max-width:360px){
+  #birth .wrap{padding-inline:10px}
+  #birth .finder{padding-inline:12px}
+  #birth .year-box input{font-size:28px}
+  #birth .card .card-body{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  #birth .card:hover{transform:none}
+  #birth .histo i{transition:none}
+}

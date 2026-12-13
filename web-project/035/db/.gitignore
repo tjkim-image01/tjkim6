@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+state/
+설정.json
+client_secret*.json
+*.key.json
+service-account*.json

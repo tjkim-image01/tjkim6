@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>026 promo render</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700;900&display=block" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--teal:#0E7C86;--teal2:#3FD0D6;--night:#081A1E;--paper:#EFE6D4;--amber:#F2A541;--ink:#1d2326}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:var(--night);font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;color:var(--paper)}
+.layer{position:absolute;inset:0}
+.mono{font-family:'IBM Plex Mono',monospace}
+.serif{font-family:'Noto Serif KR',serif}
+#bg{background:radial-gradient(120% 90% at 50% 40%,#0f3a40 0%,#0a2328 45%,#050f12 100%)}
+#grain{opacity:.08;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 1px,transparent 1px 4px);mix-blend-mode:overlay;pointer-events:none}
+/* map */
+#mapWrap{position:absolute;left:50%;top:50%;width:0;height:0;perspective:2400px}
+#fold{position:absolute;transform-style:preserve-3d}
+.pnl{position:absolute;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-repeat:no-repeat}
+.face.back{background:#e6dac0 linear-gradient(135deg,#efe5cf,#d9caa9)}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#3a2f22;text-align:center;border:10px double rgba(80,60,30,.35)}
+.cover b{font-family:"Noto Serif KR",serif;font-size:58px;letter-spacing:.12em;font-weight:900}
+.cover span{font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.08em}
+#routeSvg{position:absolute;left:0;top:0;overflow:visible}
+#shadow{position:absolute;background:rgba(0,0,0,.55);filter:blur(30px);border-radius:20px}
+/* text */
+.headline{position:absolute;left:0;right:0;text-align:center;word-break:keep-all;font-family:'Noto Serif KR',serif;font-weight:700;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.headline em{font-style:normal;color:var(--amber)}
+.kicker{font-family:'IBM Plex Mono',monospace;color:var(--teal2);letter-spacing:.2em;font-size:22px;text-transform:uppercase}
+/* street */
+#street{position:absolute;inset:0}
+#hud{position:absolute;inset:0;pointer-events:none}
+.br{position:absolute;width:80px;height:80px;border:3px solid rgba(63,208,214,.85)}
+.br.tl{border-right:0;border-bottom:0}.br.tr{border-left:0;border-bottom:0}.br.bl{border-right:0;border-top:0}.br.brr{border-left:0;border-top:0}
+.chip{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.06em;color:#cff6f7;background:rgba(6,30,34,.62);border:1.5px solid rgba(63,208,214,.7);padding:10px 16px;border-radius:4px;white-space:nowrap}
+.chip.amber{color:#ffe6bd;border-color:rgba(242,165,65,.85);background:rgba(40,22,4,.6)}
+.chip.warn{color:#fff;border-color:#f2a541;background:rgba(120,60,0,.72)}
+#stamps{display:flex;gap:10px;align-items:center}
+#stamps i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(242,165,65,.8)}
+#stamps i.on{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+#mini{position:absolute;width:300px;height:220px;border:2px solid rgba(63,208,214,.7);background:#0b2a2f;overflow:hidden;border-radius:4px}
+#mini .mimg{position:absolute;background-size:cover;filter:saturate(.7) brightness(.9)}
+#mini .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(242,165,65,.35),0 0 18px var(--amber)}
+#mini .lab{position:absolute;left:8px;bottom:6px;font-size:15px}
+#glasses{position:absolute;inset:0;pointer-events:none}
+/* cards */
+.card{position:absolute;width:560px;background:var(--paper);color:var(--ink);border-radius:6px;padding:18px 18px 20px;box-shadow:0 0 0 2px rgba(63,208,214,.9),0 0 60px rgba(63,208,214,.45),0 30px 60px rgba(0,0,0,.6);transform-origin:50% 60%}
+.card .ph{width:100%;height:330px;background:#1b1b1b;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:3px}
+.card .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:19px;color:#4b5a5c}
+.card .meta b{font-size:40px;color:#b8650f;font-weight:600}
+.card h3{font-family:'Noto Serif KR',serif;font-size:31px;line-height:1.3;margin-top:6px;font-weight:700}
+.card p{font-size:20px;color:#55605f;margin-top:6px}
+.card .stamp{position:absolute;right:-34px;top:-38px;width:132px;height:132px;border-radius:50%;border:5px solid #c4561b;color:#c4561b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:34px;background:rgba(255,236,205,.85);transform:rotate(-12deg)}
+.card .stamp small{font-size:14px;letter-spacing:.1em}
+.card .scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#3fd0d6,transparent);box-shadow:0 0 20px #3fd0d6}
+#link{position:absolute;inset:0;overflow:visible}
+/* stamp book */
+#book{position:absolute;background:#efe6d4;color:var(--ink);border-radius:10px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#book .slots{display:grid;gap:34px}
+#book .slot{position:relative;aspect-ratio:1;border-radius:50%;border:4px dashed rgba(14,124,134,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'IBM Plex Mono',monospace;color:rgba(14,124,134,.7);font-size:40px}
+#book .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+#book .slot.on{border:6px solid #c4561b}
+#book .slot.shop{border:5px solid var(--teal);color:var(--teal);font-family:Pretendard,sans-serif;font-size:26px;font-weight:700;text-align:center;line-height:1.3;background:rgba(14,124,134,.08)}
+#book h4{font-family:'Noto Serif KR',serif;font-weight:700}
+/* shop */
+#shopImg{position:absolute;inset:0;background-size:cover;background-position:center}
+#shopShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,15,18,.35) 0%,rgba(5,15,18,.3) 38%,rgba(5,15,18,.86) 62%,rgba(5,15,18,.95) 100%)}
+.tiny{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:17px;color:rgba(239,230,212,.7);letter-spacing:.04em}
+#endHud line{stroke:#3fd0d6}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bg"></div>
+
+  <!-- S1 map -->
+  <div class="layer" id="mapScene">
+    <div id="mapWrap"><div id="shadow"></div><div id="fold"></div></div>
+    <div class="headline" id="h1"></div>
+    <div class="tiny" id="mapCap"></div>
+  </div>
+
+  <!-- S3 street -->
+  <div class="layer" id="streetScene">
+    <canvas id="street"></canvas>
+    <svg id="link"></svg>
+    <div id="cards"></div>
+    <canvas id="glasses"></canvas>
+    <div id="hud"></div>
+    <div class="headline" id="h2"></div>
+  </div>
+
+  <!-- S4 stamp book -->
+  <div class="layer" id="bookScene"><div id="book"></div><div class="headline" id="h3"></div></div>
+
+  <!-- S5 shop -->
+  <div class="layer" id="shopScene"><div id="shopImg"></div><div id="shopShade"></div><div class="headline" id="h4"></div><div id="shopCard"></div></div>
+
+  <!-- S6 end -->
+  <div class="layer" id="endScene"><svg id="endHud" class="layer"></svg><div class="headline" id="h5"></div></div>
+
+  <div class="layer" id="grain"></div>
+  <div class="tiny" id="brand">TJKIM COLLECTION · 026</div>
+  <div class="layer" id="fade" style="background:#000"></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1920), H = +(Q.get('h') || 1080), V = H > W;
+const DUR = 54;
+const IMG = id => 'https://lh3.googleusercontent.com/d/' + id + '=w1600';
+const DATA = {
+  map: { no: 'AMKC240404035', title: '경성시가도', year: '1928', maker: '조선총독부', img: '1Jx9IfLflpWMtqxnaplc9BCgNTZLvgUUC', ar: 1600 / 1126 },
+  cards: [
+    { no: 'APKC260401191', kind: '입체사진 · Stereoview', title: 'Looking out through the West Gate', sub: 'Underwood & Underwood', year: '1900s', img: '10eNBjYY5yUiVFWZFcMunTd5kaDVcvwfq', place: '서대문 자리' },
+    { no: 'APKC240608098', kind: '그림엽서 · Postcard', title: '조선박람회 정문 광화문', sub: '그림엽서', year: '1930', img: '1jkJ1AvD-fpLar_itY_vF3gIYZRVpXKqy', place: '광화문 앞' },
+    { no: 'AOKC240905087B', kind: '부채 · Object', title: '부채 — 경성 남대문', sub: '나주공예품제작소제', year: '일제강점기', img: '1jLxi6aSJsrEsCaJ0KE8zbUeO_GBGgWvO', place: '남대문' }
+  ],
+  viewer: { no: 'AOKC251029053', title: 'Stereoviewer: Patent 1897', year: '1897', img: '16nqKRVCqUOv4yBUzcsomMNdE_7ggL5L8' },
+  shop: 'file:///Users/jatu/app/tjkim6/web-project/021/media/stills/08-t132.jpg'
+};
+const stage = document.getElementById('stage');
+stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const eo = u => 1 - Math.pow(1 - u, 3);
+const eback = u => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+const seg = (t, a, b, f = eio) => f(clamp((t - a) / (b - a)));
+const win = (t, a, b, fi = .6, fo = .6) => Math.min(seg(t, a, a + fi, x => x), 1 - seg(t, b - fo, b, x => x));
+const S = V ? 1080 / 1920 : 1; // nothing
+
+/* ---------- S1: folding map ---------- */
+const MW = V ? 980 : 1240, MH = Math.round(MW / DATA.map.ar);
+const fold = $('fold');
+fold.style.width = MW + 'px'; fold.style.height = MH + 'px';
+fold.style.left = -MW / 2 + 'px'; fold.style.top = -MH / 2 + 'px';
+const shadow = $('shadow');
+function face(x, y, back, cover) {
+  const f = document.createElement('div'); f.className = 'face' + (back ? ' back' : '');
+  if (!back) { f.style.backgroundImage = `url(${IMG(DATA.map.img)})`; f.style.backgroundSize = `${MW}px ${MH}px`; f.style.backgroundPosition = `${-x}px ${-y}px`; }
+  if (cover) { f.classList.add('cover'); f.innerHTML = `<span>TJKIM COLLECTION · 復製</span><b>京城市街圖</b><span>${DATA.map.year} · ${DATA.map.no}</span>`; }
+  const sh = document.createElement('div'); sh.className = 'shade'; f.appendChild(sh);
+  return f;
+}
+function panel(l, t, w, h, origin) {
+  const p = document.createElement('div'); p.className = 'pnl';
+  Object.assign(p.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px', transformOrigin: origin });
+  return p;
+}
+const hw = MW / 2, hh = MH / 2;
+const TL = panel(0, 0, hw, hh, '0 0'); TL.appendChild(face(0, 0));
+const BL = panel(0, hh, hw, hh, '50% 0'); const blF = face(0, hh), blB = face(0, 0, true); blB.style.transform = 'rotateX(180deg)'; BL.append(blF, blB);
+const R = panel(hw, 0, hw, MH, '0 50%');
+const TR = panel(0, 0, hw, hh, '0 0'); const trF = face(hw, 0), trB = face(0, 0, true, true); trB.style.transform = 'rotateY(180deg)'; TR.append(trF, trB);
+const BR = panel(0, hh, hw, hh, '50% 0'); const brF = face(hw, hh), brB = face(0, 0, true); brB.style.transform = 'rotateX(180deg)'; BR.append(brF, brB);
+R.append(TR, BR);
+fold.append(TL, BL, R);
+// route overlay (concept) in map-normalised coordinates
+const ROUTE = [[.372, .515], [.43, .47], [.468, .40], [.476, .365], [.50, .335], [.53, .40], [.60, .50], [.55, .56], [.47, .62], [.44, .675]];
+const STOPS = [[.372, .515], [.476, .365], [.50, .335], [.60, .50], [.44, .675]];
+const rsvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+rsvg.id = 'routeSvg'; rsvg.setAttribute('width', MW); rsvg.setAttribute('height', MH); rsvg.style.transform = 'translateZ(3px)';
+const pts = ROUTE.map(p => (p[0] * MW).toFixed(1) + ',' + (p[1] * MH).toFixed(1)).join(' ');
+rsvg.innerHTML = `<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<polyline id="rline" points="${pts}" fill="none" stroke="#3FD0D6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<polyline id="rline2" points="${pts}" fill="none" stroke="#e9ffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+${STOPS.map((p, i) => `<g class="rstop" transform="translate(${p[0] * MW},${p[1] * MH})"><circle r="26" fill="none" stroke="#F2A541" stroke-width="3" opacity=".7"/><circle r="13" fill="#F2A541" filter="url(#glow)"/><text y="6" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="17" fill="#2a1700">${i + 1}</text></g>`).join('')}
+<g id="rlab" transform="translate(${.62 * MW},${.70 * MH})"><rect x="0" y="-30" width="${V ? 330 : 360}" height="44" rx="4" fill="rgba(6,30,34,.82)" stroke="#3FD0D6"/><text x="16" y="0" font-family="IBM Plex Mono" font-size="${V ? 18 : 20}" fill="#cff6f7">개념 경로 · 예시 · 실제 코스 아님</text></g>`;
+fold.appendChild(rsvg);
+const rline = rsvg.querySelector('#rline'), rline2 = rsvg.querySelector('#rline2');
+let rLen = 0;
+$('mapCap').innerHTML = `${DATA.map.no} · ${DATA.map.title} ${DATA.map.year} · ${DATA.map.maker} · 소장품 사진`;
+Object.assign($('mapCap').style, V ? { left: '60px', bottom: '120px' } : { left: '60px', bottom: '48px' });
+$('h1').innerHTML = V ? '지도를 펼치면,<br><em>그 시대의 길</em>이<br>열립니다' : '지도를 펼치면, <em>그 시대의 길</em>이 열립니다';
+Object.assign($('h1').style, { fontSize: V ? '84px' : '76px', lineHeight: 1.25 });
+
+/* ---------- S3: street ---------- */
+const cv = $('street'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+const gl = $('glasses'); gl.width = W; gl.height = H;
+(function drawGlasses() { // static lens vignette
+  const g = gl.getContext('2d');
+  const rg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .42, W / 2, H / 2, Math.max(W, H) * .72);
+  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.78)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+})();
+// deterministic PRNG
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+const GAPS = [[56, 66], [111, 120]];
+const STOPZ = [40, 95, 150];
+const SIDEW = 8.5;
+const blds = [];
+for (const side of [-1, 1]) {
+  const r = rng(side < 0 ? 7 : 13); let z = 2;
+  while (z < 260) {
+    const len = 6 + r() * 9; const z1 = z, z2 = z + len;
+    if (GAPS.some(g => z2 > g[0] && z1 < g[1])) { z = GAPS.find(g => z2 > g[0] && z1 < g[1])[1]; continue; }
+    const hanok = r() < .55;
+    blds.push({ side, z1, z2, h: hanok ? 3.6 + r() * .8 : 6.5 + r() * 3.5, hanok, depth: 6 + r() * 4, win: Math.floor(r() * 1000), tone: r() });
+    z = z2 + (r() < .25 ? 1.2 : .15);
+  }
+}
+const LAMPS = []; for (let z = 6; z < 260; z += 17) for (const s of [-1, 1]) if (!GAPS.some(g => z > g[0] - 1 && z < g[1] + 1)) LAMPS.push({ x: s * 7.4, z: z + (s > 0 ? 8 : 0) });
+// camera keyframes
+const T0 = 11;
+const KF = [[11, -6], [15.2, 28], [20.6, 28], [23.8, 83], [28.8, 83], [32.0, 138], [37.0, 138], [39.5, 168]];
+function camZ(t) {
+  if (t <= KF[0][0]) return KF[0][1];
+  for (let i = 0; i < KF.length - 1; i++) { const [ta, za] = KF[i], [tb, zb] = KF[i + 1]; if (t <= tb) return lerp(za, zb, eio((t - ta) / (tb - ta))); }
+  return KF[KF.length - 1][1];
+}
+const speedAt = t => (camZ(t + .02) - camZ(t - .02)) / .04;
+function drawStreet(t, ar) {
+  const cz = camZ(t), sp = speedAt(t);
+  const f = V ? H * .62 : H * .95, hy = H * (V ? .47 : .44);
+  const bob = Math.sin(cz * Math.PI / .75) * .035 * clamp(sp / 8);
+  const ey = 1.65 + bob;
+  const P = (x, y, z) => { const zz = Math.max(z - cz, .05); return [W / 2 + f * x / zz, hy + f * (ey - y) / zz, zz]; };
+  const fogC = [11, 38, 44];
+  const fog = (zz) => clamp((zz - 30) / 170);
+  const mix = (c, zz, a = 1) => { const k = fog(zz); return `rgba(${Math.round(lerp(c[0], fogC[0], k))},${Math.round(lerp(c[1], fogC[1], k))},${Math.round(lerp(c[2], fogC[2], k))},${a})`; };
+  // sky
+  const sk = cx.createLinearGradient(0, 0, 0, hy);
+  sk.addColorStop(0, '#04161a'); sk.addColorStop(.65, '#0b3036'); sk.addColorStop(1, '#2c4a44');
+  cx.fillStyle = sk; cx.fillRect(0, 0, W, hy + 2);
+  // stars
+  const sr = rng(3); cx.fillStyle = 'rgba(239,230,212,.55)';
+  for (let i = 0; i < 70; i++) { const x = sr() * W, y = sr() * hy * .7, s = sr() * 1.8 + .4; cx.fillRect(x, y, s, s); }
+  // amber dusk glow at horizon
+  const hg = cx.createRadialGradient(W / 2, hy, 10, W / 2, hy, W * .5);
+  hg.addColorStop(0, 'rgba(242,165,65,.35)'); hg.addColorStop(1, 'rgba(242,165,65,0)');
+  cx.fillStyle = hg; cx.fillRect(0, 0, W, hy + 2);
+  // hills
+  cx.fillStyle = '#0d2a2f'; cx.beginPath(); cx.moveTo(0, hy);
+  for (let x = 0; x <= W; x += 20) { const u = x / W; cx.lineTo(x, hy - (60 + 50 * Math.sin(u * 7 + 1) + 35 * Math.sin(u * 17)) * (H / 1080)); }
+  cx.lineTo(W, hy); cx.closePath(); cx.fill();
+  // ground
+  const gg = cx.createLinearGradient(0, hy, 0, H);
+  gg.addColorStop(0, '#1d3a3a'); gg.addColorStop(1, '#2c2a24');
+  cx.fillStyle = gg; cx.fillRect(0, hy, W, H - hy);
+  // ground cross lines (motion cue)
+  cx.strokeStyle = 'rgba(239,230,212,.06)'; cx.lineWidth = 1;
+  for (let z = Math.ceil(cz / 2.5) * 2.5; z < cz + 160; z += 2.5) { const a = P(-SIDEW, 0, z), b = P(SIDEW, 0, z); if (a[2] < .4) continue; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
+  // side curbs
+  cx.strokeStyle = 'rgba(239,230,212,.18)'; cx.lineWidth = 2;
+  for (const s of [-1, 1]) { const a = P(s * 5.2, 0, cz + .5), b = P(s * 5.2, 0, cz + 260); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
+  // rails
+  cx.strokeStyle = 'rgba(200,190,170,.35)'; cx.lineWidth = 2.5;
+  for (const x of [2.2, 3.1]) { const a = P(x, 0, cz + .5), b = P(x, 0, cz + 260); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
+  // far gate silhouette at z=225
+  { const z = 225; const g1 = P(-9, 0, z), g2 = P(9, 7.5, z); const gw = g2[0] - g1[0], gh = g1[1] - g2[1];
+    if (g1[2] > 1) { cx.fillStyle = mix([20, 30, 30], g1[2]); cx.fillRect(g1[0], g2[1] + gh * .35, gw, gh * .65);
+      cx.fillStyle = mix([255, 200, 120], g1[2], .5); cx.beginPath(); cx.ellipse(W / 2 + (g1[0] + g2[0] - W) / 2 * 0, g1[1] - gh * .18, gw * .1, gh * .2, 0, Math.PI, 0); cx.fill();
+      cx.fillStyle = mix([16, 24, 24], g1[2]); cx.beginPath(); cx.moveTo(g1[0] - gw * .12, g2[1] + gh * .38); cx.quadraticCurveTo(g1[0] + gw * .1, g2[1] + gh * .3, g1[0] + gw * .5, g2[1]); cx.quadraticCurveTo(g2[0] - gw * .1, g2[1] + gh * .3, g2[0] + gw * .12, g2[1] + gh * .38); cx.closePath(); cx.fill(); } }
+  // collect drawables far->near
+  const items = [];
+  for (const b of blds) if (b.z2 > cz + .3 && b.z1 < cz + 230) items.push({ z: b.z1, d: () => drawBld(b) });
+  for (const l of LAMPS) if (l.z > cz + .6 && l.z < cz + 200) items.push({ z: l.z, d: () => drawLamp(l) });
+  items.sort((a, b) => b.z - a.z); items.forEach(i => i.d());
+  function quad(a, b, c, d, fill) { cx.fillStyle = fill; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(c[0], c[1]); cx.lineTo(d[0], d[1]); cx.closePath(); cx.fill(); }
+  function drawBld(b) {
+    const s = b.side, x0 = s * SIDEW, z1 = Math.max(b.z1, cz + .3), z2 = b.z2;
+    const base = b.hanok ? [52 + b.tone * 20, 44 + b.tone * 14, 36] : [70 + b.tone * 25, 62 + b.tone * 16, 52];
+    // front end wall (facing camera)
+    if (b.z1 > cz + .3) { const a = P(x0, 0, b.z1), c = P(x0 + s * b.depth, b.h, b.z1); quad(a, P(x0 + s * b.depth, 0, b.z1), c, P(x0, b.h, b.z1), mix(base.map(v => v * .7), a[2])); }
+    // facade
+    const a = P(x0, 0, z1), bb = P(x0, 0, z2), c = P(x0, b.h, z2), d = P(x0, b.h, z1);
+    quad(a, bb, c, d, mix(base, a[2]));
+    // windows / doors
+    const rr = rng(b.win + 1);
+    const floors = b.hanok ? 1 : 2;
+    for (let fl = 0; fl < floors; fl++) {
+      const y0 = b.hanok ? .6 : (fl ? 3.8 : .4), y1 = b.hanok ? 2.3 : (fl ? 5.6 : 2.9);
+      for (let z = b.z1 + 1; z < b.z2 - 1.2; z += 2.2) {
+        if (z < cz + .4) continue;
+        const lit = rr() < .62;
+        const w0 = P(x0 - s * .01, y0, z), w1 = P(x0 - s * .01, y0, z + 1.2), w2 = P(x0 - s * .01, y1, z + 1.2), w3 = P(x0 - s * .01, y1, z);
+        quad(w0, w1, w2, w3, lit ? mix(b.hanok ? [242, 175, 90] : [250, 196, 112], w0[2], b.hanok ? .78 : .9) : mix([22, 30, 32], w0[2]));
+        if (b.hanok && lit) { cx.strokeStyle = mix([90, 55, 20], w0[2], .7); cx.lineWidth = Math.max(.5, 2 * f / 1000 / w0[2] * 6); cx.beginPath(); cx.moveTo((w0[0] + w1[0]) / 2, (w0[1] + w1[1]) / 2); cx.lineTo((w3[0] + w2[0]) / 2, (w3[1] + w2[1]) / 2); cx.moveTo((w0[0] + w3[0]) / 2, (w0[1] + w3[1]) / 2); cx.lineTo((w1[0] + w2[0]) / 2, (w1[1] + w2[1]) / 2); cx.stroke(); }
+      }
+    }
+    if (b.hanok && b.z1 - cz > 1.2) {
+      // curved tiled roof
+      const ez1 = Math.max(b.z1 - .6, cz + .3), ez2 = b.z2 + .6, up = .35;
+      const e1 = P(x0 - s * 1.1, b.h - .1 + (b.z1 - .6 >= cz + .3 ? up : 0), ez1), e2 = P(x0 - s * 1.1, b.h - .1 + up, ez2);
+      const r2 = P(x0 + s * 2.2, b.h + 2.1, ez2 - .6), r1 = P(x0 + s * 2.2, b.h + 2.1, Math.max(ez1 + .6, cz + .3));
+      const em = P(x0 - s * 1.1, b.h - .1, (ez1 + ez2) / 2);
+      cx.fillStyle = mix([24, 34, 38], e1[2]); cx.beginPath(); cx.moveTo(e1[0], e1[1]); cx.quadraticCurveTo(em[0], em[1] + (em[1] - (e1[1] + e2[1]) / 2) * .35, e2[0], e2[1]); cx.lineTo(r2[0], r2[1]); cx.lineTo(r1[0], r1[1]); cx.closePath(); cx.fill();
+      cx.strokeStyle = mix([70, 90, 92], e1[2], .9); cx.lineWidth = Math.max(1, 3 / Math.max(e1[2], 1) * 4); cx.beginPath(); cx.moveTo(e1[0], e1[1]); cx.quadraticCurveTo(em[0], em[1] + (em[1] - (e1[1] + e2[1]) / 2) * .35, e2[0], e2[1]); cx.stroke();
+    } else {
+      // parapet + dark sign band
+      const p1 = P(x0, b.h, z1), p2 = P(x0, b.h, z2), p3 = P(x0, b.h + .6, z2), p4 = P(x0, b.h + .6, z1);
+      quad(p1, p2, p3, p4, mix(base.map(v => v * 1.15), p1[2]));
+      const s1 = P(x0 - s * .02, 3.1, z1 + .4), s2 = P(x0 - s * .02, 3.1, z2 - .4), s3 = P(x0 - s * .02, 3.6, z2 - .4), s4 = P(x0 - s * .02, 3.6, z1 + .4);
+      if (z1 + .4 < z2 - .4) quad(s1, s2, s3, s4, mix([40, 26, 14], s1[2]));
+    }
+  }
+  function drawLamp(l) {
+    const a = P(l.x, 0, l.z), b = P(l.x, 4.6, l.z);
+    cx.strokeStyle = mix([30, 36, 36], a[2]); cx.lineWidth = Math.max(1, 90 / a[2] * (H / 1080) * .9); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+    const r = Math.max(4, 900 / b[2] * (H / 1080));
+    const g = cx.createRadialGradient(b[0], b[1], 0, b[0], b[1], r * 2.4);
+    g.addColorStop(0, `rgba(255,214,150,${.95 * (1 - fog(b[2]) * .6)})`); g.addColorStop(.2, 'rgba(242,165,65,.45)'); g.addColorStop(1, 'rgba(242,165,65,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(b[0], b[1], r * 2.4, 0, 7); cx.fill();
+    // light pool on ground
+    const gp = P(l.x * .8, 0, l.z); const pr = r * 3;
+    const g2 = cx.createRadialGradient(gp[0], gp[1], 0, gp[0], gp[1], pr);
+    g2.addColorStop(0, 'rgba(242,165,65,.18)'); g2.addColorStop(1, 'rgba(242,165,65,0)');
+    cx.save(); cx.translate(gp[0], gp[1]); cx.scale(1, .25); cx.translate(-gp[0], -gp[1]); cx.fillStyle = g2; cx.beginPath(); cx.arc(gp[0], gp[1], pr, 0, 7); cx.fill(); cx.restore();
+  }
+  // ---- AR overlay (old-map lines) ----
+  if (ar > 0.01) {
+    cx.save(); cx.globalAlpha = ar;
+    cx.shadowColor = '#3FD0D6'; cx.shadowBlur = 18;
+    // route centre line
+    const pts = []; for (let z = cz + 1.2; z < cz + 170; z += 1.5) pts.push(P(Math.sin(z * .02) * .6, .02, z));
+    cx.strokeStyle = 'rgba(63,208,214,.95)'; cx.lineWidth = 5 * (H / 1080); cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+    // chevrons
+    cx.fillStyle = 'rgba(207,246,247,.9)';
+    for (let z = Math.ceil((cz + 3) / 6) * 6; z < cz + 60; z += 6) {
+      const x = Math.sin(z * .02) * .6; const a = P(x - .45, .02, z), b = P(x, .02, z + .7), c = P(x + .45, .02, z), d = P(x, .02, z + .35);
+      cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(c[0], c[1]); cx.lineTo(d[0], d[1]); cx.closePath(); cx.fill();
+    }
+    // old street lines: cross streets + old lot lines dashed
+    cx.strokeStyle = 'rgba(63,208,214,.75)'; cx.lineWidth = 3 * (H / 1080); cx.setLineDash([14, 10]);
+    for (const g of GAPS) for (const zz of [g[0] + 1.5, g[1] - 1.5]) { const a = P(-60, .02, zz), b = P(60, .02, zz); if (a[2] > .5) { cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
+    for (const s of [-1, 1]) { const a = P(s * 6.2, .02, cz + 1), b = P(s * 6.2, .02, cz + 220); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
+    // an old alley that no longer matches (diagonal)
+    { const a = P(-SIDEW, .02, 30), b = P(-40, .02, 75); if (a[2] > .5) { cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
+    cx.setLineDash([]);
+    // stop beacons
+    STOPZ.forEach((z, i) => {
+      const x = i % 2 ? 4.6 : -4.6; const a = P(x, 0, z), b = P(x, 5.5, z);
+      if (a[2] < .6 || a[2] > 160) return;
+      cx.shadowColor = '#F2A541';
+      const g = cx.createLinearGradient(0, b[1], 0, a[1]); g.addColorStop(0, 'rgba(242,165,65,0)'); g.addColorStop(1, 'rgba(242,165,65,.8)');
+      cx.fillStyle = g; const wv = Math.max(3, 260 / a[2] * (H / 1080)); cx.fillRect(a[0] - wv / 2, b[1], wv, a[1] - b[1]);
+      cx.strokeStyle = 'rgba(242,165,65,.95)'; cx.lineWidth = 3; cx.beginPath(); cx.ellipse(a[0], a[1], wv * 3, wv * .8, 0, 0, 7); cx.stroke();
+      cx.fillStyle = '#F2A541'; cx.beginPath(); cx.arc(b[0], b[1], Math.max(5, wv * .9), 0, 7); cx.fill();
+    });
+    cx.restore();
+  }
+  return { P, cz, sp };
+}
+
+/* HUD DOM */
+const hud = $('hud');
+hud.innerHTML = `
+<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+<div class="chip" id="cLayer">◉ 1928 京城市街圖 겹침 ON</div>
+<div class="chip amber" id="cStamp"><div id="stamps">도장&nbsp;<i></i><i></i><i></i><i></i><i></i><i></i>&nbsp;<span id="sN">0/6</span></div></div>
+<div class="chip" id="cDist">다음 정류장 · 000 m</div>
+<div class="chip" id="cWalk">걷는 중 · 멈추면 옛 물건이 나타나요</div>
+<div class="chip warn" id="cCross">교차로 · 겹침 잠시 꺼짐</div>
+<div id="mini"><div class="mimg"></div><div class="dot"></div><div class="lab chip" style="position:absolute;font-size:14px;padding:4px 8px">1928 · 내 위치</div></div>
+<div class="tiny" id="illu">일러스트 · 실제 화면과 다를 수 있음</div>`;
+const pad = V ? 50 : 60;
+const brs = hud.querySelectorAll('.br');
+Object.assign(brs[0].style, { left: pad + 'px', top: pad + 'px' }); Object.assign(brs[1].style, { right: pad + 'px', top: pad + 'px' });
+Object.assign(brs[2].style, { left: pad + 'px', bottom: pad + 'px' }); Object.assign(brs[3].style, { right: pad + 'px', bottom: pad + 'px' });
+if (V) {
+  Object.assign($('cLayer').style, { left: '90px', top: '170px' }); Object.assign($('cStamp').style, { left: '90px', top: '236px' });
+  Object.assign($('cDist').style, { left: '90px', top: '302px' }); Object.assign($('cWalk').style, { left: '50%', bottom: '360px', transform: 'translateX(-50%)' });
+  Object.assign($('cCross').style, { left: '50%', bottom: '420px', transform: 'translateX(-50%)' });
+  Object.assign($('mini').style, { right: '90px', top: '170px', width: '240px', height: '180px' });
+  Object.assign($('illu').style, { left: '90px', bottom: '110px' });
+} else {
+  Object.assign($('cLayer').style, { left: '110px', top: '100px' }); Object.assign($('cStamp').style, { left: '110px', top: '166px' });
+  Object.assign($('cDist').style, { left: '110px', top: '232px' }); Object.assign($('cWalk').style, { left: '50%', bottom: '110px', transform: 'translateX(-50%)' });
+  Object.assign($('cCross').style, { left: '50%', bottom: '170px', transform: 'translateX(-50%)' });
+  Object.assign($('mini').style, { right: '110px', top: '100px' });
+  Object.assign($('illu').style, { right: '110px', bottom: '100px' });
+}
+const mini = $('mini'), mimg = mini.querySelector('.mimg'), mdot = mini.querySelector('.dot');
+const MINI_W = V ? 240 : 300, MINI_H = V ? 180 : 220, MS = 3.2; // zoom factor
+mimg.style.backgroundImage = `url(${IMG(DATA.map.img)})`;
+mimg.style.width = MINI_W * MS + 'px'; mimg.style.height = MINI_W * MS / DATA.map.ar + 'px';
+// cards
+const cardsEl = $('cards');
+DATA.cards.forEach((c, i) => {
+  const d = document.createElement('div'); d.className = 'card'; d.id = 'card' + i;
+  d.innerHTML = `<div class="ph"><img src="${IMG(c.img)}" referrerpolicy="no-referrer" alt=""></div>
+  <div class="meta"><span>STOP 0${i + 1} · ${c.no}</span><b>${c.year}</b></div>
+  <h3>${c.title}</h3><p>${c.kind} · ${c.sub}</p><div class="scan"></div>
+  <div class="stamp"><small>STAMP</small>${i + 1}/6</div>`;
+  cardsEl.appendChild(d);
+});
+const CARD_T = [16.0, 24.3, 32.4]; // appear time
+const CARD_OUT = [20.6, 28.8, 37.0];
+const linkSvg = $('link'); linkSvg.setAttribute('width', W); linkSvg.setAttribute('height', H);
+linkSvg.innerHTML = `<line id="ln" stroke="#3FD0D6" stroke-width="3" stroke-dasharray="8 6"/><circle id="lc" r="9" fill="none" stroke="#3FD0D6" stroke-width="3"/>`;
+$('h2').innerHTML = V ? 'AR 안경을 쓰고<br>(먼저 휴대폰으로)<br><em>그 길</em>을 걷기 시작하면' : 'AR 안경을 쓰고 (먼저 휴대폰으로)<br><em>그 길</em>을 걷기 시작하면';
+Object.assign($('h2').style, { fontSize: V ? '64px' : '60px', lineHeight: 1.3, left: V ? '60px' : '240px', right: V ? '60px' : '240px', padding: V ? '36px 20px' : '26px 20px', background: 'rgba(5,18,21,.72)', borderTop: '2px solid rgba(63,208,214,.6)', borderBottom: '2px solid rgba(63,208,214,.6)' });
+
+/* ---------- S4 book ---------- */
+const book = $('book');
+const BW = V ? 940 : 1180, BH = V ? 1000 : 600;
+Object.assign(book.style, { width: BW + 'px', height: BH + 'px', left: (W - BW) / 2 + 'px', top: (V ? 640 : 360) + 'px', padding: V ? '56px' : '48px 60px' });
+book.innerHTML = `<div class="mono" style="font-size:20px;color:#0E7C86;letter-spacing:.15em">STAMP BOOK · 경성 A 코스 (예시)</div>
+<h4 style="font-size:${V ? 46 : 44}px;margin:10px 0 ${V ? 50 : 34}px">옛 물건 도감</h4>
+<div class="slots" style="grid-template-columns:repeat(${V ? 3 : 6},1fr)">${[0, 1, 2, 3, 4, 5].map(i => i < 3 ? `<div class="slot" data-i="${i}"><img src="${IMG(DATA.cards[i].img)}" referrerpolicy="no-referrer" alt=""></div>` : i < 5 ? `<div class="slot">?</div>` : `<div class="slot shop">연희<br>우체국<br>2층</div>`).join('')}</div>`;
+$('h3').innerHTML = V ? '도장을 모으고,<br>마지막 하나는<br><em>진짜 물건 앞에서</em>' : '도장을 모으고, 마지막 하나는 <em>진짜 물건 앞에서</em>';
+Object.assign($('h3').style, { fontSize: V ? '66px' : '60px', lineHeight: 1.3 });
+const slots = book.querySelectorAll('.slot');
+
+/* ---------- S5 shop ---------- */
+$('shopImg').style.backgroundImage = `url(${DATA.shop})`;
+$('h4').innerHTML = V ? '진짜는<br><em>연희우체국 2층</em>에서' : '진짜는 <em>연희우체국 2층</em>에서';
+Object.assign($('h4').style, { fontSize: V ? '82px' : '84px', lineHeight: 1.25 });
+const shopCard = $('shopCard');
+Object.assign(shopCard.style, { position: 'absolute', display: 'flex', gap: '20px', alignItems: 'center', background: 'rgba(8,26,30,.82)', border: '1.5px solid rgba(63,208,214,.7)', borderRadius: '6px', padding: '14px 22px 14px 14px' });
+shopCard.innerHTML = `<img src="${IMG(DATA.viewer.img)}" referrerpolicy="no-referrer" style="width:${V ? 150 : 130}px;height:${V ? 150 : 130}px;object-fit:cover;border-radius:4px;background:#222" alt="">
+<div><div class="mono" style="font-size:18px;color:#3FD0D6">${DATA.viewer.no} · ${DATA.viewer.year}</div>
+<div class="serif" style="font-size:${V ? 30 : 30}px;font-weight:700;margin-top:4px">${DATA.viewer.title}</div>
+<div style="font-size:22px;opacity:.85;margin-top:4px">길에서 본 입체사진, 매장에선 입체경으로</div></div>`;
+const addr = document.createElement('div'); addr.className = 'tiny'; addr.id = 'addr';
+addr.innerHTML = '서울 서대문구 증가로 12 · 연희우체국 2층 · 1층 우체국에서 엽서 한 장 부치기(선택)';
+addr.style.fontSize = V ? '22px' : '22px'; addr.style.color = '#EFE6D4';
+$('shopScene').appendChild(addr);
+const shopCap = document.createElement('div'); shopCap.className = 'tiny'; shopCap.textContent = '매장 사진 · 2026-12-11 촬영 (021)'; $('shopScene').appendChild(shopCap);
+if (V) {
+  Object.assign($('h4').style, { top: '980px' }); Object.assign(shopCard.style, { left: '70px', right: '70px', top: '1270px' });
+  Object.assign(addr.style, { left: '70px', right: '70px', top: '1500px', lineHeight: 1.5 }); Object.assign(shopCap.style, { left: '70px', top: '120px' });
+} else {
+  Object.assign($('h4').style, { top: '640px' }); Object.assign(shopCard.style, { left: '50%', transform: 'translateX(-50%)', top: '790px' });
+  Object.assign(addr.style, { left: 0, right: 0, textAlign: 'center', top: '970px' }); Object.assign(shopCap.style, { right: '60px', top: '48px' });
+}
+
+/* ---------- S6 end ---------- */
+$('h5').innerHTML = `<div class="kicker" style="margin-bottom:${V ? 40 : 30}px">TJKIM COLLECTION · WALK THE PAST</div>
+<div style="font-size:${V ? 128 : 136}px;font-weight:900;letter-spacing:-.02em">과거를 걷다 <span style="color:#3FD0D6;font-family:'IBM Plex Mono',monospace;font-weight:600">AR</span></div>
+<div style="font-family:Pretendard,sans-serif;font-weight:500;font-size:${V ? 36 : 36}px;margin-top:${V ? 40 : 28}px;color:#EFE6D4">2027 시범 운영 예정<span style="color:#F2A541">(예시)</span></div>
+<div class="mono" style="font-size:20px;margin-top:${V ? 60 : 44}px;color:rgba(239,230,212,.6);font-weight:400">영상 속 거리는 그림입니다 · 소장품 사진은 실물 · 날짜는 확정 전</div>`;
+const endHud = $('endHud'); endHud.setAttribute('viewBox', `0 0 ${W} ${H}`);
+{ let s = ''; const r = rng(21); for (let i = 0; i < 14; i++) { const y = r() * H, x = r() * W; s += `<line x1="${x - 300}" y1="${y}" x2="${x + 300}" y2="${y + (r() - .5) * 200}" stroke-width="1.5" stroke-dasharray="10 8" opacity=".35"/>`; } endHud.innerHTML = s + `<rect x="${pad}" y="${pad}" width="${W - pad * 2}" height="${H - pad * 2}" fill="none" stroke="#3FD0D6" stroke-opacity=".5" stroke-width="2"/>`; }
+Object.assign($('brand').style, V ? { left: '70px', top: '60px' } : { left: '60px', top: '48px' });
+
+/* ---------- seek ---------- */
+function show(id, a) { const e = $(id); e.style.opacity = a; e.style.visibility = a > 0.001 ? 'visible' : 'hidden'; }
+function seek(t) {
+  // global fade from/to black
+  $('fade').style.opacity = 1 - Math.min(seg(t, 0, .8, x => x), 1 - seg(t, DUR - .8, DUR, x => x));
+  /* S1 map 0–12 */
+  const mapA = 1 - seg(t, 10.6, 12.0, x => x);
+  show('mapScene', mapA);
+  if (mapA > 0) {
+    const u1 = seg(t, 1.0, 2.9), u2 = seg(t, 3.0, 4.9);
+    const phi = -179 * (1 - u1), th = 179 * (1 - u2);
+    R.style.transform = `translateZ(${20 * (1 - u1)}px) rotateY(${phi}deg)`;
+    BL.style.transform = `translateZ(${6 * (1 - u2)}px) rotateX(${th}deg)`;
+    BR.style.transform = `translateZ(0px) rotateX(${th}deg)`;
+    const sh1 = Math.abs(Math.sin(phi * Math.PI / 180)) * .45, sh2 = Math.abs(Math.sin(th * Math.PI / 180)) * .45;
+    TR.querySelectorAll('.shade').forEach(e => e.style.opacity = sh1);
+    BR.querySelectorAll('.shade').forEach(e => e.style.opacity = Math.max(sh1 * .6, sh2));
+    BL.querySelectorAll('.shade').forEach(e => e.style.opacity = sh2);
+    TL.querySelector('.shade').style.opacity = (1 - u1) * .15;
+    // keep packet centred while opening
+    const ox = MW / 4 * (1 - u1), oy = MH / 4 * (1 - u2);
+    const intro = seg(t, 0, 1.0, eo);
+    const tilt = lerp(38, 0, seg(t, 3.6, 7.5));
+    const dive = seg(t, 9.6, 12.0, x => x * x * x);
+    const sc = lerp(V ? .9 : .86, V ? .95 : .9, seg(t, 4.8, 9.6)) * lerp(.92, 1, intro) * (1 + dive * 7);
+    const dvx = (.5 - STOPS[0][0]) * MW * dive * 7 * sc / (1 + dive * 7), dvy = (.5 - STOPS[0][1]) * MH * dive * 7 * sc / (1 + dive * 7);
+    const yoff = V ? -40 : 40;
+    fold.style.transform = `translate(${dvx}px,${dvy + yoff + (1 - intro) * 80}px) rotateX(${tilt}deg) scale(${sc}) translate(${ox}px,${oy}px)`;
+    Object.assign(shadow.style, { width: MW * (1 - .5 * (1 - u1)) * sc + 'px', height: MH * (1 - .5 * (1 - u2)) * sc * Math.cos(tilt * Math.PI / 180) + 'px' });
+    shadow.style.left = -parseFloat(shadow.style.width) / 2 + dvx + 'px'; shadow.style.top = -parseFloat(shadow.style.height) / 2 + yoff + dvy + 30 + 'px';
+    shadow.style.opacity = intro * (1 - dive);
+    // route draws 5.6–8.6
+    if (!rLen) rLen = rline.getTotalLength();
+    const rd = seg(t, 5.4, 8.4);
+    [rline, rline2].forEach(l => { l.style.strokeDasharray = rLen; l.style.strokeDashoffset = rLen * (1 - rd); });
+    rsvg.style.opacity = seg(t, 5.2, 5.6, x => x);
+    rsvg.querySelectorAll('.rstop').forEach((g, i) => { const k = seg(t, 5.6 + i * .55, 6.1 + i * .55, eback); g.style.opacity = clamp(k * 3); g.setAttribute('transform', `translate(${STOPS[i][0] * MW},${STOPS[i][1] * MH}) scale(${Math.max(k, 0.001)})`); });
+    rsvg.querySelector('#rlab').style.opacity = seg(t, 7.6, 8.2, x => x) * (1 - dive * 3);
+    const h1a = win(t, 5.2, 10.0, .9, .7);
+    $('h1').style.opacity = h1a; $('h1').style.top = (V ? 260 : 70) + (1 - seg(t, 5.2, 6.4, eo)) * 30 + 'px';
+    $('mapCap').style.opacity = win(t, 1.2, 10.0, .6, .6);
+  }
+  /* S3 street 10.6–38.5 */
+  const stA = Math.min(seg(t, 10.6, 12.2, x => x), 1 - seg(t, 37.6, 38.6, x => x));
+  show('streetScene', stA);
+  $('brand').style.opacity = 1 - stA;
+  if (stA > 0) {
+    const cz = camZ(t), sp = speedAt(t);
+    const crossing = clamp(1 - Math.abs(cz - 61) / 7) > 0 ? clamp((7 - Math.abs(cz - 61)) / 3) : 0;
+    const arOn = seg(t, 13.2, 14.6) * (1 - crossing);
+    const { P } = drawStreet(t, arOn);
+    hud.style.opacity = seg(t, 12.6, 13.6, x => x);
+    $('cLayer').style.opacity = .35 + .65 * arOn;
+    $('cLayer').innerHTML = crossing > .5 ? '○ 겹침 OFF · 교차로' : (arOn > .5 ? '◉ 1928 京城市街圖 겹침 ON' : '◌ 1928 지도 맞추는 중');
+    $('cCross').style.opacity = crossing;
+    $('cWalk').style.opacity = clamp(sp / 4) * (1 - crossing) * seg(t, 13.6, 14.2, x => x);
+    const nextZ = STOPZ.find(z => z - 12.2 > cz) ?? null;
+    $('cDist').textContent = nextZ ? `다음 정류장 · ${String(Math.max(0, Math.round((nextZ - 12) - cz))).padStart(3, '0')} m` : '정류장 도착 · 멈춰서 보기';
+    const stopNow = CARD_T.findIndex((a, i) => t >= a - .5 && t < CARD_OUT[i]);
+    if (stopNow >= 0) $('cDist').textContent = `STOP 0${stopNow + 1} · ${DATA.cards[stopNow].place} · 도착`;
+    // stamps
+    const nSt = CARD_T.filter(a => t >= a + 1.9).length;
+    hud.querySelectorAll('#stamps i').forEach((e, i) => e.className = i < nSt ? 'on' : '');
+    $('sN').textContent = nSt + '/6';
+    // minimap: walk along route segment 0
+    const ru = clamp((cz + 6) / 174);
+    const pA = STOPS[0], pB = STOPS[1];
+    const mx = lerp(pA[0], pB[0], ru), my = lerp(pA[1], pB[1], ru);
+    const iw = MINI_W * MS, ih = iw / DATA.map.ar;
+    mimg.style.left = (MINI_W / 2 - mx * iw) + 'px'; mimg.style.top = (MINI_H / 2 - my * ih) + 'px';
+    Object.assign(mdot.style, { left: MINI_W / 2 + 'px', top: MINI_H / 2 + 'px' });
+    // headline
+    const h2a = win(t, 11.6, 15.0, .8, .8);
+    $('h2').style.opacity = h2a; $('h2').style.top = (V ? 560 : 440) + 'px';
+    // cards
+    let ln = null;
+    DATA.cards.forEach((c, i) => {
+      const el = $('card' + i);
+      const a = seg(t, CARD_T[i], CARD_T[i] + .7, eback), out = seg(t, CARD_OUT[i] - .6, CARD_OUT[i], x => x * x);
+      const vis = t >= CARD_T[i] && t < CARD_OUT[i];
+      el.style.visibility = vis ? 'visible' : 'hidden';
+      if (!vis) return;
+      const side = i % 2 ? 1 : -1;
+      const cw = V ? 640 : 560;
+      el.style.width = cw + 'px';
+      const left = V ? (W - cw) / 2 : (side < 0 ? 300 : W - 300 - cw);
+      const top = V ? 700 : 300;
+      el.style.left = left + 'px'; el.style.top = top + 'px';
+      el.style.opacity = clamp(a * 1.5) * (1 - out);
+      el.style.transform = `translateY(${(1 - a) * 40 - out * 30}px) scale(${lerp(.86, 1, clamp(a))})`;
+      el.style.filter = `blur(${(1 - clamp(a * 1.4)) * 8}px)`;
+      const scan = el.querySelector('.scan'); const su = seg(t, CARD_T[i] + .2, CARD_T[i] + 1.3, x => x);
+      scan.style.top = (18 + su * (V ? 330 : 330)) + 'px'; scan.style.opacity = su > 0 && su < 1 ? 1 : 0;
+      const st = el.querySelector('.stamp'); const sk = seg(t, CARD_T[i] + 1.7, CARD_T[i] + 2.1, x => x);
+      st.style.opacity = sk; st.style.transform = `rotate(-12deg) scale(${lerp(2.2, 1, sk)})`;
+      // connector from beacon top to card
+      const z = STOPZ[i], x = i % 2 ? 4.6 : -4.6; const b = P(x, 5.5, z);
+      const ax = V ? W / 2 : (side < 0 ? left + cw : left), ay = V ? top + 20 : top + 180;
+      ln = { x1: b[0], y1: b[1], x2: ax, y2: ay, o: el.style.opacity };
+    });
+    const L = $('ln'), C = $('lc');
+    if (ln) { Object.assign(L.style, { opacity: ln.o }); L.setAttribute('x1', ln.x1); L.setAttribute('y1', ln.y1); L.setAttribute('x2', ln.x2); L.setAttribute('y2', ln.y2); C.setAttribute('cx', ln.x1); C.setAttribute('cy', ln.y1); C.style.opacity = ln.o; }
+    else { L.style.opacity = 0; C.style.opacity = 0; }
+  }
+  /* S4 book 37.8–43.4 */
+  const bkA = Math.min(seg(t, 37.8, 38.8, x => x), 1 - seg(t, 42.6, 43.4, x => x));
+  show('bookScene', bkA);
+  if (bkA > 0) {
+    const bi = seg(t, 37.8, 39.0, eo);
+    book.style.transform = `translateY(${(1 - bi) * 60}px) rotate(${lerp(-3, -1, bi)}deg)`;
+    slots.forEach((s, i) => {
+      if (i < 3) { const k = seg(t, 38.6 + i * .35, 39.0 + i * .35, eback); s.classList.toggle('on', k > .5); s.style.transform = `scale(${lerp(.6, 1, clamp(k))})`; s.querySelector('img').style.opacity = clamp(k * 2); }
+      if (i === 5) { const k = seg(t, 40.4, 41.2, x => x); s.style.boxShadow = `0 0 ${40 * k}px rgba(14,124,134,${.6 * k})`; s.style.transform = `scale(${1 + .08 * Math.sin(clamp((t - 40.4) / 1.4) * Math.PI)})`; }
+    });
+    $('h3').style.opacity = win(t, 38.4, 43.2, .7, .5); $('h3').style.top = (V ? 210 : 120) + 'px';
+  }
+  /* S5 shop 43–49 */
+  const shA = Math.min(seg(t, 43.0, 44.0, x => x), 1 - seg(t, 48.6, 49.4, x => x));
+  show('shopScene', shA);
+  if (shA > 0) {
+    const kb = seg(t, 43, 49.4, x => x);
+    $('shopImg').style.transform = `scale(${lerp(1.04, 1.14, kb)}) translate(${lerp(10, -14, kb)}px,${lerp(6, -6, kb)}px)`;
+    if (V) $('shopImg').style.backgroundPosition = '22% center';
+    $('h4').style.opacity = seg(t, 43.6, 44.6, x => x); $('h4').style.transform = `translateY(${(1 - seg(t, 43.6, 44.6, eo)) * 26}px)`;
+    shopCard.style.opacity = seg(t, 44.8, 45.6, x => x);
+    addr.style.opacity = seg(t, 45.4, 46.2, x => x);
+  }
+  /* S6 end 49–54 */
+  const enA = seg(t, 49.0, 50.0, x => x);
+  show('endScene', enA);
+  if (enA > 0) {
+    $('h5').style.top = (V ? 660 : 300) + 'px';
+    $('h5').style.transform = `translateY(${(1 - seg(t, 49.2, 50.4, eo)) * 30}px)`;
+    endHud.style.transform = `translateX(${(t - 49) * -12}px)`;
+  }
+}
+window.seek = seek;
+window.DUR = DUR;
+/* ---------- readiness ---------- */
+async function ready() {
+  const urls = new Set([IMG(DATA.map.img), DATA.shop, IMG(DATA.viewer.img), ...DATA.cards.map(c => IMG(c.img))]);
+  await Promise.all([...urls].map(u => new Promise(res => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.onload = () => i.decode().then(res, res); i.onerror = () => { console.error('IMG FAIL ' + u); res(); }; i.src = u; })));
+  const txt = document.body.innerText + '0123456789/·◉○ mSTOPAMKC도착';
+  await Promise.all([
+    document.fonts.load('700 40px "Noto Serif KR"', txt), document.fonts.load('900 40px "Noto Serif KR"', txt),
+    document.fonts.load('400 20px "IBM Plex Mono"', txt), document.fonts.load('600 20px "IBM Plex Mono"', txt),
+    document.fonts.load('400 20px Pretendard', txt), document.fonts.load('500 20px Pretendard', txt), document.fonts.load('700 20px Pretendard', txt)
+  ]);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? (i.decode ? i.decode().catch(() => { }) : 0) : new Promise(r => { i.onload = i.onerror = r; })));
+  seek(+(Q.get('t') || 0));
+  window.__ready = true;
+}
+ready();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지도 위의 코레아 — TJKIM COLLECTION</title>
+<meta name="description" content="섬에서 길쭉한 반도로, 그리고 지금의 모양으로. 1578년부터 1890년대까지 서양 지도에 그려진 코레아를 연도 슬라이더로 넘겨 봅니다.">
+<meta name="theme-color" content="#0B1018">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="proto-bar">
+  <span>기획안 006 샘플 — 데이터·사진은 시안용</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <div class="brand">
+      <a class="brand__name" href="../042/index.html" aria-label="TJKIM COLLECTION 회사 홈페이지로">TJKIM COLLECTION</a>
+      <a class="brand__sub" href="#top">지도 위의 코레아</a>
+    </div>
+    <nav class="nav__links" aria-label="이 쪽의 차례">
+      <a href="#timeline">연대 슬라이더</a>
+      <a href="#scenes">네 장면</a>
+      <a href="#compare">비교 보기</a>
+      <a href="#drawer">지도 서랍</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. 첫 화면 -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Corea on Western maps · 1578 — 1890s</p>
+      <h1 class="hero__title">400년 전,<br>한국은 <em>섬</em>이었다</h1>
+      <p class="hero__lede">400년 전 유럽 사람들은 한국이 섬이라고 생각했어요.<br>TJ Kim 의 지도 서랍을 연도순으로 열면, 그 생각이 바뀌어 가는 과정이 보입니다.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#timeline">연도를 넘겨 보기</a>
+        <a class="tlink" href="#scenes">네 장면으로 읽기 →</a>
+      </div>
+      <dl class="hero__stats" id="heroStats"></dl>
+    </div>
+
+    <figure class="hero__fig">
+      <div class="frame hero__frame">
+        <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
+        <div class="fit hero__view" id="heroView" data-map="6">
+          <img src="../assets/img/06-orbis-terrarum.jpg" alt="1594년 플란시오 양반구 세계지도의 동아시아 부분. 코리아가 붉은 섬으로 그려져 있다." width="1024" height="723">
+          <svg class="ring" aria-hidden="true"><ellipse pathLength="1"/></svg>
+          <span class="hero__pin" id="heroPin" aria-hidden="true">COREA</span>
+        </div>
+      </div>
+      <figcaption class="figcap">
+        <em>Orbis Terrarum Typus</em> — Petrus Plancius, <b class="yr">1594</b>
+        <span>“적색으로 표시된 코리아는 반도가 아닌 섬으로 그려져 있다.” · 영인본 · 출처 tmecca.com</span>
+      </figcaption>
+    </figure>
+  </div>
+  <a class="hero__down" href="#timeline" aria-label="연대 슬라이더로 내려가기"><span></span></a>
+</section>
+
+<!-- 2. 연대 슬라이더 -->
+<section class="tl" id="timeline" aria-labelledby="tlTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Timeline</p>
+      <h2 class="h2" id="tlTitle">연도를 끌면, 그 해에 가장 가까운 지도가 뜹니다</h2>
+      <p class="lede">눈금 위 막대는 사진이 있는 한국 관련 소장 지도의 10년 단위 개수입니다. 붉은 점은 이야기의 열쇠가 되는 대표 지도 <span id="sceneCount">13</span>장(영인본)입니다.</p>
+    </header>
+
+    <div class="tl__ctrl">
+      <div class="tl__readout" aria-hidden="true">
+        <span class="tl__year" id="tlYear">1594</span>
+        <span class="tl__near" id="tlNear"></span>
+      </div>
+      <div class="tl__scale" id="tlScale">
+        <div class="tl__bars" id="tlBars" aria-hidden="true"></div>
+        <div class="tl__marks" id="tlMarks"></div>
+        <input class="tl__range" id="tlRange" type="range" min="1500" max="1950" step="1" value="1594"
+               aria-label="연도 슬라이더 (왼쪽·오른쪽 화살표: 이전·다음 대표 지도)">
+        <div class="tl__axis" id="tlAxis" aria-hidden="true"></div>
+      </div>
+      <p class="tl__hint">화살표 키 ← → 로 대표 지도를 하나씩 넘길 수 있어요. 손가락으로 끌어도 됩니다.</p>
+    </div>
+
+    <div class="tl__body">
+      <div class="tl__stagewrap">
+        <div class="frame tl__frame">
+          <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
+          <div class="fit tl__view" id="tlView">
+            <img id="tlImg" src="../assets/img/06-orbis-terrarum.jpg" alt="" width="1024" height="723">
+            <svg class="ring" aria-hidden="true"><ellipse pathLength="1"/></svg>
+            <div class="veil" id="tlVeil"></div>
+            <div class="loupe" id="loupe" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="tl__tools">
+          <button class="chip" id="tlZoom" type="button" aria-pressed="false">코레아 부분 확대</button>
+          <button class="chip" id="tlOpen" type="button">크게 보기 · 전문</button>
+          <span class="tl__loupehint">지도 위에 마우스를 올리면 돋보기</span>
+        </div>
+      </div>
+
+      <article class="tl__card" id="tlCard" aria-live="polite">
+        <p class="badge badge--rep">영인본 · 복제 지도</p>
+        <p class="tl__cardyear"><span class="yr" id="cYear">1594</span></p>
+        <h3 class="tl__ko" id="cKo"></h3>
+        <p class="latin" id="cLatin"></p>
+        <p class="tl__maker" id="cMaker"></p>
+        <p class="tl__desc" id="cDesc"></p>
+        <button class="tlink tl__more" id="cMore" type="button" aria-expanded="false">설명 전문 펼치기</button>
+        <div class="look">
+          <p class="look__h">이 지도에서 볼 것</p>
+          <ul id="cLook"></ul>
+        </div>
+        <div class="tl__variants" id="cVar"></div>
+        <p class="src">설명 출처: tmecca.com (2015년 게시물) · 크기 <span id="cSize"></span></p>
+        <div class="tl__nav">
+          <button class="navbtn" id="tlPrev" type="button"><span aria-hidden="true">←</span> <span id="tlPrevT"></span></button>
+          <button class="navbtn" id="tlNext" type="button"><span id="tlNextT"></span> <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </div>
+
+    <div class="strip">
+      <div class="strip__head">
+        <h3 class="h3" id="stripTitle">이 시대의 다른 소장 지도</h3>
+        <a class="tlink" href="#drawer" id="stripMore">서랍에서 이 시대 전체 보기 →</a>
+      </div>
+      <p class="strip__sub" id="stripSub"></p>
+      <div class="strip__row" id="stripRow" tabindex="0" aria-label="이 시대의 다른 소장 지도 (가로로 넘기기)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 네 장면 -->
+<section class="scenes" id="scenes" aria-labelledby="scTitle">
+  <div class="wrap scenes__grid">
+    <div class="scenes__stagewrap">
+      <div class="frame scenes__frame">
+        <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
+        <div class="scenes__view" id="scView">
+          <div class="fit scenes__layer" data-map="6" data-focus="island"><img src="../assets/img/06-orbis-terrarum.jpg" alt="1594년 플란시오 세계지도의 동아시아 부분. 코리아가 붉은 섬으로 그려져 있다." loading="lazy"></div>
+          <div class="fit scenes__layer" data-map="10"><img src="../assets/img/10-iaponia-regnum.jpg" alt="1655년 블라우 일본왕국도의 한반도 부분." loading="lazy"></div>
+          <div class="fit scenes__layer" data-map="3"><img src="../assets/img/03-coree-red.jpg" alt="1735년 당빌의 조선왕국전도." loading="lazy"></div>
+          <div class="fit scenes__layer" data-map="7" data-focus="sea"><img src="../assets/img/07-japan-korea-1794.jpg" alt="1794년 로리 앤 휘틀 지도. 동해에 COREAN SEA 표기." loading="lazy"></div>
+          <svg class="ring" id="scRing" aria-hidden="true"><ellipse pathLength="1"/></svg>
+          <div class="veil" id="scVeil"></div>
+        </div>
+      </div>
+      <p class="figcap figcap--sc" id="scCap"><em>Petrus Plancius</em>, <b class="yr">1594</b></p>
+    </div>
+
+    <div class="scenes__text">
+      <header class="sec-head scenes__head">
+        <p class="eyebrow">Four scenes</p>
+        <h2 class="h2" id="scTitle">네 장면으로 읽는<br>섬에서 반도까지</h2>
+        <p class="lede">스크롤을 내리면 왼쪽 지도가 그 장면의 코레아로 천천히 다가갑니다.</p>
+      </header>
+
+      <article class="chapter" data-i="0">
+        <p class="chapter__no">① 1500~1600년대</p>
+        <span class="chapter__year yr">1594</span>
+        <h3>섬으로 그려진 코리아</h3>
+        <blockquote>“적색으로 표시된 코리아는 반도가 아닌 섬으로 그려져 있다.”</blockquote>
+        <p>플랑드르의 천문학자이며 지도제작가인 페트로 플란시오의 양반구 세계지도. 동아시아 표현이 비교적 상세한 지도에서도 코리아는 섬이었습니다.</p>
+        <p class="src">원문: tmecca.com (2015) — 페트로 플란시오, 양반구 세계지도 · 영인본</p>
+        <button class="tlink" type="button" data-goto="1594">슬라이더에서 1594년 열기 →</button>
+      </article>
+
+      <article class="chapter" data-i="1">
+        <p class="chapter__no">② 1655 블라우</p>
+        <span class="chapter__year yr">1655</span>
+        <h3>처음 제대로 그려진 반도</h3>
+        <blockquote>“일본왕국도이지만, 한반도가 제대로 나타난 최초의 지도이기도 하다.”</blockquote>
+        <p>요안 블라우가 1655년 마르티노 마르티니의 &lt;신중국지도첩&gt;을 출판했고, 이 책에 조선왕국전도와 이 일본지도가 실려 있습니다.</p>
+        <p class="src">“최초”는 원문 표현입니다. 원문: tmecca.com (2015) — 요안 블라우, 일본왕국도 · 영인본</p>
+        <button class="tlink" type="button" data-goto="1655">슬라이더에서 1655년 열기 →</button>
+      </article>
+
+      <article class="chapter" data-i="2">
+        <p class="chapter__no">③ 1735 당빌</p>
+        <span class="chapter__year yr">1735</span>
+        <h3>실측에 바탕한 조선왕국전도</h3>
+        <blockquote>“… 청나라 강희제 때 예수회 선교사들이 1708년부터 1717년까지 중국 전역을 측량해 편찬한 황여전람도(皇輿全覽圖)가 프랑스에 전해졌기 때문이다.”</blockquote>
+        <p>프랑스 왕실 지리학자 당빌이 1730년대 파리에서 제작한 지도로, 1735년 뒤 알드가 펴낸 &lt;중국지&gt;에 삽입되어 처음 세상에 알려졌습니다. 지도 조각가 콘데가 동판에 새겨 인쇄한 뒤 채색했습니다.</p>
+        <p class="src">원문: tmecca.com (2015) — 당빌, 조선왕국전도 · 영인본</p>
+        <button class="tlink" type="button" data-goto="1735">슬라이더에서 1735년 열기 →</button>
+      </article>
+
+      <article class="chapter" data-i="3">
+        <p class="chapter__no">④ 1700~1800년대</p>
+        <span class="chapter__year yr">1794</span>
+        <h3>바다의 이름 — 지도에 적힌 글자</h3>
+        <blockquote>“동해는 크게 한국해(COREAN SEA)로 표기되어 있다.”</blockquote>
+        <p>로리 앤 휘틀의 1794년 지도는 조선을 팔도로 나누어 색으로 구분했습니다. 3년 뒤 카시니의 지도는 <span class="q">“동해에 바다 명칭이 없는 것이 특징”</span>입니다. 소장 원본 목록에도 바다 이름이 적힌 지도들이 있습니다.</p>
+        <ul class="seanames" id="seaNames"></ul>
+        <p class="src">원문: tmecca.com (2015) · 소장 목록 ‘작품설명(한글)’. 지도에 적힌 글자만 옮겼습니다.</p>
+        <button class="tlink" type="button" data-goto="1794">슬라이더에서 1794년 열기 →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 비교 보기 -->
+<section class="cmp" id="compare" aria-labelledby="cmpTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Before / After</p>
+      <h2 class="h2" id="cmpTitle">두 지도를 겹쳐 놓고, 가운데 막대를 밀어 보세요</h2>
+      <p class="lede">두 지도 모두 코레아 부분을 같은 크기로 맞춰 겹쳤습니다. 지도마다 축척과 방향이 달라 정확히 겹치지는 않습니다.</p>
+    </header>
+
+    <div class="cmp__controls">
+      <div class="cmp__presets" id="cmpPresets" role="group" aria-label="추천 비교"></div>
+      <div class="cmp__selects">
+        <label>왼쪽 <select id="cmpA"></select></label>
+        <label>오른쪽 <select id="cmpB"></select></label>
+      </div>
+    </div>
+
+    <div class="frame cmp__frame">
+      <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
+      <div class="cmp__view" id="cmpView">
+        <div class="fit cmp__layer cmp__layer--a" id="cmpLayerA"><img alt="" id="cmpImgA"></div>
+        <div class="fit cmp__layer cmp__layer--b" id="cmpLayerB"><img alt="" id="cmpImgB"></div>
+        <div class="cmp__label cmp__label--a" id="cmpLabA"></div>
+        <div class="cmp__label cmp__label--b" id="cmpLabB"></div>
+        <div class="cmp__bar" id="cmpBar"><span class="cmp__grip" aria-hidden="true">‹ ›</span></div>
+        <input class="cmp__range" id="cmpRange" type="range" min="0" max="100" step="1" value="50" aria-label="비교 막대 위치 (왼쪽·오른쪽 화살표)">
+      </div>
+    </div>
+    <p class="figcap" id="cmpCap"></p>
+  </div>
+</section>
+
+<!-- 5. 지도 서랍 -->
+<section class="drawer" id="drawer" aria-labelledby="drTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">The map drawer</p>
+      <h2 class="h2" id="drTitle">지도 서랍 — 사진이 있는 한국 관련 소장 지도</h2>
+      <p class="lede">TJ Kim 이 실제로 가지고 있는 원본 지도입니다 (제목에 Reproduction 이 붙은 것은 복제본으로 따로 표시). 사진을 누르면 목록 설명을 볼 수 있어요.</p>
+    </header>
+
+    <div class="dr__filters">
+      <div class="dr__group" role="group" aria-label="시대">
+        <span class="dr__label">시대</span>
+        <div class="dr__chips" id="drEra"></div>
+      </div>
+      <div class="dr__group" role="group" aria-label="제작국">
+        <span class="dr__label">제작국 <small>(목록 글자로 추정)</small></span>
+        <div class="dr__chips" id="drCountry"></div>
+      </div>
+      <label class="dr__check"><input type="checkbox" id="drKo"> 한글 설명이 있는 것만</label>
+    </div>
+    <p class="dr__count" id="drCount" aria-live="polite"></p>
+    <ul class="dr__grid" id="drGrid"></ul>
+    <div class="dr__morewrap"><button class="btn btn--ghost" id="drMore" type="button">더 보기</button></div>
+  </div>
+</section>
+
+<!-- 6. 마무리 -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2 class="h2 visit__title">이 지도들을 직접 보고 싶다면</h2>
+    <p class="lede">화면 속 지도는 대부분 실제로 서랍에 있습니다. 종이의 질감과 손으로 칠한 색은 직접 볼 때 가장 잘 보여요.</p>
+    <div class="visit__grid">
+      <a class="visit__card" href="../001/index.html">
+        <span class="visit__no">001</span>
+        <strong>수집가를 만나는 집 — 방문 예약</strong>
+        <span>TJ Kim 의 전시장에서 원본을 직접 보고 이야기를 듣습니다.</span>
+      </a>
+      <a class="visit__card" href="../004/index.html">
+        <span class="visit__no">004</span>
+        <strong>작품 대여 · 전시 패키지</strong>
+        <span>“섬에서 반도로” 지도 몇 점을 학교·도서관·카페 벽에 빌려 걸 수 있습니다.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><strong>TJKIM COLLECTION</strong> · 티메카코리아 · Kim’s Old Prints</p>
+    <p>대표 지도 16점: 영인본(복제) — 설명 tmecca.com 2015년 게시물. 소장 지도: 엑셀 목록(2026-12-11)의 공개 열과 드라이브 사진. 가격은 싣지 않습니다.</p>
+    <p>동해 표기는 지도와 목록에 적힌 글자를 옮긴 것입니다. 사진은 소장자 계정에서만 보이며, 보이지 않을 때는 글자 카드로 대신합니다.</p>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle">
+  <button class="dlg__close" id="dlgClose" type="button" aria-label="닫기">×</button>
+  <div class="dlg__body" id="dlgBody"></div>
+</dialog>
+
+<script src="../assets/maps.js"></script>
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

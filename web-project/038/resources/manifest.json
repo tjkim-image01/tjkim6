@@ -1,0 +1,479 @@
+[
+  {
+    "id": "H-01",
+    "variant": "b",
+    "status": "reserve",
+    "source": "generated/H-01_b.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1086,
+      1448
+    ],
+    "model": "A",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Vertical portrait 3:4, single photograph. Full-length Korean woman from reference on far left, keep her facial identity, navy tailored suit, low ponytail, tiny gold earrings. Quiet unsmiling confidence, body in three-quarter view toward camera, hand at her lapel, sculptural asymmetric stance. Waist-height camera looking level, floor visible, feet complete. On right a large vertical brass conservation frame with a generous mat and an unmistakable, sharply bevelled VERTICAL inner aperture exactly 1 wide by 1.41 high (e.g. 300 wide by 423 high), its entire interior uniformly blank ivory. Give it space apart from her body. Dark midnight blue wall, crisp round spotlight grazing it, dramatic falloff. Clean opulent high-contrast Fall fashion campaign. Editorial luxury photography, gallery-grade presentation, quiet luxury, clean and minimal, muted palette of ivory #F4EFE6, deep navy #13294B, brass #B08D57, ink black, natural skin texture, no text, no logos, no signage, no watermark. Every frame perfectly front-facing and level, vertically and horizontally aligned, wide plain ivory mat and EMPTY flat ivory center, no artwork, map, or print. No celebrity likeness, no faux antiques, no pictograms or written dimensions.",
+    "frames": [
+      {
+        "x": 554,
+        "y": 270,
+        "w": 356,
+        "h": 510,
+        "orient": "port",
+        "placement": {
+          "x": 554,
+          "y": 274,
+          "w": 356,
+          "h": 502
+        }
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 45,
+      "y": 80,
+      "w": 1005,
+      "h": 1350
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/2차검토/H-01_b.jpg",
+    "proof_scan": "01-coree-purple.jpg",
+    "notes": "frames는 측정한 빈 창, placement는 그 안에 작품을 비율 유지로 맞추는 영역. 모바일에서는 프레임과 인물을 보존하도록 전체 이미지 표시."
+  },
+  {
+    "id": "H-01",
+    "variant": "c",
+    "status": "selected",
+    "source": "generated/H-01_c.png",
+    "chosen": "H-01_c.png",
+    "web": null,
+    "size": [
+      1086,
+      1448
+    ],
+    "model": "A",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Vertical portrait 3:4, a second distinct full-length fashion editorial for the same gallery. Model from reference on RIGHT, same face, navy tailored trouser suit, low ponytail. Unsmiling profile-three-quarter gaze to the empty frame on her LEFT, hand in trouser pocket, weight on back leg. Low waist-height camera, lens parallel to vertical wall. Sharply defined offset circular spotlight, rich shadowed navy wall tapering to ink, luminous brass accent. Single medium-large horizontal brass frame left with crisply bevel-cut LANDSCAPE inner window of ratio 1.41 wide to 1 high (e.g. 420 by 298), generous mat, entire window blank uniform ivory. Heroically composed with graphic negative space, model entirely clear of frame. Editorial luxury photography, gallery-grade presentation, quiet luxury, clean and minimal, muted palette of ivory #F4EFE6, deep navy #13294B, brass #B08D57, ink black, natural skin texture, no text, no logos, no signage, no watermark. Every frame perfectly front-facing and level, vertically and horizontally aligned, wide plain ivory mat and EMPTY flat ivory center, no artwork, map, or print. No celebrity likeness, no faux antiques, no pictograms or written dimensions.",
+    "frames": [
+      {
+        "x": 177,
+        "y": 322,
+        "w": 416,
+        "h": 286,
+        "orient": "land",
+        "placement": {
+          "x": 183,
+          "y": 322,
+          "w": 403,
+          "h": 286
+        }
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 55,
+      "y": 185,
+      "w": 1000,
+      "h": 1250
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/2차검토/H-01_c.jpg",
+    "proof_scan": "06-orbis-terrarum.jpg",
+    "notes": "frames는 측정한 빈 창, placement는 그 안에 작품을 비율 유지로 맞추는 영역. 모바일에서는 프레임과 인물을 보존하도록 전체 이미지 표시."
+  },
+  {
+    "id": "P-01L",
+    "variant": "a",
+    "status": "conditional",
+    "source": "generated/P-01L_a.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1490,
+      1055
+    ],
+    "model": null,
+    "tool": "OpenAI ImageGen",
+    "prompt": "Re-shoot this product, this time make the innermost window less wide, like one actual horizontal A4 sheet. The left and right mat borders are generously WIDER than the top and bottom borders. Inner mounting opening exactly 141mm wide by 100mm high. Composed as a roomy dark navy wall, spotlit framed ivory mat in the center. Subtly visible sharp straight bevel around its blank sheet. Straight on. Horizontal format. A single still photograph, landscape. Straight-on exclusive gallery catalogue plate: one slim brushed brass horizontal frame centered in a pool of warm spotlight on deep midnight navy wall, surrounding wall in darkness. Frame generously fills composition, all four corners surrounded by breathing room. A wide warm ivory conservation mat has a sharply cut bevel around its single flat blank pale-ivory HORIZONTAL aperture. The inner aperture is precisely ISO A-series landscape, 1.41 units wide for every 1 unit of height (e.g. 705 by 500). No objects, no people. Quietly luminous, restrained, tactile real brass grain, photorealistic museum display. Editorial luxury photography, gallery-grade presentation, quiet luxury, clean and minimal, muted palette of ivory #F4EFE6, deep navy #13294B, brass #B08D57, ink black, natural skin texture, no text, no logos, no signage, no watermark. Every frame perfectly front-facing and level, vertically and horizontally aligned, wide plain ivory mat and EMPTY flat ivory center, no artwork, map, or print. No celebrity likeness, no faux antiques, no pictograms or written dimensions.",
+    "frames": [
+      {
+        "x": 483,
+        "y": 344,
+        "w": 524,
+        "h": 351,
+        "orient": "land",
+        "placement": {
+          "x": 497,
+          "y": 344,
+          "w": 495,
+          "h": 351
+        }
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 175,
+      "y": 128,
+      "w": 1150,
+      "h": 770
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/2차검토/P-01L_a.jpg",
+    "proof_scan": "06-orbis-terrarum.jpg",
+    "notes": "frames는 측정한 빈 창, placement는 그 안에 작품을 비율 유지로 맞추는 영역. 모바일에서는 프레임과 인물을 보존하도록 전체 이미지 표시."
+  },
+  {
+    "id": "L-01",
+    "variant": "b",
+    "status": "revision_requested",
+    "source": "generated/L-01_b.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": "A",
+    "tool": "OpenAI ImageGen",
+    "prompt": "New composition. 16:9 environmental wide shot from across a spacious tall-ceiling apartment. The top third of the room contains one medium walnut picture frame with broad mat and empty ISO A4 landscape window, hanging HIGH AT TOP LEFT, not spanning width. Crop nothing. Its bottom edge at 44 percent of image height. The sofa is at the bottom of photograph. Woman reclining at the far right end, top of her head 67 percent down the photograph. Entirely blank wall for a full horizontal band between frame bottom and woman's head. Make frame MORE SQUARE, only slightly wider than tall; inner mat opening exactly 14.1 wide by 10 tall. Steamless teacup held on lap. Maintain identity from cast reference, muted natural sunlight. One bright WIDE landscape photograph 16:9, contemporary ivory and walnut living room. Large thin brass frame over central-left part of low linen sofa; camera square to back wall; a precisely rectangular empty LANDSCAPE opening in mat, ratio 1.41 width to 1 height, defined by a crisp mat bevel. Frame occupies upper central-left and entire frame ends above sofa with a visible gap. Woman from supplied reference, same face and low ponytail, ivory blouse, navy trousers seated at FAR RIGHT end, completely to the RIGHT of frame, in LOWER RIGHT corner sipping tea. Even the top of her hair is BELOW the bottom rail with a clear strip of blank wall between. Frame high and model low enough to achieve both clearances. No overlap of person, furniture, foliage or shadows on frame. Soft morning light left, refined natural materials, comfortable modern Seoul home, editorial interior photograph. Editorial luxury photography, gallery-grade presentation, quiet luxury, clean and minimal, muted palette of ivory #F4EFE6, deep navy #13294B, brass #B08D57, ink black, natural skin texture, no text, no logos, no signage, no watermark. Every frame perfectly front-facing and level, vertically and horizontally aligned, wide plain ivory mat and EMPTY flat ivory center, no artwork, map, or print. No celebrity likeness, no faux antiques, no pictograms or written dimensions.",
+    "frames": [
+      {
+        "x": 221,
+        "y": 115,
+        "w": 309,
+        "h": 219,
+        "orient": "land",
+        "placement": {
+          "x": 221,
+          "y": 115,
+          "w": 309,
+          "h": 219
+        }
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 130,
+      "y": 28,
+      "w": 1500,
+      "h": 895
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/2차검토/L-01_b.jpg",
+    "proof_scan": "06-orbis-terrarum.jpg",
+    "notes": "frames는 측정한 빈 창, placement는 그 안에 작품을 비율 유지로 맞추는 영역. 모바일에서는 프레임과 인물을 보존하도록 전체 이미지 표시."
+  },
+  {
+    "id": "H-02",
+    "variant": "a",
+    "status": "review",
+    "source": "generated/H-02_a.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": "A",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Wide 16:9 hero adaptation of the attached style reference. Same fictional model A in navy at far right, unsmiling in profile looking left toward artwork, quiet confidence. Precisely the left 40% of composition is uninterrupted dark navy wall for future copy. From x=40% to 80% is a brass landscape conservation frame; on the rightmost fifth model stands completely outside the frame. Frame aperture ISO A4 landscape width:height = 1.414, spans 68% of outer frame width. Spotlight is circular, falling away to ink edges. Editorial luxury gallery photography. Level perpendicular camera, true horizontal and vertical edges. All frames have wide ivory mat, clean bevel around a flat EMPTY ivory center, complete and unobstructed corners. No text, markings, logos, maps, graphics, watermarks or signage. Never render measurements. No faux artwork. Natural tactile materials, no clutter.",
+    "frames": [
+      {
+        "x": 818,
+        "y": 260,
+        "w": 421,
+        "h": 298,
+        "orient": "land",
+        "placement": {
+          "x": 818,
+          "y": 260,
+          "w": 421,
+          "h": 298
+        },
+        "outer_width_px": 603
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/H-02_a.jpg",
+    "proof_scans": [
+      "06-orbis-terrarum.jpg"
+    ],
+    "notes": "웹 배치 시 전체 화면비 유지. 실물 합성본은 검토용.",
+    "generation_original": "generated/생성원본/H-02_a.png",
+    "finishing": "생성 사진의 매트 안쪽 창을 실물 지도 규격으로 정렬."
+  },
+  {
+    "id": "P-02",
+    "variant": "a",
+    "status": "review",
+    "source": "generated/P-02_a.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": null,
+    "tool": "OpenAI ImageGen",
+    "prompt": "16:9 wide front-elevation gallery photo, tightly cropped almost to the edges of a shallow display case. On pale stone plinth, two museum-class black wood frames standing upright, completely level, viewed flat-on. EXACT TARGET LAYOUT: left vertical frame spans x=2%..42% and y=3%..95% of photo. On its ivory mat is a prominent sharply bevelled VERTICAL 1:1.414 empty aperture which spans at least a quarter of full image width (65% of its frame width); large nearly fills height. On the right, horizontal frame spans x=45%..96%; its blank A4 landscape aperture is 66% of its frame width. Frame corners completely visible; glass case barely visible, dark navy behind, a focused circular spotlight, shadowed edges. Both blank ivory paper windows flat and unmarked; all edges level, no text, no other objects, no people.",
+    "frames": [
+      {
+        "x": 176,
+        "y": 170,
+        "w": 421,
+        "h": 594,
+        "orient": "port",
+        "placement": {
+          "x": 176,
+          "y": 170,
+          "w": 421,
+          "h": 594
+        },
+        "outer_width_px": 633
+      },
+      {
+        "x": 881,
+        "y": 370,
+        "w": 558,
+        "h": 397,
+        "orient": "land",
+        "placement": {
+          "x": 881,
+          "y": 370,
+          "w": 558,
+          "h": 397
+        },
+        "outer_width_px": 854
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/P-02_a.jpg",
+    "proof_scans": [
+      "01-coree-purple.jpg",
+      "09-coronelli.jpg"
+    ],
+    "notes": "웹 배치 시 전체 화면비 유지. 실물 합성본은 검토용.",
+    "generation_original": "generated/생성원본/P-02_a.png",
+    "finishing": "생성 사진의 매트 안쪽 창을 실물 지도 규격으로 정렬."
+  },
+  {
+    "id": "L-02",
+    "variant": "a",
+    "status": "review",
+    "source": "generated/L-02_a.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": "B",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Wide 16:9 refined walnut private study, late light. Model B from supplied casting photo in charcoal tailored suit stands at RIGHT edge in profile, neutral attentive unsmiling face turned toward a large empty horizontal brass museum frame in center-left. Just a slim hint of bookshelves at far left with unmarked spines, dark navy wall, distinct soft circular spotlight on frame, shadow at edges. Show artwork window at grand legible scale, 1.414 wide for every 1 high, opening 67% of frame width and at least 30% of full photo width. Frame fully clear of man. Editorial luxury gallery photography. Level perpendicular camera, true horizontal and vertical edges. All frames have wide ivory mat, clean bevel around a flat EMPTY ivory center, complete and unobstructed corners. No text, markings, logos, maps, graphics, watermarks or signage. Never render measurements. No faux artwork. Natural tactile materials, no clutter.",
+    "frames": [
+      {
+        "x": 376,
+        "y": 206,
+        "w": 702,
+        "h": 499,
+        "orient": "land",
+        "placement": {
+          "x": 376,
+          "y": 206,
+          "w": 702,
+          "h": 499
+        },
+        "outer_width_px": 1084
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/L-02_a.jpg",
+    "proof_scans": [
+      "16-doseongdo.jpg"
+    ],
+    "notes": "웹 배치 시 전체 화면비 유지. 실물 합성본은 검토용.",
+    "generation_original": "generated/생성원본/L-02_a.png",
+    "finishing": "생성 사진의 매트 안쪽 창을 실물 지도 규격으로 정렬."
+  },
+  {
+    "id": "C-01",
+    "variant": "a",
+    "status": "review",
+    "source": "generated/C-01_a.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": null,
+    "tool": "OpenAI ImageGen",
+    "prompt": "Landscape 16:9 photorealism. Oblique extreme macro photography of a conservator at work, luxurious editorial analogue feel. Full bleed dark navy felt work surface. A SINGLE loose sheet of UNMOUNTED thick blank cream rag paper sits diagonally on the felt, just its irregular torn feathered deckle edge entering the shot. One ivory cotton-gloved hand is gently holding a brass optical magnifier over the bare edge of this loose sheet, lens displaying enlarged paper fibres. Angled composition, lens in focus, raking warm light, muted colors and deep blue edge shadows, anatomically credible hand. Absolutely nothing else: no mountboard, no frame or mat, no trim, no bevel, no second sheet, no lettering, no symbols, no face. No uniformly aligned rectangles.",
+    "frames": [],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/C-01_a.jpg",
+    "proof_scans": [],
+    "notes": "액자 없는 루페 접사. JPG는 원본 확인용."
+  },
+  {
+    "id": "L-01",
+    "variant": "c",
+    "status": "review",
+    "source": "generated/L-01_c.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1672,
+      941
+    ],
+    "model": "A",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Edit the reference photograph, preserve this centered brass frame, this room, sofa, natural unsmiling woman and serene look. Crucial change: recompose vertically to show more of wall at top. RAISE the frame just enough (one half the height of the woman's head) and LOWER HER HEAD by having her recline a little more onto a cushion at sofa's far right. Her hair's top MUST be at least one whole hand-width LOWER than frame bottom, leaving a clear stripe of wall above her head. Eyes looking toward artwork. Make frame a little taller and wider, approximately 2/3 of sofa width; keep it centered above the sofa with natural gap. Opening is 1.414:1, A4 landscape at exactly two thirds of frame width. Even, cream blank artwork window sharply outlined by bevel, no artwork. Rectilinear interior photograph 16:9, include whole top edge of frame and all four corners. Keep same warm ivory setting, fine shadows, gaze and mood.",
+    "frames": [
+      {
+        "x": 500,
+        "y": 145,
+        "w": 665,
+        "h": 471,
+        "orient": "land",
+        "placement": {
+          "x": 500,
+          "y": 145,
+          "w": 665,
+          "h": 471
+        },
+        "outer_width_px": 1086
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/L-01_c.jpg",
+    "proof_scans": [
+      "06-orbis-terrarum.jpg"
+    ],
+    "notes": "웹 배치 시 전체 화면비 유지. 실물 합성본은 검토용.",
+    "generation_original": "generated/생성원본/L-01_c.png",
+    "finishing": "생성 사진의 매트 안쪽 창을 실물 지도 규격으로 정렬."
+  },
+  {
+    "id": "P-01L",
+    "variant": "b",
+    "status": "review",
+    "source": "generated/P-01L_b.png",
+    "chosen": null,
+    "web": null,
+    "size": [
+      1490,
+      1055
+    ],
+    "model": null,
+    "tool": "OpenAI ImageGen",
+    "prompt": "Create a revised photograph of the supplied single brass frame, same dark navy wall and gold frame. MOST IMPORTANT: ENLARGE the inner opening, dramatically reduce the side mat margins. Physical example: frame exterior 100cm wide, empty central opening 68cm wide and 48cm high, left and right borders 16cm including rails. The opening spans 68% of frame WIDTH, NOT area. Broad unobstructed landscape A4 1.414:1 opening, clean flat blank pale ivory and clear bevel. Frame centered and fills 78% of the wide photo width. Distinct pool of warm spotlight on dark navy with ink-black edges. No person. Editorial luxury gallery photography. Level perpendicular camera, true horizontal and vertical edges. All frames have wide ivory mat, clean bevel around a flat EMPTY ivory center, complete and unobstructed corners. No text, markings, logos, maps, graphics, watermarks or signage. Never render measurements. No faux artwork. Natural tactile materials, no clutter.",
+    "frames": [
+      {
+        "x": 378,
+        "y": 253,
+        "w": 734,
+        "h": 521,
+        "orient": "land",
+        "placement": {
+          "x": 378,
+          "y": 253,
+          "w": 734,
+          "h": 521
+        },
+        "outer_width_px": 1118
+      }
+    ],
+    "safe_area_mobile": {
+      "x": 0,
+      "y": 0,
+      "w": 1490,
+      "h": 1055
+    },
+    "mobile_fit": "contain",
+    "proof": "generated/test/3차검토/P-01L_b.jpg",
+    "proof_scans": [
+      "09-coronelli.jpg"
+    ],
+    "notes": "웹 배치 시 전체 화면비 유지. 실물 합성본은 검토용.",
+    "generation_original": "generated/생성원본/P-01L_b.png",
+    "finishing": "생성 사진의 매트 안쪽 창을 실물 지도 규격으로 정렬."
+  },
+  {
+    "id": "R-01",
+    "type": "real-photo-edit",
+    "status": "internal_review",
+    "source": "real/대표사진/원본/C1_세로_4x5.jpg",
+    "method": "mask composite, background blur / plate; Apple Vision instance/person mattes, contour refinement, normalized Gaussian blur or navy gradient, FFmpeg Lanczos, libjpeg-turbo 4:4:4",
+    "person_pixels": "original",
+    "consent": "pending",
+    "usage": "internal-sample-only",
+    "photo_credit": "whythisjob 인터뷰 (2023)",
+    "publication_clearance": "대표 본인 동의 및 whythisjob 사용 허락 또는 별도 사용 가능한 대표 사진 필요",
+    "size": [
+      540,
+      675
+    ],
+    "source_crop": {
+      "x": 4,
+      "y": 0,
+      "w": 360,
+      "h": 450
+    },
+    "scale": 1.5,
+    "variants": [
+      {
+        "id": "R-01_a",
+        "file": "real/대표사진/편집/R-01_a.jpg",
+        "background": "매장 책장 흐림"
+      },
+      {
+        "id": "R-01_b",
+        "file": "real/대표사진/편집/R-01_b.jpg",
+        "background": "남색 그라데이션"
+      }
+    ],
+    "mask": "real/대표사진/편집/R-01_mask.png",
+    "qa": {
+      "file": "real/대표사진/편집/검수-얼굴차이.png",
+      "method": "원본 동일 크기 기준. 얼굴과 셔츠의 안경 영역에서 두 납품 JPEG의 최대 절대 RGB 오차를 16배 강조. 검정 바깥 영역은 비교에서 제외.",
+      "max_abs_before_jpeg": 0,
+      "after_jpeg_a": {
+        "mean": 0.6044758671641931,
+        "max": 6
+      },
+      "after_jpeg_b": {
+        "mean": 0.6044010511647916,
+        "max": 6
+      }
+    },
+    "framing": "C1 상단에서 정수리가 이미 잘려 있다. 하단 흰 띠를 제외하고 원래의 상단 구도와 손 끝 부분을 유지한 근접 인물 사진.",
+    "site_label": "실제 사진 · 배경 편집"
+  }
+]

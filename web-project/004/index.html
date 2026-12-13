@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM COLLECTION · Rental &amp; Space — 기획안 004 샘플</title>
+<meta name="description" content="옛 지도와 포스터를 한 달 단위로 빌려 거는 작품 대여 · 전시 패키지 · 전시 공간 대관 (기획안 004 샘플)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-bar">
+  <span>기획안 004 샘플 — 데이터·사진은 시안용</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="TJKIM COLLECTION 처음으로">
+      <span class="brand-name">TJKIM COLLECTION</span>
+      <span class="brand-sub">Rental &amp; Space</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <a href="#rental">작품 대여</a>
+      <a href="#packages">전시 패키지</a>
+      <a href="#space">전시 공간</a>
+      <a href="#how">이용 방법</a>
+      <a href="#cases">사례</a>
+      <a href="#quote">견적 문의</a>
+    </nav>
+    <div class="header-actions">
+      <button class="basket-btn" type="button" data-open-basket aria-label="견적 바구니 열기">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="basket-count" data-basket-count>0</span>
+      </button>
+      <a class="btn btn-green btn-sm hide-sm" href="#quote">견적 받기</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO : CSS로 만든 '작품이 걸린 벽' -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="scene" id="heroScene">
+      <div class="wall-light" aria-hidden="true"></div>
+      <div class="wainscot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="floor" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Antique Maps &amp; Prints · Monthly Rental</p>
+          <h1 id="heroTitle">벽 하나에<br>300년의 이야기를<br>걸어 보세요</h1>
+          <p class="hero-lead">사무실 · 카페 · 호텔 · 촬영장에 진짜 옛 지도와 포스터를 한 달 단위로 빌려 드립니다. 액자 · 설치 · 3개월마다 교체 · QR 해설 이름표까지.</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-stage">
+            <div class="frame-wrap">
+              <div class="picture-light" aria-hidden="true"><span class="lamp-bar"></span><span class="lamp-arm"></span></div>
+              <div class="glow" aria-hidden="true"></div>
+              <figure class="frame frame-black hero-frame" id="heroFrame">
+                <div class="mat"><img id="heroImg" src="../assets/img/01-coree-purple.jpg" alt="조선왕국전도 (1737) 영인본"></div>
+              </figure>
+            </div>
+            <div class="wall-label" id="heroLabel">
+              <strong>조선왕국전도</strong>
+              <span>du Halde · 1737</span>
+              <em>영인본 · 액자 S 50×70</em>
+            </div>
+          </div>
+          <div class="console" aria-hidden="true">
+            <div class="console-objects">
+              <span class="books"><i></i><i></i><i></i></span>
+              <span class="vase"><b class="stem s1"></b><b class="stem s2"></b><b class="stem s3"></b></span>
+            </div>
+            <div class="console-top"></div>
+            <div class="console-legs"><i></i><i></i></div>
+          </div>
+          <div class="hero-swap" role="group" aria-label="벽에 걸 작품 바꾸기">
+            <button type="button" class="is-on" data-hero="1" aria-label="조선왕국전도"></button>
+            <button type="button" data-hero="9" aria-label="일본과 한반도 지도"></button>
+            <button type="button" data-hero="16" aria-label="도성도"></button>
+          </div>
+        </div>
+      </div>
+      <p class="scene-note">CSS로 그린 공간 연출 · 실제 설치 사진 아님</p>
+    </div>
+
+    <form class="search-bar wrap" id="searchBar" autocomplete="off">
+      <label class="sb-cell">
+        <span class="sb-label">용도</span>
+        <select name="purpose" data-sync="purpose"></select>
+      </label>
+      <label class="sb-cell">
+        <span class="sb-label">공간 크기</span>
+        <select name="size" data-sync="size"></select>
+      </label>
+      <label class="sb-cell">
+        <span class="sb-label">기간</span>
+        <select name="period" data-sync="period"></select>
+      </label>
+      <button class="btn btn-green sb-submit" type="submit">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        작품 추천 받기
+      </button>
+    </form>
+  </section>
+
+  <!-- HOW -->
+  <section class="section how" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="howTitle">상담부터 교체까지, 네 걸음</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-no">01</span><h3>상담</h3><p>용도 · 벽 크기 · 예산을 알려 주세요. 벽 사진 한 장이면 충분합니다.</p></li>
+        <li><span class="step-no">02</span><h3>추천 시안</h3><p>공간 사진 위에 작품을 걸어 본 시안 2~3안을 보내 드립니다.</p></li>
+        <li><span class="step-no">03</span><h3>설치</h3><p>규격 액자 · 설치 · QR 해설 이름표까지 한 번에. 벽 손상 최소화.</p></li>
+        <li><span class="step-no">04</span><h3>교체 · 반납</h3><p>3개월마다 새 작품으로 교체. 마음에 들면 대여료 일부를 빼고 구매할 수 있습니다.</p></li>
+      </ol>
+      <div class="care-note">
+        <strong>파손 · 보험 안내</strong>
+        <span>대여 작품은 운송·설치 중 보험에 가입됩니다. 원본 종이 자료는 직사광선을 피해 걸며, 햇빛·습기가 많은 카페·식당에는 <b>영인본(복제본)</b>을 권하고 원본은 전시장에 둡니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENTAL -->
+  <section class="section rental" id="rental" aria-labelledby="rentalTitle">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <p class="eyebrow">Artwork Rental</p>
+          <h2 id="rentalTitle">작품 고르기</h2>
+        </div>
+        <p class="sec-desc">대여 가능한 작품만 보여 드립니다. 등급(A/B/C)에 따라 월 요금이 달라지며, 액자는 S · M · L 세 가지 규격으로 통일해 교체가 쉽습니다.</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-selects">
+          <label><span>용도</span><select data-sync="purpose"></select></label>
+          <label><span>공간 크기</span><select data-sync="size"></select></label>
+          <label><span>기간</span><select data-sync="period"></select></label>
+        </div>
+        <div class="seg seg-kind" id="kindSeg" role="group" aria-label="원본 · 영인본">
+          <button type="button" data-kind="all" class="is-on">전체</button>
+          <button type="button" data-kind="original">원본</button>
+          <button type="button" data-kind="replica">영인본</button>
+        </div>
+        <div class="chips" id="regionChips" role="group" aria-label="지역으로 좁히기"></div>
+      </div>
+      <p class="art-count"><span id="artCount"></span></p>
+      <p class="photo-state" id="photoState" hidden></p>
+
+      <div class="reco-summary" id="recoSummary" aria-live="polite"></div>
+      <div class="art-grid" id="artGrid"></div>
+      <div class="more-row"><button type="button" class="btn btn-outline" id="artMore" hidden>작품 더 보기</button></div>
+      <p class="fine">* 표시 요금은 모두 <b>예시 요금</b>입니다 (등급 A 월 15만원 · B 월 12만원 · C 월 9만원부터, 액자 · 설치 · 3개월 교체 포함). 실제 요금은 견적으로 안내합니다. <b>영인본</b> 이미지는 티메카 영인본 지도 16점(tmecca.com 게시 자료), <b>원본</b>은 소장 목록 중 사진이 있는 지도 · 판화에서 고른 대여 후보이며 사진은 소장자 드라이브 사진입니다(권한 있는 브라우저에서만 보임).</p>
+    </div>
+  </section>
+
+  <!-- TRY ON -->
+  <section class="section tryon" id="tryon" aria-labelledby="tryTitle">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <p class="eyebrow">Try it on your wall</p>
+          <h2 id="tryTitle">내 공간에 걸어 보기</h2>
+        </div>
+        <p class="sec-desc">벽 사진을 올리고 작품을 끌어다 놓아 보세요. 모서리 손잡이로 크기를 바꿉니다. 사진은 이 브라우저 안에서만 쓰이고 어디에도 올라가지 않습니다.</p>
+      </div>
+      <div class="try-layout">
+        <div class="try-stage" id="tryStage">
+          <img class="try-photo" id="tryPhoto" alt="" hidden>
+          <div class="try-placeholder" id="tryPlaceholder">
+            <div class="ph-wall"></div>
+            <p>벽 사진이 없으면 기본 벽에 걸어 볼 수 있어요</p>
+          </div>
+          <div class="try-piece" id="tryPiece" style="left:38%;top:16%;width:24%">
+            <figure class="frame frame-black"><div class="mat"><img id="tryImg" src="../assets/img/07-japan-korea-1794.jpg" alt="" draggable="false"></div></figure>
+            <span class="try-handle" id="tryHandle" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="try-controls">
+          <label class="upload">
+            <input type="file" accept="image/*" id="tryFile">
+            <span class="btn btn-outline btn-block">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              벽 사진 올리기
+            </span>
+          </label>
+          <div class="ctl-block">
+            <span class="ctl-label">영인본</span>
+            <div class="try-thumbs" id="tryThumbs"></div>
+          </div>
+          <div class="ctl-block">
+            <span class="ctl-label">원본 (소장품 사진)</span>
+            <div class="try-thumbs" id="tryOrigThumbs"></div>
+            <p class="try-note" id="tryOrigNote" hidden>원본 사진은 소장자 계정 브라우저에서만 보입니다. 지금은 영인본으로 걸어 보세요.</p>
+          </div>
+          <div class="ctl-block">
+            <span class="ctl-label">액자</span>
+            <div class="seg" id="frameSeg">
+              <button type="button" data-frame="black" class="is-on">블랙</button>
+              <button type="button" data-frame="walnut">월넛</button>
+              <button type="button" data-frame="oak">오크</button>
+              <button type="button" data-frame="gold">골드</button>
+            </div>
+          </div>
+          <div class="ctl-block">
+            <label class="ctl-label" for="trySize">크기</label>
+            <input type="range" id="trySize" min="8" max="70" value="24">
+          </div>
+          <div class="ctl-row">
+            <label class="check"><input type="checkbox" id="tryMat" checked> 매트(여백) 넣기</label>
+            <button type="button" class="link-btn" id="tryReset">처음 위치로</button>
+          </div>
+          <div class="try-info" id="tryInfo"></div>
+          <button type="button" class="btn btn-green btn-block" id="tryAdd">이 작품 견적에 담기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section packages" id="packages" aria-labelledby="pkgTitle">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <p class="eyebrow">Exhibition Packages</p>
+          <h2 id="pkgTitle">주제 하나로 묶은 전시 패키지</h2>
+        </div>
+        <p class="sec-desc">도서관 · 지자체 · 학교 · 기업 로비 · 축제를 위한 12~30점 구성. 해설 패널 · 설치 · 철수 · 강연 1회가 함께 갑니다. 모두 소장품으로 바로 꾸릴 수 있는 주제입니다.</p>
+      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section class="section space" id="space" aria-labelledby="spaceTitle">
+    <div class="wrap space-layout">
+      <div class="space-info">
+        <p class="eyebrow">Exhibition Space · Seoul</p>
+        <h2 id="spaceTitle">소장품이 걸린 방을<br>시간 단위로 빌려 드립니다</h2>
+        <p class="sec-desc">서울의 작은 전시장. 옛 지도와 판화가 걸린 방에서 소모임 · 클래스 · 촬영을 할 수 있습니다. 원본 자료는 이 방에서 직접 보실 수 있습니다.</p>
+        <div class="room" aria-hidden="true">
+          <div class="room-wall">
+            <figure class="frame frame-walnut mini"><div class="mat"><img src="../assets/img/14-ptolemy-1.jpg" alt=""></div></figure>
+            <figure class="frame frame-black mini tall"><div class="mat"><img src="../assets/img/05-kingdom-of-korea.jpg" alt=""></div></figure>
+            <figure class="frame frame-walnut mini"><div class="mat"><img src="../assets/img/12-cassini.jpg" alt=""></div></figure>
+          </div>
+          <div class="room-floor"><span class="table"></span></div>
+        </div>
+        <ul class="space-facts">
+          <li><b>위치</b>서울 (상세 주소는 예약 확정 후 안내)</li>
+          <li><b>용도</b>소모임 · 클래스 · 촬영</li>
+          <li><b>운영</b>화–일 10:00–21:00 · 월요일 휴관</li>
+          <li><b>예시 요금</b>시간당 5만원 · 촬영 시간당 9만원</li>
+        </ul>
+      </div>
+      <div class="booking-card">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+          <strong id="calTitle"></strong>
+          <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal" id="calGrid" role="grid"></div>
+        <div class="cal-legend"><span><i class="lg-ok"></i>예약 가능</span><span><i class="lg-no"></i>마감</span><span><i class="lg-closed"></i>휴관 · 지난 날</span></div>
+        <div class="booking-form" id="bookingForm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section cases" id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <p class="eyebrow">Example Scenarios</p>
+          <h2 id="casesTitle">이렇게 걸 수 있어요 <span class="tag-scenario">예시 시나리오</span></h2>
+        </div>
+        <p class="sec-desc">아래는 서비스를 설명하기 위한 <b>가상의 예시</b>입니다. 실제 고객 사례나 설치 사진이 아닙니다. 첫 대여가 이루어지면 실제 사례로 바꿉니다.</p>
+      </div>
+      <div class="case-grid" id="caseGrid"></div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section quote" id="quote" aria-labelledby="quoteTitle">
+    <div class="wrap quote-layout">
+      <div>
+        <p class="eyebrow">Request a Quote</p>
+        <h2 id="quoteTitle">마음에 드는 것을 담아<br>한 번에 견적 받으세요</h2>
+        <p class="sec-desc">작품 · 전시 패키지 · 공간 대관을 바구니에 함께 담을 수 있습니다. 요금은 “월 9만원부터” 정도만 공개하고, 나머지는 공간과 기간을 보고 견적으로 안내합니다.</p>
+        <div class="quote-cta">
+          <button type="button" class="btn btn-green" data-open-basket>견적 바구니 열기 · <span data-basket-count>0</span>건</button>
+          <a class="btn btn-outline" href="#rental">작품 먼저 고르기</a>
+        </div>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>원본만 빌려 주나요?</summary>
+          <p>원본과 영인본(복제본) 둘 다 빌려 드립니다. 햇빛이 드는 카페 · 식당은 영인본을 권하고, 원본은 전시장에서 보실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>대여하다가 사고 싶어지면요?</summary>
+          <p>“대여 후 구매”가 가능합니다. 낸 대여료의 일부를 구매가에서 빼 드립니다.</p>
+        </details>
+        <details>
+          <summary>작품이 파손되면 어떻게 하나요?</summary>
+          <p>운송 · 설치는 보험이 적용됩니다. 대여 중 파손 · 분실은 계약서의 기준에 따르며, 설치 위치(직사광선 · 습기)를 함께 점검해 드립니다.</p>
+        </details>
+        <details>
+          <summary>최소 대여 기간은요?</summary>
+          <p>작품 대여는 3개월 단위를 기본으로 합니다(1개월 단기도 가능, 예시 요금 +20%). 촬영 소품은 일 단위이며 보증금이 있습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand brand-foot"><span class="brand-name">TJKIM COLLECTION</span><span class="brand-sub">Rental &amp; Space</span></div>
+      <p>옛 지도 · 판화 · 포스터 대여 · 전시 패키지 · 전시 공간 (서울)</p>
+    </div>
+    <nav class="foot-nav" aria-label="바닥 메뉴">
+      <a href="#rental">작품 대여</a><a href="#packages">전시 패키지</a><a href="#space">전시 공간</a><a href="#how">이용 방법</a><a href="#cases">사례</a><a href="#quote">견적 문의</a>
+    </nav>
+    <p class="foot-fine">© Tmecca Korea, Inc. · 기획안 004 샘플 페이지 — 요금 · 사례 · 일정은 모두 시안용 예시입니다. 지도 이미지: 티메카 영인본 (tmecca.com).</p>
+  </div>
+</footer>
+
+<!-- 견적 바구니 서랍 -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">견적 바구니</h2>
+    <button type="button" class="icon-btn" data-close-drawer aria-label="닫기">✕</button>
+  </div>
+  <ol class="drawer-steps" id="drawerSteps"><li class="is-on">담은 것</li><li>연락처</li><li>접수</li></ol>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- 모달 -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="닫기">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/maps.js"></script>
+<script src="../assets/items-sample.js"></script>
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

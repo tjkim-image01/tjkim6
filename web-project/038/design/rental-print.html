@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>월간 작품 대여 | TJKIM COLLECTION</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--night:#101b2c;--gold:#dcb980;--ink:#15253a;--muted:#615e58;--paper:#faf7f0;--rule:#d2c8b7;--serif:AppleMyungjo,'Noto Serif KR',serif}
+body{margin:0;font:11pt/1.62 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:var(--ink);print-color-adjust:exact}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+article{width:210mm;height:296.8mm;position:relative;break-after:page;padding:14mm 16mm;background:var(--paper)}
+article:last-child{break-after:auto}
+@media screen{body{background:#aaa}article{margin:12px auto}}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:9pt}
+header{padding-bottom:4mm;border-bottom:.35mm solid;border-color:currentColor}
+header b{font:700 10pt Arial;letter-spacing:.1em}
+footer{position:absolute;bottom:11mm;left:16mm;right:16mm;border-top:.25mm solid var(--rule);padding-top:4mm;color:var(--muted)}
+a{color:inherit;text-decoration:none}
+em{display:block;font:700 9pt Arial;color:#885f2a;letter-spacing:.17em;margin:11mm 0 4mm}
+h1,h2{font:normal 27pt/1.33 var(--serif);letter-spacing:-.055em}
+h3{font-size:15pt;line-height:1.4;letter-spacing:-.03em}
+h2+p{margin:5mm 0 8mm;color:var(--muted);font-size:12pt;max-width:164mm}
+.dark{background:var(--night);color:var(--paper)}
+.dark em,.dark strong{color:var(--gold)}
+.dark footer{color:#d1d7de;border-color:#657181}
+.cover h1{font-size:39pt;line-height:1.32}
+.cover h1 strong{font-weight:normal}
+.cover p{margin:6mm 0 9mm;font-size:13pt;color:#eee}
+.cover figure{position:absolute;bottom:32mm;left:16mm;right:16mm}
+.cover figure>img{width:100%;height:112mm;object-fit:cover}
+.cover figcaption{margin-top:3mm;color:#d2d2d2;font-size:9pt}
+.scene{position:relative}
+.scene>img{width:100%;display:block}
+.scene span{position:absolute;display:grid;place-items:center}
+.scene span img{position:absolute;max-width:91%;max-height:90%;mix-blend-mode:multiply}
+.mini{display:grid;grid-template-columns:52mm 1fr;gap:9mm;align-items:center;padding:5mm 0;border-top:.25mm solid var(--rule)}
+.mini img{display:block;width:52mm;height:44mm;object-fit:contain;background:#e7e0d3}
+.mini b,.piece b{color:#855821;font:700 10pt Arial,'Apple SD Gothic Neo';letter-spacing:.03em}
+.mini p{font-size:11pt;color:#45494c;margin-top:2mm}
+.mini h3{margin:1mm 0}
+.price{display:flex;align-items:baseline;gap:6mm;background:var(--night);color:white;padding:8mm;margin:8mm 0}
+.price strong{font:normal 23pt var(--serif);color:var(--gold)}
+table{width:100%;text-align:left;border-collapse:collapse;margin:5mm 0}
+td,th{padding:4mm 2mm;border-bottom:.25mm solid var(--rule)}
+th{color:#775328;font-size:10pt;border-top:.4mm solid #947d58}
+td:last-child,th:last-child{text-align:right}
+.fine{font-size:9.5pt;color:var(--muted)}
+.info{margin-top:9mm}
+.info p{margin:2mm 0 5mm}
+.row{display:grid;grid-template-columns:40mm auto;border-top:.25mm solid var(--rule);padding:4.5mm 0;gap:5mm}
+.row b{color:#8a5b2c}
+.contact{background:var(--night);color:var(--paper);padding:8mm;margin-top:6mm}
+.contact b{display:block;color:var(--gold);font-size:14pt;margin:3mm 0}
+.contact p{font-size:10pt}
+.piece{display:grid;grid-template-columns:92mm 1fr;gap:8mm;align-items:center;border-top:.25mm solid var(--rule);padding:7mm 0;height:101mm}
+.piece figure{width:92mm;height:86mm;background:#e9e3d8;display:grid;place-items:center}
+.piece img{max-width:89mm;max-height:83mm}
+.piece h3{font:normal 17pt/1.35 var(--serif);margin:2.5mm 0}
+.piece p{font-size:10.8pt;line-height:1.58;margin:4mm 0 0}
+.piece small{display:block;font:9pt Arial,'Apple SD Gothic Neo';color:var(--muted);margin-top:2mm}
+.cat h2{margin-bottom:6mm}
+.cat em{margin-top:8mm}
+.idx td,.idx th{font-size:10pt;padding:2.1mm 1mm}
+.idx h2+p{font-size:11pt;margin:3mm 0 5mm}
+.idx .contact{margin-top:6mm}
+.cover .poster{display:flex;align-items:center;justify-content:space-between;gap:3mm;padding:6mm;background:#e9e3d8;height:107mm}
+.poster img{width:32%;max-height:94mm;object-fit:contain}
+</style>
+<body>
+<script src="../rental.js"></script>
+<script src="../resources/scenes.js"></script>
+<script>
+const catalog=location.search.includes('catalog'), works=window.RENTAL_ART;
+const title=catalog?'작품 카탈로그':'기업·기관 브로슈어';
+document.title='TJKIM COLLECTION | 월간 작품 대여 · '+title;
+const art=i=>'<img alt="'+works[i].title+'" src="../resources/rental/'+works[i].code+'.jpg">';
+const scene=(k,i)=>{
+ const s=window.SCENES_038[k], [x,y,w,h]=s.frames[0];
+ return '<div class="scene"><img src="../resources/web/'+k+'.webp"><span style="left:'+100*x/s.w+'%;top:'+100*y/s.h+'%;width:'+100*w/s.w+'%;height:'+100*h/s.h+'%">'+art(i)+'</span></div>';
+};
+const contact='<div class="contact">㈜티메카코리아 &nbsp; / &nbsp; 월간 작품 대여 상담<b><a href="tel:025819962">02-581-9962</a>　 <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a></b><p>서울 서대문구 증가로 12 연희우체국 2층　·　TJKIM COLLECTION</p></div>';
+let n=0;
+function page(css,contents){
+ n++;
+ document.body.insertAdjacentHTML('beforeend','<article class="'+css+'"><header><b>TJKIM COLLECTION</b><span>월간 작품 대여　/　'+title+'</span></header>'+contents+'<footer><span>㈜티메카코리아　 ·　 2026. 12　 /　 '+(catalog?'소장품 선별 목록':'기업·기관 제안용')+'</span><span>0'+n+'　/　0'+(catalog?8:4)+'</span></footer></article>');
+}
+function mini(i,place,text){
+ const w=works[i];
+ return '<section class="mini">'+art(i)+'<div><b>'+w.code+'　 /　 '+place+'</b><h3>'+w.title+' · '+w.year+'</h3><p>'+text+'</p></div></section>';
+}
+function rows(items){return items.map(([h,t])=>'<div class="row"><b>'+h+'</b><p>'+t+'</p></div>').join('')}
+if(!catalog){
+ page('dark cover','<em>MONTHLY ART RENTAL</em><h1>한 달에 한 점,<br><strong>로비가 전시장이 됩니다.</strong></h1><p>고지도와 판화, 서울올림픽 미술 작품까지.<br>공간에 맞는 원본을 골라 직접 설치하고 매달 한 번 교체합니다.</p><figure>'+scene('H-02',2)+'<figcaption>로비 연출 예시　 /　 M-03 일본과 조선왕국도　 ·　 AI 공간 이미지에 소장품 사진을 배치했습니다.</figcaption></figure>');
+ page('','<em>01　 /　 SPACES</em><h2>사람들이 머무는 시간에 맞춰</h2><p>로비에서는 멀리서도 읽히는 큰 그림을, 대화를 나누는 자리에는 가까이 다가가면 새로운 이야기가 보이는 작품을 권합니다.</p>'+
+ mini(0,'본사 로비','방문객이 기다리는 동안 항해자의 길을 따라갈 수 있게 해설 카드를 곁들입니다. 해외 지사가 있는 도시를 찾아보는 것도 좋습니다.')+
+ mini(8,'회의실','멀리서 본 흰 화면이 한 걸음 다가가면 수많은 짧은 흔적으로 바뀝니다. 회의실을 드나들 때마다 다른 인상을 남깁니다.')+
+ mini(4,'도서관 · 연구기관','열람실로 향하는 길에 병풍 앞 학자의 초상을 걸어 보세요. 인물의 옷차림과 자세를 책 속 기록과 비교할 수 있습니다.')+
+ '<p class="fine">소장 목록의 지도·인쇄물 중 정가 100만 원 이상은 964종입니다. 위 세 점은 제안 예시로, 실제 대여 여부는 작품 상태와 일정에 따라 달라집니다.</p>');
+ page('','<em>02　 /　 MONTHLY PLAN</em><h2>몇 점을, 얼마 동안 걸까요?</h2><div class="price">월 구독료 예시 <strong>한 점 15만 원부터</strong></div><h3>매달 한 번, 방문 교체까지</h3><p>기본 액자와 보호 포장, 첫 설치, 해설 카드, 월 1회 교체와 회수를 포함합니다. 설치 위치가 여러 곳이면 공간별로 작품을 나눠 제안합니다.</p><table><thead><tr><th>설치 예시</th><th>동시 전시</th><th>월 예산</th><th>3개월 예산</th></tr></thead><tbody><tr><td>응접실 한 곳</td><td>1점</td><td>15만 원</td><td>45만 원</td></tr><tr><td>로비와 회의실</td><td>2점</td><td>30만 원</td><td>90만 원</td></tr><tr><td>로비와 각 층 라운지</td><td>4점</td><td>60만 원</td><td>180만 원</td></tr></tbody></table><p class="fine">기본 단가를 적용한 예산 예시입니다. 작품별 요금과 보증금, 보험, 부가세 적용 여부, 특수 시공 및 원거리 운송 비용은 개별 견적서에서 확인해 주세요.</p><div class="info"><h3>한 공간을 위한 3개월 전시안</h3><p>같은 벽에 크기가 비슷한 세로 작품을 바꿔 거는 구성입니다.</p></div>'+
+ rows([['첫 달　P-04','대한항공의 관광 포스터로 방문객을 맞습니다.'],['둘째 달　S-02','김기창의 흰 호랑이로 서울올림픽의 기억을 꺼냅니다.'],['셋째 달　S-04','야코브 아감의 원과 세로선으로 색의 변화를 보여 줍니다.']]));
+ page('','<em>03　 /　 NEXT STEPS</em><h2>벽 사진 한 장으로 시작합니다.</h2><p>설치할 벽의 전체 사진, 가로 폭과 높이, 지역, 희망일을 보내 주세요. 관심 작품 번호를 적어 주시면 대여 가능 여부를 함께 확인합니다.</p>'+
+ rows([['01　공간 상담','방문객의 동선, 빛이 드는 방향, 기존 레일과 벽 재질을 살핍니다. 시설 출입 절차와 작업 가능한 시간도 알려 주세요.'],['02　작품과 견적','작품 사진과 크기, 월별 교체안, 견적을 검토합니다. 계약 전 보증금과 보험 범위, 최소 기간과 해지 조건을 정합니다.'],['03　설치','무산성 매트와 액자로 작품을 보호하고 전용 상자로 운반합니다. 설치 전후 상태를 담당자와 함께 기록합니다.'],['04　월 1회 교체','방문 일정을 맞춰 지난 작품을 회수하고 새 작품을 설치합니다. 추가 방문이 필요하면 비용과 일정을 먼저 협의합니다.'],['05　관리와 반납','손상이 생기면 작품을 옮기지 말고 연락해 주세요. 종료 희망 시 다음 교체 전에 회수를 요청하고 상태 확인 후 보증금을 정산합니다.']])+contact);
+}else{
+ page('dark cover','<em>RENTAL COLLECTION　 /　 12 WORKS</em><h1>월간 작품 대여<br><strong>작품 카탈로그</strong></h1><p>고지도에서 서울올림픽까지, 소장품 열두 점을 제안합니다.<br>작품 번호로 대여 일정과 견적을 문의하세요.</p><figure><div class="poster">'+art(4)+art(9)+art(11)+'</div><figcaption>P-01 한국의 학자　　 /　　 S-02 동방의 신비한 별　　 /　　 S-04 평화의 메시지</figcaption></figure>');
+ const themes=['고지도','한국의 모습','서울올림픽 미술 작품'];
+ for(let i=0;i<12;i+=2){
+ const group=Math.floor(i/4);
+ page('cat','<em>'+['MAPS','KOREA IN PRINT','SEOUL 1988'][group]+'　 /　 0'+(i%4/2+1)+'</em><h2>'+themes[group]+'</h2>'+works.slice(i,i+2).map((w,j)=>'<div class="piece"><figure>'+art(i+j)+'</figure><section><b>'+w.code+'　 /　 '+w.room+'</b><h3>'+w.title+'</h3><div>'+w.maker+' · '+w.year+'</div><div>'+w.size+'</div><small>품번　'+w.no+'</small><p>'+w.desc+'</p></section></div>').join(''));
+ }
+ page('idx','<em>INDEX　 /　 ENQUIRIES</em><h2>대여 문의용 작품 목록</h2><p>검토할 작품 번호와 설치 장소, 희망 기간을 알려 주세요. 월 구독료 예시는 한 점에 15만 원부터입니다. 작품과 설치 조건에 따라 견적이 달라집니다.</p><table><thead><tr><th>번호</th><th>작품명</th><th>목록상 크기</th><th>추천 공간</th><th>쪽</th></tr></thead><tbody>'+works.map((w,i)=>'<tr><td>'+w.code+'</td><td>'+w.title+'</td><td>'+w.size+'</td><td>'+w.room+'</td><td>'+(2+Math.floor(i/2))+'</td></tr>').join('')+'</tbody></table><p class="fine">사진과 제원은 TJKIM COLLECTION 소장 목록(2026. 12. 11.) 기준입니다. 일부 작품명은 읽기 쉽게 줄였습니다. 액자를 포함한 최종 크기, 작품 상태, 예약 일정과 대여 가능 여부를 계약 전에 확인합니다.</p>'+contact);
+}
+</script>
+</body>
+</html>

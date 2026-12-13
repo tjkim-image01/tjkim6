@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>038 · 시안 검토 (1차 · 2차 · 3차)</title>
+<style>
+body{margin:0;background:#141414;color:#F4EFE6;font:15px/1.6 -apple-system,"Pretendard",sans-serif}
+header{padding:28px 32px 8px}h1{margin:0;font-size:22px;letter-spacing:.02em}header p{margin:4px 0 0;color:#B08D57}
+h2{font-size:15px;color:#B08D57;margin:36px 32px 12px;font-weight:600;letter-spacing:.08em}
+.row{display:grid;gap:18px;padding:0 32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure{margin:0;background:#1E1C19;border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{padding:10px 14px;font-size:13px;color:#cfc6b6}figcaption b{color:#F4EFE6}
+.bad{color:#E07A63}.ok{color:#8FC79A}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:96vh}
+figcaption a{color:#e6cb98}
+</style></head><body>
+<header><h1>038 · 시안 검토 — 1차 · 2차 · 3차 (Codex)</h1><p>AI 생성 이미지 · 액자 안은 비워 둠 · 사진을 누르면 크게 보기</p></header>
+<h2>3차 · 우선순위 1 검토</h2>
+<div class="row">
+<figure><img src="test/3차검토/H-02_a.jpg" alt="첫 화면 가로판"><figcaption><b>첫 화면 가로판</b> · 왼쪽 헤드라인 여백과 모델 A의 시선<br>플란시오 세계지도 · <a href="H-02_a.png">원본 PNG</a></figcaption></figure>
+<figure><img src="test/3차검토/P-02_a.jpg" alt="진열장"><figcaption><b>진열장</b> · 세로·가로 액자 두 점<br>조선왕국전도 · 코로넬리 · <a href="P-02_a.png">원본 PNG</a></figcaption></figure>
+<figure><img src="test/3차검토/L-02_a.jpg" alt="서재"><figcaption><b>서재</b> · 모델 B와 서재의 가로 액자<br>도성도 · <a href="L-02_a.png">원본 PNG</a></figcaption></figure>
+<figure><img src="test/3차검토/C-01_a.jpg" alt="루페 접사"><figcaption><b>루페 접사</b> · 장갑 낀 손과 종이 섬유<br>원본 접사 · <a href="C-01_a.png">원본 PNG</a></figcaption></figure>
+<figure><img src="test/3차검토/L-01_c.jpg" alt="거실 수정안"><figcaption><b>거실 수정안</b> · 소파 중앙에 걸린 작품과 오른쪽 모델 A<br>플란시오 세계지도 · <a href="L-01_c.png">원본 PNG</a></figcaption></figure>
+<figure><img src="test/3차검토/P-01L_b.jpg" alt="가로 전시 수정안"><figcaption><b>가로 전시 수정안</b> · 작품 창을 액자 폭의 약 66%로 확대<br>코로넬리 · <a href="P-01L_b.png">원본 PNG</a></figcaption></figure>
+</div>
+<h2>2차 · 실물 합성</h2>
+<div class="row">
+<figure><img src="test/2차검토/H-01_c.jpg"><figcaption><b>H-01_c</b> + 1594 플란시오 — <span class="ok">채택 · 첫 화면 확정 (스타일 기준)</span></figcaption></figure>
+<figure><img src="test/2차검토/H-01_b.jpg"><figcaption><b>H-01_b</b> + 조선왕국전도 — 예비 (모바일 · 세로 지도용), 미소가 남아 c보다 약함</figcaption></figure>
+<figure><img src="test/2차검토/P-01L_a.jpg"><figcaption><b>P-01L</b> + 플란시오 — 조건부: 창이 작아 작품이 엽서처럼 보임 → 창 키운 b안</figcaption></figure>
+<figure><img src="test/2차검토/L-01_b.jpg"><figcaption><b>L-01_b</b> — <span class="bad">다시: 액자가 구석 높이, 지도가 너무 작음</span> → 소파 가운데 위로</figcaption></figure>
+</div>
+<h2 style="opacity:.6">1차</h2>
+<h2>캐스팅 — 모델 A · B · C</h2>
+<div class="row">
+<figure><img src="cast/A.png"><figcaption><b>A</b> · 30대 초반 · 남색 수트 — 첫 화면 · 거실 · 로비</figcaption></figure>
+<figure><img src="cast/B.png"><figcaption><b>B</b> · 40대 후반 · 차콜 재킷 — 서재 · 회의실 · 전시장</figcaption></figure>
+<figure><img src="cast/C.png"><figcaption><b>C</b> · 20대 후반 · 주홍 스카프 — 감상 장면</figcaption></figure>
+</div>
+<h2>시험 3장 — 빈 액자 원본</h2>
+<div class="row">
+<figure><img src="test/H-01_a.png"><figcaption><b>H-01</b> 첫 화면 · 1086×1448</figcaption></figure>
+<figure><img src="test/P-01_a.png"><figcaption><b>P-01</b> 시그니처 컬렉션 · 1122×1402</figcaption></figure>
+<figure><img src="test/L-01_a.png"><figcaption><b>L-01</b> 거실 · 1672×941</figcaption></figure>
+</div>
+<h2>실물 넣어 보기 — 소장품 스캔 합성 시험</h2>
+<div class="row">
+<figure><img src="test/합성시험/H-01_a+실물.jpg"><figcaption><b>H-01</b> + 1737 Royaume de Corée — <span class="ok">방향 맞음</span> · 더 강한 화보 포즈 2안 요청</figcaption></figure>
+<figure><img src="test/합성시험/P-01_a+실물.jpg"><figcaption><b>P-01</b> + Kingdom of Korea — <span class="ok">통과</span> · 가로판 추가 요청</figcaption></figure>
+<figure><img src="test/합성시험/L-01_a+실물(실패-머리겹침).jpg"><figcaption><b>L-01</b> + 1594 플란시오 — <span class="bad">탈락: 지도가 얼굴을 덮음</span> · 다시 제작</figcaption></figure>
+</div>
+<div style="height:48px"></div>
+<div id="zoom"><img></div>
+<script>
+const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{zi.src=i.src;z.style.display='flex'});
+z.onclick=()=>z.style.display='none';
+</script>
+</body></html>

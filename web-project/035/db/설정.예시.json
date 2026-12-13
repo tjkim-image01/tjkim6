@@ -1,0 +1,15 @@
+{
+  "_설명": "이 파일을 복사해 설정.json 으로 이름을 바꾸고 고쳐 쓰세요. 윈도우 경로는 \\ 를 두 번 (예: D:\\\\사진).",
+
+  "excel_folder": "../엑셀원본",
+  "firebase_key_file": "C:\\keys\\tjkim-collection-admin.json",
+  "max_delete": 100,
+  "max_writes_per_run": 19500,
+
+  "photo_folder": "D:\\TJKIM\\사진",
+  "drive_root_folder_id": "",
+  "drive_root_name": "TJKIM 소장품 사진",
+  "oauth_client_file": "client_secret.json",
+  "extensions": [".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".gif"],
+  "trash_removed": false
+}

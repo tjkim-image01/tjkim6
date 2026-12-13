@@ -1,0 +1,48 @@
+/* 041 · A안 — 실물 사진을 오려, 수집해 온 순서대로 탁자에 한 장씩 놓는다 (AI 없음)
+   본문 스타일은 ../040/style.css. 여기에는 첫 화면만 있다. */
+.hero--col { min-height: min(92vh, 900px); }
+.stage { position: absolute; inset: 0 0 0 50%; }
+.stage::before { content: ""; position: absolute; inset: -10% -10% -10% -30%; background: radial-gradient(ellipse at 55% 45%, rgba(205, 174, 123, .16) 0, rgba(205, 174, 123, .05) 38%, rgba(14, 22, 38, 0) 68%); pointer-events: none; }
+.pc { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; transform: translate(-50%, -50%) rotate(var(--r)); will-change: transform; }
+.pc img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(0, 0, 0, .35), 0 14px 28px rgba(0, 0, 0, .45); }
+.pc--duhalde img { box-shadow: none; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55)); }
+/* 자리: 왼쪽 위 책 → 가운데 지도 → 오른쪽 해도 → 아래 화보 → 맨 앞 전단 */
+.pc--duhalde      { --x: 15%; --y: 27%; --w: 25%; --r: -5deg; }
+.pc--hamel        { --x: 36%; --y: 24%; --w: 18%; --r: 4deg; }
+.pc--vaugondy     { --x: 66%; --y: 31%; --w: 48%; --r: -3deg; }
+.pc--laperouse    { --x: 91%; --y: 55%; --w: 25%; --r: 7deg; }
+.pc--petitjournal { --x: 17%; --y: 70%; --w: 22%; --r: -6deg; }
+.pc--pavillon     { --x: 38%; --y: 74%; --w: 20%; --r: 5deg; }
+.pc--ukiyoe       { --x: 62%; --y: 80%; --w: 36%; --r: -2deg; }
+.pc--leaflet-order{ --x: 30%; --y: 47%; --w: 19%; --r: 6deg; }
+.pc--leaflet-comic{ --x: 52%; --y: 56%; --w: 15%; --r: -8deg; }
+.pc--leaflet-blue { --x: 86%; --y: 82%; --w: 14%; --r: 9deg; }
+
+.hero--col .hero__in { max-width: none; }
+.hero--col .hero__en { font-size: clamp(54px, 8.2vw, 124px); }
+.steps { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin: 26px 0 0; padding: 0; font-size: 15px; font-weight: 500; color: rgba(244, 239, 230, .86); }
+.steps li + li::before { content: "→"; margin: 0 10px; color: rgba(244, 239, 230, .35); }
+.hero--col .hero__sub { margin-top: 12px; }
+.hero__ctl { position: absolute; left: clamp(20px, 3vw, 40px); bottom: 14px; background: none; border: 0; padding: 6px 0; font: 500 12.5px var(--sans); color: rgba(244, 239, 230, .7); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.hero__ctl:hover { color: var(--ivory); }
+.hero__ctl:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+
+/* 움직일 때: 아직 놓이지 않은 단계는 흐리게, 놓이는 순간 밝아진다 */
+.hero--play .steps li { color: rgba(244, 239, 230, .32); transition: color .5s; }
+.hero--play .steps li.is-on { color: var(--brass-2); }
+.hero--play .steps li.is-done { color: rgba(244, 239, 230, .86); }
+.hero--play .pc { opacity: 0; }
+
+@media (max-width: 1180px) { .stage { inset: 0 0 0 54%; } }
+@media (max-width: 860px) {
+  /* 글이 먼저, 그 아래에 탁자 */
+  .hero--col { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .hero--col .hero__in { order: 1; padding-bottom: 8px; }
+  .stage { order: 2; position: relative; inset: auto; width: 100%; aspect-ratio: 1 / 1.02; }
+  .stage::before { inset: 0; }
+  .hero--col .hero__ctl { order: 3; position: static; align-self: flex-start; margin: 0 20px; }
+  .hero--col .hero__cap { order: 4; position: static; margin: 4px 20px 28px; }
+  .pc--duhalde { --x: 19%; } .pc--petitjournal { --x: 20%; } .pc--laperouse { --x: 84%; } .pc--leaflet-blue { --x: 82%; }
+  .steps { font-size: 14px; }
+  .steps li + li::before { margin: 0 7px; }
+}

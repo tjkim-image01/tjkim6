@@ -1,0 +1,28 @@
+# 원본 스프레드시트
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS][mM]
+*.[xX][lL][sS][bB]
+*.[xX][lL][tT]
+*.[xX][lL][tT][xX]
+*.[xX][lL][tT][mM]
+
+# 로컬 도구의 설정과 실행 파일
+.DS_Store
+.mcp.json
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.typecast-recording.*
+/web-project/035/db/report.md
+
+# GitHub 파일 크기 상한을 넘는 촬영 원본. 매장 사이트 영상은 media/에 있다.
+/src/DJI_20261211162707_0447_D.MP4

@@ -1,0 +1,13 @@
+022 어드민 — 함께 넣은 외부 파일 (오프라인으로 쓰려고 폴더 안에 둠)
+
+xlsx.full.min.js
+  SheetJS Community Edition 0.20.3 — https://sheetjs.com
+  받은 곳: https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+  라이선스: Apache License 2.0 — LICENSE.sheetjs.txt
+  (C) 2013-present SheetJS LLC
+
+fonts/ibm-plex-mono-latin-400.woff2, fonts/ibm-plex-mono-latin-600.woff2
+  IBM Plex Mono (Latin 부분) — @fontsource/ibm-plex-mono 5.x
+  받은 곳: https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/files/
+  라이선스: SIL Open Font License 1.1 — fonts/OFL-IBM-Plex.txt
+  Copyright 2017 IBM Corp.

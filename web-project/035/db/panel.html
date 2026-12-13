@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM 소장품 동기화 설정</title>
+<style>
+:root { --bg:#F5F4F0; --card:#fff; --ink:#1B1B1B; --sub:#66625A; --line:#E3DFD6; --ok:#1F7A4D; --bad:#B3261E; --warn:#9A6200; --acc:#F57C00; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break:keep-all; }
+header { background:#1B1B1B; color:#fff; padding:14px 24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+header h1 { font-size:17px; margin:0; }
+header .sub { color:#bbb; font-size:13px; }
+nav { display:flex; gap:4px; margin-left:auto; flex-wrap:wrap; }
+nav button { background:transparent; color:#ddd; border:0; font:inherit; font-size:14px; padding:6px 12px; border-radius:6px; cursor:pointer; }
+nav button.on { background:var(--acc); color:#fff; }
+main { max-width:980px; margin:0 auto; padding:24px; }
+section { display:none; } section.on { display:block; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+.card h2 { font-size:16px; margin:0 0 4px; } .card > p.lead { margin:0 0 14px; color:var(--sub); font-size:14px; }
+label.f { display:block; margin:12px 0 4px; font-weight:600; font-size:14px; }
+input[type=text], input[type=number], input[type=time], select { width:100%; font:inherit; padding:8px 10px; border:1px solid #CFCAC0; border-radius:6px; background:#fff; }
+input[type=number] { width:140px; }
+.hint { font-size:13px; color:var(--sub); margin:4px 0 0; }
+.chk { margin-top:6px; font-size:13px; padding:6px 10px; border-radius:6px; background:#F3F1EC; }
+.chk.ok { background:#E6F3EC; color:var(--ok); } .chk.bad { background:#FBEAE8; color:var(--bad); }
+.row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+.btn { font:inherit; font-size:14px; padding:9px 16px; border-radius:8px; border:1px solid #CFCAC0; background:#fff; cursor:pointer; }
+.btn.pri { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:700; }
+.btn.dark { background:#1B1B1B; color:#fff; border-color:#1B1B1B; }
+.btn:disabled { opacity:.5; cursor:default; }
+.bar { position:sticky; bottom:0; background:rgba(245,244,240,.95); padding:12px 0; display:flex; gap:10px; align-items:center; }
+#toast { font-size:14px; color:var(--ok); }
+.grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+.tile { background:#FAF9F6; border:1px solid var(--line); border-radius:8px; padding:12px; }
+.tile b { display:block; font-size:22px; } .tile span { font-size:12px; color:var(--sub); }
+pre { background:#1B1B1B; color:#E8E6E1; padding:12px; border-radius:8px; font-size:12.5px; max-height:320px; overflow:auto; white-space:pre-wrap; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:#bbb; } .dot.ok { background:var(--ok); } .dot.bad { background:var(--bad); }
+ol.steps { padding-left:20px; margin:8px 0 0; } ol.steps li { margin:6px 0; }
+.step { border-left:4px solid var(--line); padding:4px 0 4px 14px; margin:18px 0; }
+.step.done { border-left-color:var(--ok); }
+.step h3 { margin:0 0 4px; font-size:15px; display:flex; gap:8px; align-items:center; }
+.tag { font-size:11px; font-weight:700; padding:1px 7px; border-radius:99px; background:#EEE; color:var(--sub); }
+.tag.ok { background:#E6F3EC; color:var(--ok); } .tag.todo { background:#FFF1DF; color:var(--warn); }
+code { background:#F1EEE7; padding:1px 5px; border-radius:4px; font-size:13px; }
+.warn { background:#FFF6E8; border:1px solid #F1D3A2; color:#6B4A00; padding:10px 12px; border-radius:8px; font-size:13.5px; margin:10px 0; }
+a { color:#B85C00; }
+.preview { background:#FFF6E8; border:1px solid #F1D3A2; color:#5A3D00; padding:12px 16px; border-radius:10px; margin-bottom:16px; font-size:14px; line-height:1.7; }
+body.is-preview input, body.is-preview select, body.is-preview [data-run], body.is-preview #stop, body.is-preview #apply-sched, body.is-preview #adm-add, body.is-preview #adm-del { pointer-events:none; opacity:.55; }
+.srcdst { display:grid; grid-template-columns:1fr 40px 1fr; gap:10px; align-items:start; }
+.srcdst .end { background:#FAF9F6; border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
+.srcdst .end-h { font-weight:700; font-size:13px; margin-bottom:6px; }
+.srcdst .arrow { font-size:26px; text-align:center; padding-top:34px; color:var(--acc); }
+details.more { margin-top:12px; border-top:1px dashed var(--line); padding-top:8px; }
+details.more summary { cursor:pointer; font-size:14px; color:var(--sub); }
+ol.stage { list-style:none; padding:0; margin:0 0 12px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+ol.stage li { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#FAF9F6; }
+ol.stage li b { display:block; } ol.stage li span { font-size:13px; color:var(--sub); }
+ol.stage li.now { border-color:var(--acc); background:#FFF6E8; } ol.stage li.done { border-color:#BFDCCB; background:#EEF7F1; }
+.prog { margin-top:14px; } .prog-bar { height:10px; background:#EEE; border-radius:99px; overflow:hidden; }
+.prog-bar i { display:block; height:100%; width:0; background:var(--acc); transition:width .4s; }
+.prog-t { display:flex; justify-content:space-between; font-size:13px; margin-top:6px; font-variant-numeric:tabular-nums; }
+.warnbtn { border-color:var(--bad); color:var(--bad); }
+.kinds { display:grid; grid-template-columns:repeat(7, 1fr); gap:8px; }
+.kinds button { font:inherit; text-align:left; background:#FAF9F6; border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; }
+.kinds button b { display:block; font-size:18px; font-variant-numeric:tabular-nums; } .kinds button span { font-size:12px; color:var(--sub); }
+.kinds button.on { border-color:var(--acc); background:#FFF6E8; }
+.kinds button.k-new b { color:#B85C00; } .kinds button.k-updated b { color:#1F5FA8; } .kinds button.k-trash b { color:var(--bad); }
+td.k { white-space:nowrap; font-size:12.5px; color:var(--sub); } td.sz { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.path { word-break:break-all; }
+@media (max-width:860px){ .kinds { grid-template-columns:repeat(4, 1fr); } }
+@media (max-width:700px){ .srcdst { grid-template-columns:1fr; } .srcdst .arrow { padding:0; transform:rotate(90deg); } ol.stage { grid-template-columns:1fr; } .kinds { grid-template-columns:repeat(2, 1fr); } .grid { grid-template-columns:1fr 1fr; } nav { margin-left:0; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>TJKIM 소장품 동기화</h1><div class="sub">엑셀 → Firebase DB · PC 사진 → 구글 드라이브 &nbsp;|&nbsp; 이 컴퓨터에서만 열리는 화면</div></div>
+  <nav id="tabs">
+    <button data-t="home" class="on">상태</button>
+    <button data-t="photos">사진 올리기</button>
+    <button data-t="where">어디서 · 어디로</button>
+    <button data-t="when">자동 실행</button>
+    <button data-t="guide">Firebase 설정 가이드</button>
+    <button data-t="admins">관리자</button>
+    <button data-t="log">기록</button>
+  </nav>
+</header>
+<main>
+<div class="preview" id="preview" hidden>
+  <b>미리 보기</b> — 런처나 파일로 연 화면이라 설정을 바꿀 수 없어요. 「Firebase 설정 가이드」는 그대로 읽을 수 있어요.<br>
+  설정을 바꾸고 실행하려면 <code>web-project/035/db</code> 폴더에서 <b>윈도우: open_panel.bat 더블클릭</b> · <b>맥: python3 control_panel.py</b> → 브라우저에 <code>http://127.0.0.1:8735</code> 가 열려요.
+</div>
+
+<!-- 상태 -->
+<section id="home" class="on">
+  <div class="card">
+    <h2>지금 상태</h2>
+    <p class="lead">엑셀이 원장이에요. 사장님은 엑셀만 고치고, 이 프로그램이 DB 를 엑셀과 똑같이 맞춰요. 사진은 PC 폴더가 원본이고 구글 드라이브로 올라가요.</p>
+    <div class="grid">
+      <div class="tile"><span>DB 에 맞춘 물건</span><b id="t-items">–</b></div>
+      <div class="tile"><span>PC 사진 (올림)</span><b id="t-photos">–</b></div>
+      <div class="tile"><span>사진 있는 물건</span><b id="t-indexed">–</b></div>
+      <div class="tile"><span>자동 실행</span><b id="t-sched" style="font-size:16px">–</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>점검</h2>
+    <table id="checks"></table>
+  </div>
+  <div class="card">
+    <h2>지금 실행</h2>
+    <p class="lead">"연습"은 무엇이 바뀔지만 보여 주고 아무것도 쓰지 않아요.</p>
+    <div class="row">
+      <button class="btn pri" data-run="all">전체 동기화 (사진 → 엑셀)</button>
+      <button class="btn" data-run="excel">엑셀만</button>
+      <button class="btn" data-run="photos">사진만</button>
+      <button class="btn" data-run="excel-dry">엑셀 연습</button>
+      <button class="btn" data-run="photos-dry">사진 연습</button>
+      <button class="btn" data-run="excel-check">엑셀 검사 보고서 (DB 연결 없이)</button>
+    </div>
+    <pre id="runout" style="margin-top:12px; display:none"></pre>
+  </div>
+</section>
+
+<!-- 사진 올리기 -->
+<section id="photos">
+  <div class="card">
+    <h2>원본 → 대상</h2>
+    <p class="lead">PC 폴더가 원본이에요. 드라이브는 PC 를 따라가요 — rsync 처럼 <b>처음엔 한 벌 전부</b>, 다음부터는 <b>바뀐 것만</b> 올려요. 하위 폴더 구조도 그대로 만들어요.</p>
+    <div class="srcdst">
+      <div class="end">
+        <div class="end-h">원본 · PC 사진 폴더</div>
+        <input type="text" id="photo_folder" placeholder="예: D:\TJKIM\사진">
+        <div class="chk" id="c-photos"></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="end">
+        <div class="end-h">대상 · 구글 드라이브 폴더</div>
+        <input type="text" id="drive_root_folder_id" placeholder="폴더 주소를 그대로 붙여 넣어도 돼요 (비우면 새 폴더)">
+        <div class="chk" id="c-dest"></div>
+      </div>
+    </div>
+    <p class="hint">대상 폴더는 드라이브에서 폴더를 열었을 때 주소창의 주소(<code>…/folders/1AbC…</code>)를 붙여 넣으면 ID 만 남겨요.
+      이미 사진이 들어 있는 폴더를 고르면 <b>같은 사진(내용이 같은 것)은 다시 올리지 않고 연결만</b> 해요. 비워 두면 내 드라이브에 「<span id="root-name-show"></span>」 폴더를 만들어요.</p>
+    <details class="more">
+      <summary>더 보기 — 로그인 파일 · 동시에 올릴 장 수 · 휴지통 · 확장자</summary>
+      <label class="f" for="oauth_client_file">구글 로그인용 OAuth 클라이언트 파일</label>
+      <input type="text" id="oauth_client_file" placeholder="client_secret.json">
+      <div class="chk" id="c-drive"></div>
+      <label class="f" for="drive_root_name">대상을 비웠을 때 새로 만들 폴더 이름</label>
+      <input type="text" id="drive_root_name">
+      <div class="row">
+        <div><label class="f" for="photo_workers">동시에 올릴 장 수</label><input type="number" id="photo_workers" min="1" max="8"></div>
+        <div><label class="f" for="photo_max_trash">한 번에 휴지통으로 보낼 수 있는 최대 장 수</label><input type="number" id="photo_max_trash" min="1"></div>
+      </div>
+      <p class="hint">동시에 3장이 알맞아요. 너무 많으면 구글이 잠깐씩 막아서 오히려 느려져요 (막히면 알아서 기다렸다 다시 해요).</p>
+      <label class="f"><input type="checkbox" id="trash_removed"> PC 에서 지운 사진은 드라이브에서도 휴지통으로 (30일 안에 되살릴 수 있음)</label>
+      <p class="hint">끄면 PC 에서 지워도 드라이브에는 남겨요 (목록에 "PC에 없음"으로만 보여요). 켜도 PC 폴더가 비어 있거나 한꺼번에 많이 사라지면 멈춰요.</p>
+      <label class="f" for="extensions">사진으로 볼 확장자</label>
+      <input type="text" id="extensions" placeholder=".jpg, .png">
+    </details>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" data-run="photos-login">드라이브 로그인 · 대상 폴더 확인</button>
+      <span class="hint" id="login-show"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>올리기</h2>
+    <ol class="stage">
+      <li id="stage1"><b>1차 · 한 벌 올리기</b><span id="stage1-s">아직</span></li>
+      <li id="stage2"><b>2차부터 · 바뀐 것만</b><span id="stage2-s">1차가 끝나면</span></li>
+    </ol>
+    <p class="lead">① <b>변경 목록 만들기</b>로 무엇을 올릴지 먼저 보고 → ② <b>목록대로 올리기</b>. 올리기를 누르면 그 순간 PC 를 다시 한 번 비교해서 올려요.
+      매일 자동으로 하려면 「<a href="#" data-goto="when">자동 실행</a>」에서 매일 시각을 정해요.</p>
+    <div class="row">
+      <button class="btn dark" data-run="photos-dry">① 변경 목록 만들기</button>
+      <button class="btn pri" data-run="photos">② 목록대로 올리기</button>
+      <button class="btn" id="stop" disabled>멈추기</button>
+      <button class="btn" data-run="photos-rescan-dry" title="드라이브에서 직접 사진을 옮기거나 지웠을 때">드라이브 다시 읽고 목록 만들기</button>
+      <button class="btn warnbtn" data-run="photos-allow-trash" id="allow-trash" hidden>휴지통 허용하고 올리기</button>
+    </div>
+    <div class="prog" id="prog" hidden>
+      <div class="prog-bar"><i id="prog-i"></i></div>
+      <div class="prog-t"><span id="prog-a"></span><span id="prog-b"></span></div>
+      <div class="hint" id="prog-c"></div>
+    </div>
+    <pre id="photo-out" style="margin-top:12px; display:none"></pre>
+  </div>
+
+  <div class="card">
+    <h2>변경 목록 <span class="hint" id="plan-at"></span></h2>
+    <div class="kinds" id="kinds"></div>
+    <div class="row" style="margin:12px 0 8px">
+      <input type="text" id="plan-q" placeholder="파일 이름으로 찾기" style="max-width:320px">
+      <span class="hint" id="plan-csv"></span>
+    </div>
+    <table id="plan-rows"></table>
+  </div>
+</section>
+
+<!-- 어디서 · 어디로 -->
+<section id="where">
+  <div class="card">
+    <h2>① DB — 어디로 넣나 (Firebase)</h2>
+    <p class="lead">서비스 계정 키 파일 경로만 넣으면, 그 키가 가리키는 Firebase 프로젝트로 들어가요. 키를 만드는 법은 「Firebase 설정 가이드」 4단계.</p>
+    <label class="f" for="firebase_key_file">서비스 계정 키 파일 (.json)</label>
+    <input type="text" id="firebase_key_file" placeholder="예: C:\keys\tjkim-collection-admin.json">
+    <div class="chk" id="c-db"></div>
+    <p class="hint">키 파일은 비밀이에요. 이 프로그램 폴더 · 공유 폴더 · 메일에 두지 말고 <code>C:\keys\</code> 같은 곳에 두세요. 화면에는 경로만 보여요.</p>
+  </div>
+  <div class="card">
+    <h2>② 엑셀 — 어디서 읽나</h2>
+    <label class="f" for="excel_folder">엑셀 폴더</label>
+    <input type="text" id="excel_folder" placeholder="../엑셀원본">
+    <div class="chk" id="c-excel"></div>
+    <p class="hint">폴더 안에서 가장 최근에 저장한 .xlsx 하나를 씁니다. 탭 이름(Books · Maps · Others · Prints)과 첫 줄 열 이름은 바꾸지 마세요.</p>
+    <div class="row">
+      <div><label class="f" for="max_delete">한 번에 지울 수 있는 최대 건수</label><input type="number" id="max_delete" min="1"></div>
+      <div><label class="f" for="max_writes_per_run">한 번에 쓰는 최대 건수</label><input type="number" id="max_writes_per_run" min="100" max="19800"></div>
+    </div>
+    <p class="hint">지울 것이 이보다 많으면 실수일 수 있어 멈춰요. 무료 요금제는 하루 쓰기 20,000건 — 넘으면 남은 것은 다음 날 이어서 써요.</p>
+  </div>
+  <div class="card">
+    <h2>③ 사진 — PC 어디서, 드라이브 어디로</h2>
+    <p class="lead" style="margin:0">「<a href="#" data-goto="photos">사진 올리기</a>」 탭에서 정해요 (원본 폴더 · 대상 드라이브 폴더 · 로그인 · 변경 목록).</p>
+  </div>
+</section>
+
+<!-- 자동 실행 -->
+<section id="when">
+  <div class="card">
+    <h2>자동 실행</h2>
+    <p class="lead">켜 두면 컴퓨터가 정해진 때마다 사진을 올리고 엑셀을 DB 에 맞춰요. 엑셀 · 사진이 그대로면 아무것도 쓰지 않아 자주 돌려도 괜찮아요.</p>
+    <label class="f" for="s-mode">언제</label>
+    <select id="s-mode">
+      <option value="off">끔 (직접 「지금 실행」만)</option>
+      <option value="interval">몇 분마다</option>
+      <option value="daily">매일 정해진 시각</option>
+    </select>
+    <div class="row">
+      <div id="w-min"><label class="f" for="s-min">간격 (분)</label><input type="number" id="s-min" min="10" max="1440"></div>
+      <div id="w-time"><label class="f" for="s-time">시각</label><input type="time" id="s-time"></div>
+      <div><label class="f" for="s-what">무엇을</label>
+        <select id="s-what"><option value="all">사진 → 엑셀 (전체)</option><option value="excel">엑셀만</option><option value="photos">사진만</option></select></div>
+    </div>
+    <div class="chk" id="s-plan"></div>
+    <div class="row" style="margin-top:12px"><button class="btn dark" id="apply-sched">이대로 자동 실행 등록</button><span id="s-installed" class="hint"></span></div>
+    <p class="hint">윈도우는 작업 스케줄러(「TJKIM sync」), 맥은 launchd 에 등록해요. 컴퓨터가 켜져 있고 로그인돼 있을 때 돌아요.</p>
+  </div>
+</section>
+
+<!-- Firebase 설정 가이드 -->
+<section id="guide">
+  <div class="card">
+    <h2>Firebase 설정 가이드</h2>
+    <p class="lead">처음 한 번만 하면 돼요. 30~40분. <b>tjkim.image01</b> 계정으로 합니다. 카드 · 결제 정보를 넣으라는 화면이 나오면 넣지 않고 지나가요 (무료 요금제).
+      콘솔 메뉴 이름은 가끔 바뀌어요 — 다르면 제품 이름(Firestore, Authentication)으로 찾으세요.</p>
+
+    <div class="step" id="g1"><h3>1. 프로젝트 만들기 <span class="tag" id="g1-tag">할 일</span></h3>
+      <ol class="steps">
+        <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 콘솔</a>에 tjkim.image01 로 들어가요.</li>
+        <li><b>프로젝트 만들기</b> → 이름 <code>tjkim-collection</code> (다른 이름도 됨).</li>
+        <li>Gemini · Google 애널리틱스는 끄고 <b>프로젝트 만들기</b>.</li>
+      </ol></div>
+
+    <div class="step"><h3>2. Firestore 데이터베이스 만들기</h3>
+      <ol class="steps">
+        <li>왼쪽 메뉴 <b>Firestore Database</b> → <b>데이터베이스 만들기</b>.</li>
+        <li>버전을 고르라고 하면 <b>Standard</b>, 데이터베이스 ID는 <b>(default) 그대로</b> — 무료 한도는 기본 DB 하나에만 붙어요.</li>
+        <li>위치 <b>asia-northeast3 (서울)</b> — 한 번 정하면 못 바꿔요.</li>
+        <li><b>프로덕션 모드</b>로 시작 (아무도 못 읽는 상태). 규칙은 3단계에서 넣어요.</li>
+      </ol></div>
+
+    <div class="step"><h3>3. 보안 규칙 넣기</h3>
+      <p class="hint">Firestore → <b>규칙</b> 탭 → 안에 있는 글을 모두 지우고 아래 내용을 붙여 넣은 뒤 <b>게시</b>.
+        이 규칙은: 손님은 공개된 물건만 읽고, 관리자만 원가 · 구매처를 읽고, <b>화면에서는 아무도 고칠 수 없게</b>(엑셀이 원장) 해요.</p>
+      <div class="row"><button class="btn" id="copy-rules">규칙 복사</button><span class="hint" id="copy-msg"></span></div>
+      <pre id="rules" style="max-height:200px"></pre></div>
+
+    <div class="step" id="g4"><h3>4. 서비스 계정 키 (이 프로그램이 DB 에 쓰는 열쇠) <span class="tag" id="g4-tag">할 일</span></h3>
+      <ol class="steps">
+        <li>톱니 → <b>프로젝트 설정</b> → <b>서비스 계정</b> 탭 → <b>새 비공개 키 생성</b> → JSON 파일이 내려받아져요. (위에 Node.js · Java · Python · Go 고르는 칸은 예시 코드만 바뀌는 것 — 아무거나 둬도 되고, 고른다면 <b>Python</b>. 키 파일은 똑같아요.)</li>
+        <li>파일을 <code>C:\keys\tjkim-collection-admin.json</code> 처럼 안전한 곳으로 옮겨요.</li>
+        <li>「어디서 · 어디로」 ① 칸에 그 경로를 넣고 저장 → 초록색으로 프로젝트 이름이 나오면 끝.</li>
+      </ol>
+      <div class="warn">이 파일이 있으면 DB 를 다 읽고 쓸 수 있어요. 메일 · 메신저 · 공유 폴더 · 깃에 올리지 마세요. 잃어버리면 같은 화면에서 지우고 새로 만들면 돼요.</div></div>
+
+    <div class="step" id="g5"><h3>5. 구글 드라이브 연결 (사진 올리기용) <span class="tag" id="g5-tag">할 일</span></h3>
+      <p class="hint">같은 프로젝트를 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud 콘솔</a>에서 열어요 (위쪽 프로젝트 선택에서 tjkim-collection).</p>
+      <ol class="steps">
+        <li><b>API 및 서비스 → 라이브러리</b> → <b>Google Drive API</b> → <b>사용</b>.</li>
+        <li><b>Google 인증 플랫폼</b>(OAuth 동의 화면) → 시작하기 → 앱 이름 <code>TJKIM 사진 올리기</code>, 지원 이메일 tjkim.image01 → 대상 <b>외부</b>.</li>
+        <li><b>대상</b> 화면에서 테스트 사용자에 tjkim.image01 추가. 그다음 <b>앱 게시</b>(프로덕션으로)를 눌러요 —
+          테스트 상태로 두면 로그인이 7일마다 풀려요. 게시해도 "확인되지 않은 앱" 경고가 나오는데, 자기 계정이라 <b>고급 → 이동</b>으로 넘어가면 돼요.</li>
+        <li><b>클라이언트 → 클라이언트 만들기</b> → 유형 <b>데스크톱 앱</b> → 만들기 → <b>JSON 다운로드</b>.</li>
+        <li>받은 파일을 이 프로그램 폴더에 <code>client_secret.json</code> 이름으로 두고, 「어디서 · 어디로」 ③ 에서 확인.</li>
+        <li>처음 「사진만」을 실행하면 브라우저가 열려 구글 로그인을 물어요 → tjkim.image01 로 허용. 다음부터는 묻지 않아요.</li>
+      </ol>
+      <div class="warn">홈페이지에 사진이 보이려면 드라이브 사진 폴더를 <b>링크가 있는 모든 사용자 · 뷰어</b>로 공유해 두세요 (폴더 안 사진은 폴더 공유를 따라가요).</div></div>
+
+    <div class="step" id="g6"><h3>6. 관리자 넣기 · 첫 동기화 <span class="tag" id="g6-tag">할 일</span></h3>
+      <ol class="steps">
+        <li>「관리자」 탭에서 tjkim.image01@gmail.com (그리고 직원 계정)을 넣어요.</li>
+        <li>「상태」 → <b>엑셀 연습</b>으로 몇 건이 올라갈지 확인 → <b>전체 동기화</b>. 처음에는 약 18,000건을 써서 1~2분 걸려요 (하루에 한 번만 이렇게 많이 써요).</li>
+        <li>「자동 실행」을 켜요 (예: 30분마다).</li>
+      </ol></div>
+
+    <div class="step"><h3>7. (나중에) 관리 화면 · 홈페이지 연결</h3>
+      <p class="hint">Authentication → 로그인 방법 → <b>Google</b> 사용 설정. 웹 앱 등록(<code>&lt;/&gt;</code>)으로 나오는 <code>firebaseConfig</code> 를 관리 화면 · 홈페이지에 넣어요. 이 값은 비밀번호가 아니에요.</p></div>
+  </div>
+</section>
+
+<!-- 관리자 -->
+<section id="admins">
+  <div class="card">
+    <h2>관리자 (원가 · 구매처를 볼 수 있는 구글 계정)</h2>
+    <p class="lead">여기 넣은 구글 계정만 관리 화면에서 내부 정보를 볼 수 있어요. 고치는 것은 누구도 화면에서 못 하고, 엑셀에서만 해요.</p>
+    <div class="row">
+      <div style="flex:1"><label class="f" for="adm-email">구글 계정 이메일</label><input type="text" id="adm-email" placeholder="name@gmail.com"></div>
+      <button class="btn dark" id="adm-add">넣기</button>
+      <button class="btn" id="adm-del">빼기</button>
+    </div>
+    <div class="chk" id="adm-msg" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 기록 -->
+<section id="log">
+  <div class="card"><h2>최근 실행</h2><table id="hist"></table></div>
+  <div class="card"><h2>마지막 엑셀 검사 보고서</h2><p class="lead">품번과 건수만 적혀 있어요 (가격 · 원가는 없음).</p><pre id="report"></pre></div>
+</section>
+
+<div class="bar" id="savebar" style="display:none">
+  <button class="btn pri" id="save">설정 저장</button><span id="toast"></span>
+</div>
+</main>
+
+<script>
+const TOKEN = '__TOKEN__';
+// 설정 프로그램(control_panel.py)이 주면 긴 토큰으로 바뀐다. 그대로면 런처 · 파일로 연 "미리 보기"
+const PREVIEW = TOKEN.length < 20;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CFG = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': TOKEN }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.msg || j.error || r.status);
+  return j;
+}
+
+// 탭
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+  $('#savebar').style.display = !PREVIEW && ['where', 'when', 'photos'].includes(b.dataset.t) ? 'flex' : 'none';
+  if (b.dataset.t === 'log' && !PREVIEW) loadLog();
+  if (b.dataset.t === 'photos' && !PREVIEW) loadPlan();
+  if (b.dataset.t === 'guide') loadRules();
+});
+
+document.querySelectorAll('[data-goto]').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(`#tabs [data-t="${a.dataset.goto}"]`).click(); });
+
+function setChk(el, c) {
+  el.className = 'chk' + (c.ok === true ? ' ok' : c.ok === false ? ' bad' : '');
+  el.textContent = (c.ok === true ? '✓ ' : c.ok === false ? '✕ ' : '') + c.msg + (c.path ? `  (${c.path})` : '');
+}
+
+function fill(j) {
+  CFG = j.config;
+  for (const k of ['firebase_key_file', 'excel_folder', 'max_delete', 'max_writes_per_run', 'photo_folder', 'drive_root_folder_id', 'drive_root_name', 'oauth_client_file', 'photo_workers', 'photo_max_trash'])
+    $('#' + k).value = CFG[k] ?? '';
+  $('#root-name-show').textContent = CFG.drive_root_name || 'TJKIM 소장품 사진';
+  $('#trash_removed').checked = !!CFG.trash_removed;
+  $('#extensions').value = (CFG.extensions || []).join(', ');
+  const s = CFG.schedule || {};
+  $('#s-mode').value = s.mode || 'off'; $('#s-min').value = s.minutes || 30; $('#s-time').value = s.time || '02:00'; $('#s-what').value = s.what || 'all';
+  showSched();
+  checks(j.check, j.plan);
+}
+
+function checks(c, plan) {
+  setChk($('#c-db'), c.db); setChk($('#c-excel'), c.excel); setChk($('#c-photos'), c.photos); setChk($('#c-drive'), c.drive);
+  const d = c.drive.dest || {}, fid = CFG.drive_root_folder_id;
+  setChk($('#c-dest'), !fid ? { ok: null, msg: `비어 있음 → 처음 올릴 때 「${CFG.drive_root_name || 'TJKIM 소장품 사진'}」 폴더를 새로 만들어요` }
+    : d.destId === fid ? (d.destOk ? { ok: true, msg: `드라이브 폴더 「${d.destName}」` } : { ok: false, msg: '이 계정으로 폴더를 못 열었어요 — 주소 · 공유 권한 확인' })
+    : { ok: null, msg: `폴더 ID ${fid} — 「드라이브 로그인 · 대상 폴더 확인」으로 이름을 확인하세요` });
+  $('#login-show').textContent = c.drive.account ? `로그인: ${c.drive.account}` : (c.drive.ok ? '아직 로그인 전' : '');
+  $('#s-plan').textContent = plan.summary + ' — ' + plan.detail;
+  const rows = [['DB (Firebase)', c.db], ['엑셀', c.excel], ['사진 폴더', c.photos], ['구글 드라이브', c.drive]];
+  $('#checks').innerHTML = rows.map(([n, x]) => `<tr><td><span class="dot ${x.ok === true ? 'ok' : x.ok === false ? 'bad' : ''}"></span>${n}</td><td>${esc(x.msg)}</td></tr>`).join('');
+  const tag = (id, ok) => { const t = $(id); t.textContent = ok ? '됨' : '할 일'; t.className = 'tag ' + (ok ? 'ok' : 'todo'); t.closest('.step').classList.toggle('done', ok); };
+  tag('#g1-tag', c.db.ok); tag('#g4-tag', c.db.ok); tag('#g5-tag', c.drive.ok && c.drive.signedIn);
+}
+
+function collect() {
+  return {
+    firebase_key_file: $('#firebase_key_file').value.trim(), excel_folder: $('#excel_folder').value.trim(),
+    max_delete: +$('#max_delete').value, max_writes_per_run: +$('#max_writes_per_run').value,
+    photo_folder: $('#photo_folder').value.trim(), drive_root_folder_id: $('#drive_root_folder_id').value.trim(),
+    photo_workers: +$('#photo_workers').value || 3, photo_max_trash: +$('#photo_max_trash').value || 100,
+    drive_root_name: $('#drive_root_name').value.trim(), oauth_client_file: $('#oauth_client_file').value.trim(),
+    trash_removed: $('#trash_removed').checked,
+    extensions: $('#extensions').value.split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => x.startsWith('.') ? x : '.' + x),
+    schedule: { mode: $('#s-mode').value, minutes: +$('#s-min').value, time: $('#s-time').value, what: $('#s-what').value },
+  };
+}
+
+function showSched() {
+  const m = $('#s-mode').value;
+  $('#w-min').style.display = m === 'interval' ? '' : 'none';
+  $('#w-time').style.display = m === 'daily' ? '' : 'none';
+}
+$('#s-mode').onchange = showSched;
+
+$('#save').onclick = async () => {
+  try { const j = await api('/api/config', { config: collect() }); fill(j); toast(j.msg); }
+  catch (e) { toast(e.message, true); }
+};
+$('#apply-sched').onclick = async () => {
+  try { const j = await api('/api/schedule', { config: collect() }); toast(j.msg); refresh(); }
+  catch (e) { toast(e.message, true); }
+};
+function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.style.color = bad ? 'var(--bad)' : 'var(--ok)'; $('#savebar').style.display = 'flex'; setTimeout(() => t.textContent = '', 5000); }
+
+// 실행
+let polling = null, outEl = $('#runout');
+const outFor = what => what.startsWith('photos') ? $('#photo-out') : $('#runout');
+document.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => {
+  if (b.dataset.run === 'photos-allow-trash' && !confirm('PC 에서 사라진 사진을 드라이브 휴지통으로 보내요 (30일 안에 되살릴 수 있음). 진행할까요?')) return;
+  try {
+    await api('/api/run', { what: b.dataset.run });
+    outEl = outFor(b.dataset.run); outEl.style.display = 'block'; outEl.textContent = '시작…'; poll();
+  } catch (e) { alert(e.message); }
+});
+$('#stop').onclick = async () => {
+  $('#stop').disabled = true; $('#stop').textContent = '멈추는 중…';
+  try { const j = await api('/api/stop', {}); outEl.textContent += '\n— ' + j.msg; } catch (e) { alert(e.message); }
+  $('#stop').textContent = '멈추기';
+  refresh(); loadPlan();            // 멈춘 뒤 저장된 진행 상태로 다시 그림
+};
+function poll() {
+  clearInterval(polling);
+  polling = setInterval(async () => {
+    const s = await api('/api/status');
+    const [runKey] = Object.keys(s.running), [doneKey] = Object.keys(s.done);
+    const run = s.running[runKey], done = s.done[doneKey];
+    document.querySelectorAll('[data-run]').forEach(b => b.disabled = !!run);
+    $('#stop').disabled = !run;
+    renderPhoto(s.photo, !!run);
+    if (run) { outEl = outFor(runKey); outEl.style.display = 'block'; outEl.textContent = run.join('\n') || '실행 중…'; outEl.scrollTop = outEl.scrollHeight; }
+    else if (done) {
+      outEl = outFor(doneKey); outEl.style.display = 'block';
+      outEl.textContent = done.out.join('\n') + `\n\n— 끝 (${done.code === 0 ? '성공' : done.code === 3 ? '안전장치로 멈춤' : '실패 · 코드 ' + done.code})`;
+      outEl.scrollTop = outEl.scrollHeight;
+      $('#allow-trash').hidden = !(doneKey.startsWith('photos') && done.out.some(l => l.includes('휴지통으로 보내기 전에 멈춥니다')));
+      clearInterval(polling); refresh(); if (doneKey.startsWith('photos')) { loadPlan(); api('/api/config').then(j => checks(j.check, j.plan)); }
+    }
+  }, 1000);
+}
+
+// 사진 올리기 상태
+const KINDS = [['new', '새로 올림'], ['updated', '내용 바뀜'], ['linked', '연결만'], ['touched', '시각만 바뀜'], ['same', '그대로'], ['trash', '휴지통으로'], ['missing', 'PC에 없음']];
+const KIND_KO = Object.fromEntries(KINDS);
+const fmtB = n => n >= 2 ** 30 ? (n / 2 ** 30).toFixed(1) + 'GB' : n >= 2 ** 20 ? (n / 2 ** 20).toFixed(1) + 'MB' : Math.round((n || 0) / 1024) + 'KB';
+const fmtT = sec => sec >= 3600 ? `${Math.floor(sec / 3600)}시간 ${Math.round(sec % 3600 / 60)}분` : sec >= 60 ? `${Math.round(sec / 60)}분` : `${Math.round(sec)}초`;
+let planKind = '';
+function renderPhoto(p, running) {
+  if (!p) return;
+  const first = !p.firstDone;
+  $('#stage1').className = first ? 'now' : 'done';
+  $('#stage2').className = first ? '' : 'now';
+  $('#stage1-s').textContent = p.firstDone ? `끝남 · ${p.firstDone.replace('T', ' ')}` : p.files ? `진행 중 — ${p.files.toLocaleString()}장 올림 (이어서 올려요)` : '아직 — 처음엔 폴더 전체를 올려요';
+  const lr = p.lastRun;
+  $('#stage2-s').textContent = first ? '1차가 끝나면 바뀐 것만 올려요' : lr ? `마지막 ${lr.at.replace('T', ' ')} · 새로 ${lr.new} · 고침 ${lr.updated}${lr.failed ? ' · 실패 ' + lr.failed : ''}` : '';
+  const g = p.progress;
+  const show = g && g.total > 0 && (running || g.finished);
+  $('#prog').hidden = !show;
+  if (show) {
+    const pct = g.bytesTotal ? g.bytesDone / g.bytesTotal * 100 : g.done / g.total * 100;
+    $('#prog-i').style.width = Math.min(100, pct).toFixed(1) + '%';
+    $('#prog-a').textContent = `${g.done.toLocaleString()} / ${g.total.toLocaleString()}장 · ${fmtB(g.bytesDone)} / ${fmtB(g.bytesTotal)}${g.failed ? ' · 실패 ' + g.failed : ''}`;
+    const el = (g.updatedAt - g.startedAt) || 1, speed = g.bytesDone / el;
+    $('#prog-b').textContent = g.finished ? (g.phase === 'stopped' ? '멈춤' : '끝') : speed > 0 ? `${fmtB(speed)}/초 · 남은 시간 약 ${fmtT((g.bytesTotal - g.bytesDone) / speed)}` : '';
+    $('#prog-c').textContent = g.finished ? (g.message || '') : g.current ? '올리는 중: ' + g.current : '';
+  }
+  const pl = p.plan;
+  $('#plan-at').textContent = pl ? `— ${pl.at.replace('T', ' ')} 기준 · ${pl.first ? '1차' : '2차'} · PC 사진 ${pl.local.toLocaleString()}장` : '— 아직 없음. 「① 변경 목록 만들기」를 누르세요.';
+  $('#kinds').innerHTML = pl ? KINDS.map(([k, ko]) => `<button class="k-${k}${planKind === k ? ' on' : ''}" data-k="${k}"><span>${ko}</span><b>${(pl.counts[k] || 0).toLocaleString()}</b>${pl.bytes[k] ? `<span>${fmtB(pl.bytes[k])}</span>` : ''}</button>`).join('') : '';
+  document.querySelectorAll('#kinds button').forEach(b => b.onclick = () => { planKind = planKind === b.dataset.k ? '' : b.dataset.k; loadPlan(); });
+}
+let planTimer = null;
+$('#plan-q').oninput = () => { clearTimeout(planTimer); planTimer = setTimeout(loadPlan, 300); };
+async function loadPlan() {
+  if (PREVIEW) return;
+  const s = await api('/api/status'); renderPhoto(s.photo, Object.keys(s.running).length > 0);
+  const j = await api(`/api/photo-plan?kind=${planKind}&q=${encodeURIComponent($('#plan-q').value.trim())}`);
+  $('#plan-csv').textContent = s.photo.plan ? `엑셀로 보기: ${j.csv}` : '';
+  $('#plan-rows').innerHTML = !s.photo.plan ? '' : '<tr><th>할 일</th><th>파일 (원본 폴더 기준)</th><th style="text-align:right">크기</th></tr>' +
+    (j.rows.map(r => `<tr><td class="k">${KIND_KO[r.kind]}${r.dupOf ? ' (같은 사진)' : ''}</td><td class="path">${esc(r.rel)}</td><td class="sz">${r.size ? fmtB(r.size) : ''}</td></tr>`).join('') ||
+     `<tr><td colspan="3">${planKind === 'same' ? '"그대로"인 사진은 목록에 적지 않아요 (건수만).' : '해당 없음 — 올릴 것이 없어요.'}</td></tr>`) +
+    (j.total > j.rows.length ? `<tr><td colspan="3" class="hint">처음 ${j.rows.length}개만 보여요 (전체 ${j.total.toLocaleString()}개 — 위의 CSV 파일에 다 있어요)</td></tr>` : '');
+}
+
+async function refresh() {
+  const s = await api('/api/status');
+  $('#t-items').textContent = s.excelState.items ? s.excelState.items.toLocaleString() : '–';
+  $('#t-photos').textContent = s.photoState.files ? s.photoState.files.toLocaleString() : '–';
+  $('#t-indexed').textContent = s.photoState.indexed ? s.photoState.indexed.toLocaleString() : '–';
+  $('#t-sched').textContent = s.schedule.installed ? '켜짐' : '꺼짐';
+  renderPhoto(s.photo, Object.keys(s.running).length > 0);
+  $('#s-installed').textContent = s.schedule.installed ? '지금 등록돼 있어요.' : '지금 등록된 자동 실행이 없어요.';
+  if (Object.keys(s.running).length) poll();
+}
+
+async function loadLog() {
+  const s = await api('/api/status');
+  $('#hist').innerHTML = '<tr><th>언제</th><th>무엇</th><th>결과</th><th>마지막 줄</th></tr>' + (s.history.map(h =>
+    `<tr><td>${esc(h.at.replace('T', ' '))}</td><td>${h.job === 'photo_sync.py' ? '사진' : '엑셀'}</td><td>${h.code === 0 ? '성공' : '실패'}</td><td>${esc((h.last || [])[0] || '')}</td></tr>`).join('') || '<tr><td colspan="4">아직 없음</td></tr>');
+  $('#report').textContent = (await api('/api/report')).text || '아직 없음 — 「엑셀 검사 보고서」를 실행하세요.';
+}
+
+async function loadRules() {
+  if ($('#rules').textContent) return;
+  try {
+    $('#rules').textContent = PREVIEW ? await fetch('firestore.rules').then(r => { if (!r.ok) throw 0; return r.text(); })
+                                      : (await api('/api/rules')).text;
+  } catch { $('#rules').textContent = '규칙 글을 여기서 못 읽었어요. web-project/035/db/firestore.rules 파일을 메모장으로 열어 복사하세요.'; }
+}
+$('#copy-rules').onclick = async () => {
+  await loadRules();
+  try { await navigator.clipboard.writeText($('#rules').textContent); $('#copy-msg').textContent = '복사했어요. Firestore → 규칙 탭에 붙여 넣고 게시.'; }
+  catch { $('#copy-msg').textContent = '자동 복사가 안 돼요. 아래 글을 직접 선택해 복사하세요.'; }
+};
+
+// 관리자
+async function adm(action) {
+  const m = $('#adm-msg'); m.style.display = 'block'; m.className = 'chk'; m.textContent = '처리 중…';
+  try { const j = await api('/api/admin', { action, email: $('#adm-email').value }); m.className = 'chk ok'; m.textContent = j.msg; }
+  catch (e) { m.className = 'chk bad'; m.textContent = e.message; }
+}
+$('#adm-add').onclick = () => adm('add');
+$('#adm-del').onclick = () => adm('remove');
+
+if (PREVIEW) {
+  document.body.classList.add('is-preview');
+  $('#preview').hidden = false;
+  $('#checks').innerHTML = '<tr><td colspan="2">미리 보기에서는 점검하지 않아요. 설정 프로그램을 켜면 여기에 결과가 나와요.</td></tr>';
+  $('#s-plan').textContent = '미리 보기 — 설정 프로그램에서 정해요.';
+  document.querySelector('#tabs [data-t="guide"]').click();
+} else {
+  api('/api/config').then(fill).then(refresh).catch(e => alert('설정을 못 읽었어요: ' + e.message));
+}
+</script>
+</body>
+</html>

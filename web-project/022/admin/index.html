@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 로컬 전용: 네트워크 연결(fetch · XHR · WebSocket · 폼 전송)을 모두 막는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>022 어드민 · 매장 관리 (로컬 전용) — TJKIM COLLECTION</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>022 어드민</b> · 로컬 전용 — 파일은 이 컴퓨터 밖으로 나가지 않아요</span>
+  <a href="../index.html">← 022 포장 기획안</a>
+</div>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="brand-main">TJKIM COLLECTION</span>
+    <span class="brand-sub">매장 관리 · 연희우체국 2층</span>
+  </div>
+  <nav class="tabs" aria-label="어드민 화면">
+    <button type="button" class="tab" data-view="load"><span class="tab-k" aria-hidden="true">1</span>불러오기</button>
+    <button type="button" class="tab" data-view="search"><span class="tab-k" aria-hidden="true">2</span>소장품 찾기</button>
+    <button type="button" class="tab" data-view="counter"><span class="tab-k" aria-hidden="true">3</span>계산대</button>
+    <button type="button" class="tab" data-view="print"><span class="tab-k" aria-hidden="true">4</span>인쇄</button>
+    <button type="button" class="tab" data-view="stock"><span class="tab-k" aria-hidden="true">5</span>포장재 재고<span class="tab-dot" id="stockDot" hidden></span></button>
+    <button type="button" class="tab" data-view="export"><span class="tab-k" aria-hidden="true">6</span>기록 내보내기</button>
+  </nav>
+  <div class="srcpill" id="srcPill" role="status" aria-live="polite">불러온 목록 없음</div>
+</header>
+
+<div class="sens-banner" id="sensBanner" hidden>
+  <span><b>내부 열이 화면에 보이는 중</b> — 원가 · 구매처 · 결제 정보. 화면 공유 · 사진 · 손님 시선 주의. 인쇄 · 내보내기 · 저장에는 들어가지 않아요.</span>
+  <button type="button" class="btn btn-sm btn-onDark" id="sensOff">지금 숨기기</button>
+</div>
+
+<main id="main">
+
+<!-- ───────── 1. 불러오기 ───────── -->
+<section class="view" id="v-load" data-view="load" aria-labelledby="h-load">
+  <div class="view-head">
+    <h1 id="h-load">엑셀 불러오기</h1>
+    <p class="lede">소장품 목록 엑셀(<span class="mono">고서고지도목록-YYYY-MMDD.xlsx</span>)을 이 브라우저 안에서만 읽어요. 어디에도 올라가지 않아요.</p>
+  </div>
+  <div class="load-grid">
+    <div class="panel">
+      <label class="drop" id="drop" for="fileInput">
+        <span class="drop-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44"><path d="M12 6h17l9 9v27H12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M29 6v9h9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 24l12 12M30 24L18 36" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <span class="drop-t">엑셀 파일을 여기에 끌어다 놓기</span>
+        <span class="drop-s">.xlsx · .xls — Books · Maps · Others · Prints 탭만 읽어요</span>
+        <span class="btn btn-accent drop-btn" aria-hidden="true">파일 고르기</span>
+      </label>
+      <input type="file" id="fileInput" class="sr-file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+      <div class="load-alt">
+        <button type="button" class="btn" id="demoBtn">예시 데이터로 둘러보기</button>
+        <span class="hint">공개 열만 있는 예시 651점 — 스크린샷 · 연습용</span>
+      </div>
+
+      <fieldset class="remember">
+        <legend>이 컴퓨터에 기억</legend>
+        <label class="check"><input type="checkbox" id="rememberChk"> <span>다음에 열 때 다시 불러오지 않게 <b>공개 열 + 매장 열</b>만 이 브라우저에 저장</span></label>
+        <p class="hint">기본은 기억하지 않아요 — 창을 닫으면 사라져요. 원가 · 구매처 · 결제 · 신청 · 메모 같은 내부 열은 켜도 저장하지 않아요.</p>
+        <div class="row gap">
+          <span class="remember-state" id="rememberState">저장된 목록 없음</span>
+          <button type="button" class="btn btn-sm" id="forgetBtn">지우기</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="unloadBtn">지금 목록 닫기</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="panel" id="loadReport" aria-live="polite">
+      <h2 class="panel-h">불러온 결과</h2>
+      <div id="reportBody"><p class="empty">아직 불러온 엑셀이 없어요.</p></div>
+      <h2 class="panel-h mt">기본으로 숨기는 열</h2>
+      <ul class="hide-list">
+        <li><b>매장 열</b> — QTY · Location · 정가 (원): <em>매장 열</em> 버튼으로 보기</li>
+        <li><b>내부 열</b> — 한국원가 · 현지구입가 · 원가분석 · 구매처 · 결제일 · 결제방법 · Lot# · 신청 3열 · 배송 · MEMO 전부 · 판매가 (US$, 화폐가 섞여 믿기 어려움): <em>내부 열</em> 버튼 + 확인을 한 번 더 눌러야 화면에만 보여요</li>
+        <li>인쇄물 · 내보내기 엑셀 · 브라우저 저장 · 로그에는 내부 열이 <b>절대</b> 들어가지 않아요. 원본 엑셀은 고치거나 다시 저장하지 않아요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 2. 소장품 찾기 ───────── -->
+<section class="view" id="v-search" data-view="search" aria-labelledby="h-search" hidden>
+  <div class="view-head row between">
+    <h1 id="h-search">소장품 찾기</h1>
+    <div class="col-toggles" role="group" aria-label="열 보이기">
+      <button type="button" class="tgl" id="storeTgl" aria-pressed="false">매장 열</button>
+      <button type="button" class="tgl tgl-warn" id="sensTgl" aria-pressed="false">내부 열 ⚠</button>
+    </div>
+  </div>
+  <div class="toolbar" role="search">
+    <label class="field grow"><span class="lbl">찾기 <kbd>/</kbd></span>
+      <input type="search" id="q" placeholder="품번 · 제목 · 만든 이 · 연도 (띄어 쓰면 모두 포함)" autocomplete="off" spellcheck="false"></label>
+    <div class="field"><span class="lbl" id="catLbl">분류</span>
+      <div class="seg" id="catSeg" role="group" aria-labelledby="catLbl"></div></div>
+    <label class="field"><span class="lbl">종류 (Type)</span><select id="typeSel"><option value="">전체</option></select></label>
+    <div class="field"><span class="lbl">연도</span>
+      <span class="yr"><input type="number" id="yFrom" placeholder="부터" min="0" max="2100" aria-label="연도 부터"><span aria-hidden="true">–</span><input type="number" id="yTo" placeholder="까지" min="0" max="2100" aria-label="연도 까지"></span></div>
+    <label class="field"><span class="lbl">진품 / 복제</span><select id="authSel"><option value="">전체</option><option value="g">진품</option><option value="r">복제 · 영인본</option></select></label>
+  </div>
+  <div class="search-grid">
+    <div class="panel pad0">
+      <div class="tablebar">
+        <span id="resCount" class="mono" aria-live="polite">0건</span>
+        <span class="hint">↑ ↓ 로 고르고 Enter 로 계산대에 담기</span>
+        <label class="psize">한 쪽에 <select id="pageSize"><option>50</option><option selected>100</option><option>200</option></select></label>
+      </div>
+      <div class="tablewrap" id="resWrap">
+        <table class="grid" id="resTable">
+          <thead id="resHead"></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager"></div>
+    </div>
+    <aside class="panel detail" id="detail" aria-live="polite" aria-label="자세히">
+      <p class="empty">목록에서 하나를 고르면 여기에 자세히 보여요.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ───────── 3. 계산대 ───────── -->
+<section class="view" id="v-counter" data-view="counter" aria-labelledby="h-counter" hidden>
+  <div class="view-head row between">
+    <h1 id="h-counter">계산대</h1>
+    <p class="hint keys"><kbd>Enter</kbd> 담기 · <kbd>↓</kbd> 후보 고르기 · <kbd>Alt</kbd>+<kbd>G</kbd> 선물 · <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> 판매 완료 · <kbd>Esc</kbd> 지우기</p>
+  </div>
+  <div class="counter-grid">
+    <div class="panel">
+      <div class="scan">
+        <label for="scanIn" class="scan-lbl">품번 입력 또는 바코드 스캔</label>
+        <div class="scan-row">
+          <input id="scanIn" class="scan-in mono" autocomplete="off" spellcheck="false" placeholder="예: APKC230615122L" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <button type="button" class="btn btn-primary" id="scanAdd">담기</button>
+        </div>
+        <ul class="suggest" id="suggest" role="listbox" aria-label="후보" hidden></ul>
+        <p class="scan-msg" id="scanMsg" aria-live="polite"></p>
+      </div>
+      <table class="grid cart">
+        <caption class="sr">담은 물건</caption>
+        <thead><tr><th class="w-n">#</th><th>품번</th><th>제목</th><th class="w-auth">진품 / 복제</th><th class="w-qty">장수</th><th class="w-x"><span class="sr">빼기</span></th></tr></thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <div class="cart-foot row between">
+        <span id="cartSum" class="mono">0점 · 0장</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="cartClear">모두 비우기</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-h">포장 추천 <span class="hint" id="packMode">자동</span></h2>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="giftChk"> <span>선물 포장 <kbd>Alt</kbd>+<kbd>G</kbd></span></label>
+        <button type="button" class="btn btn-sm btn-ghost" id="packReset">추천대로 되돌리기</button>
+      </div>
+      <ul class="rules" id="packWhy"></ul>
+      <table class="grid pack">
+        <caption class="sr">이번 판매에 쓸 포장재</caption>
+        <thead><tr><th>포장재</th><th class="w-qty">쓸 수량</th><th class="num">남는 재고</th></tr></thead>
+        <tbody id="packBody"></tbody>
+      </table>
+      <div class="amount">
+        <label for="amountIn" class="lbl">판매 금액 (원, 선택)</label>
+        <input id="amountIn" class="mono" inputmode="numeric" autocomplete="off" placeholder="비워 두면 기록 안 함">
+        <button type="button" class="btn btn-sm btn-ghost" id="amountFill" hidden>정가 합계 넣기</button>
+      </div>
+      <button type="button" class="btn btn-accent btn-big" id="saleBtn" disabled>판매 완료 <span class="kb">Ctrl/⌘ + Enter</span></button>
+      <p class="hint">판매 완료를 누르면 판매 기록이 남고 포장재 재고가 줄어요. 진품은 이름표 인쇄 목록에 자동으로 들어가요.</p>
+      <h2 class="panel-h mt">오늘 판매 <span class="hint mono" id="todaySum"></span></h2>
+      <ol class="today" id="todayList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 4. 인쇄 ───────── -->
+<section class="view" id="v-print" data-view="print" aria-labelledby="h-print" hidden>
+  <div class="view-head row between">
+    <h1 id="h-print">인쇄</h1>
+    <div class="seg" role="group" aria-label="인쇄물 종류">
+      <button type="button" class="segb" data-pmode="card" aria-pressed="true">⑤ 이름표 카드 90×55</button>
+      <button type="button" class="segb" data-pmode="sticker" aria-pressed="false">② 소인 스티커 Ø40</button>
+    </div>
+  </div>
+  <div class="print-grid">
+    <div class="panel">
+      <div id="pcCard">
+        <h2 class="panel-h">이름표 목록 <span class="hint mono" id="plCount"></span></h2>
+        <div class="row gap">
+          <input id="plIn" class="mono grow" placeholder="품번 넣고 Enter" autocomplete="off" spellcheck="false" aria-label="이름표 목록에 품번 넣기">
+          <button type="button" class="btn btn-sm" id="plFromCart">계산대 물건 넣기</button>
+        </div>
+        <ul class="plist" id="plList"></ul>
+        <label class="field"><span class="lbl">앞에서 비울 칸 (쓰다 남은 용지)</span><input type="number" id="plSkip" min="0" max="9" value="0"></label>
+        <p class="hint">공개 열만 찍혀요: 품번 · 제목 · 만든 이 · 연도 · 크기 · 진품/복제 · 매장 이름. 가격은 넣지 않아요.</p>
+      </div>
+      <div id="pcSticker" hidden>
+        <h2 class="panel-h">소인 스티커</h2>
+        <label class="field"><span class="lbl">장수 (A4 한 장 = 24개)</span><input type="number" id="stCount" min="1" max="240" value="24"></label>
+        <label class="check"><input type="checkbox" id="stDate"> <span>가운데에 오늘 날짜 넣기</span></label>
+        <p class="hint">바깥 글자 <span class="mono">TJKIM COLLECTION · YEONHUI-DONG 2F</span>, 가운데 <span class="mono">No. ____</span> 는 손글씨 칸이에요.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="cropChk" checked> <span>재단 표시(크롭 마크) · 칼선 안내 인쇄</span></label>
+      <button type="button" class="btn btn-primary btn-big" id="printBtn">인쇄하기 <span class="kb">Ctrl/⌘ + P</span></button>
+      <p class="hint">인쇄 창에서 <b>배율 100% (실제 크기)</b>, 여백 <b>없음</b>, 용지 <b>A4</b> 로 맞춰 주세요.</p>
+    </div>
+    <div class="preview" id="preview" aria-label="A4 미리보기"></div>
+  </div>
+</section>
+
+<!-- ───────── 5. 포장재 재고 ───────── -->
+<section class="view" id="v-stock" data-view="stock" aria-labelledby="h-stock" hidden>
+  <div class="view-head row between">
+    <h1 id="h-stock">포장재 재고</h1>
+    <div class="row gap">
+      <button type="button" class="btn btn-sm" id="stockImport">엑셀에서 가져오기</button>
+      <input type="file" id="stockFile" class="sr-file" accept=".xlsx,.xls">
+      <button type="button" class="btn btn-sm btn-primary" id="stockExport">포장재고.xlsx 저장</button>
+    </div>
+  </div>
+  <div class="panel pad0">
+    <div class="tablewrap">
+      <table class="grid stock">
+        <thead><tr><th class="w-n">#</th><th>포장재</th><th>크기 · 재료</th><th class="num">수량</th><th class="num">주문 기준선</th><th>바꾸기</th><th>상태</th></tr></thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="hint">처음 수량은 <b>예시</b>예요. 실제로 세어서 고쳐 주세요. 수량 칸에 숫자를 바로 쓰거나 −/+ 로 바꿔요. 이 브라우저에 저장돼요.</p>
+  <div class="panel mt">
+    <h2 class="panel-h">최근 재고 변동</h2>
+    <ol class="moves" id="moveList"></ol>
+  </div>
+</section>
+
+<!-- ───────── 6. 기록 내보내기 ───────── -->
+<section class="view" id="v-export" data-view="export" aria-labelledby="h-export" hidden>
+  <div class="view-head"><h1 id="h-export">기록 내보내기</h1>
+    <p class="lede">판매 · 포장 기록과 지금 포장재 재고를 <b>새 엑셀 파일</b>로 저장해요. 원본 소장품 엑셀은 건드리지 않아요.</p></div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="field"><span class="lbl" id="presetLbl">기간</span>
+        <div class="seg" role="group" aria-labelledby="presetLbl">
+          <button type="button" class="segb" data-range="today" aria-pressed="true">오늘</button>
+          <button type="button" class="segb" data-range="week" aria-pressed="false">최근 7일</button>
+          <button type="button" class="segb" data-range="month" aria-pressed="false">이번 달</button>
+          <button type="button" class="segb" data-range="all" aria-pressed="false">전체</button>
+        </div></div>
+      <label class="field"><span class="lbl">부터</span><input type="date" id="exFrom"></label>
+      <label class="field"><span class="lbl">까지</span><input type="date" id="exTo"></label>
+      <button type="button" class="btn btn-primary" id="exportBtn">엑셀로 저장</button>
+    </div>
+    <div id="exSummary" class="ex-sum" aria-live="polite"></div>
+    <p class="hint">파일 안 탭: <b>판매</b> · <b>판매품목</b> · <b>포장기록</b> · <b>포장재고</b>. 판매가(US$) · 원가 · 구매처 같은 내부 열은 들어가지 않아요.</p>
+  </div>
+  <div class="panel mt danger-zone">
+    <h2 class="panel-h">기록 정리</h2>
+    <p class="hint">내보낸 뒤 이 컴퓨터에 쌓인 판매 · 재고 변동 기록을 지울 수 있어요. 지금 포장재 수량은 그대로 남아요.</p>
+    <button type="button" class="btn btn-sm" id="logClear">판매 · 변동 기록 지우기</button>
+  </div>
+</section>
+
+</main>
+
+<!-- 인쇄 전용 (화면에는 안 보임) -->
+<div id="printArea" aria-hidden="true"></div>
+
+<!-- 불러오는 중 -->
+<div class="busy" id="busy" hidden role="alertdialog" aria-modal="true" aria-labelledby="busyT">
+  <div class="busy-card">
+    <div class="spin" aria-hidden="true"></div>
+    <p class="busy-t" id="busyT">엑셀 읽는 중</p>
+    <ol class="busy-steps" id="busySteps"></ol>
+    <p class="hint">20 MB 정도면 몇 초 걸려요. 창을 닫지 마세요.</p>
+  </div>
+</div>
+
+<!-- 내부 열 확인 -->
+<dialog id="sensDlg" aria-labelledby="sensDlgT">
+  <form method="dialog">
+    <h2 id="sensDlgT">내부 열을 화면에 띄울까요?</h2>
+    <p>원가 · 현지구입가 · 원가분석 · 구매처 · 결제일 · 결제방법 · Lot# · 신청 · 배송 · 메모 · 판매가(US$)가 <b>이 화면에만</b> 보여요.</p>
+    <ul>
+      <li>손님이 화면을 볼 수 있으면 켜지 마세요.</li>
+      <li>다른 화면으로 가거나 창을 내리면 자동으로 다시 숨겨요.</li>
+      <li>인쇄 · 내보내기 · 저장에는 켜 있어도 들어가지 않아요.</li>
+    </ul>
+    <div class="row gap end">
+      <button value="cancel" class="btn" autofocus>취소</button>
+      <button value="ok" class="btn btn-warn">화면에만 보이기</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

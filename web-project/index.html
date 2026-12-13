@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM COLLECTION — 웹사이트 기획안 10종</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F6F1E7; --ink:#1E1B16; --mute:#6B645A; --line:#E2D9C6; --red:#C8452D; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Pretendard, system-ui, sans-serif; font-size:17px; line-height:1.6; }
+  .wrap { max-width:1200px; margin:0 auto; padding:56px 24px 80px; }
+  header h1 { font-family:'Noto Serif KR', serif; font-size:clamp(30px,4.4vw,48px); line-height:1.2; margin:8px 0 12px; letter-spacing:-.02em; }
+  .eyebrow { color:var(--red); font-weight:600; font-size:14px; letter-spacing:.08em; }
+  header p { color:var(--mute); max-width:720px; margin:0; }
+  .stats { display:flex; flex-wrap:wrap; gap:28px; margin:28px 0 8px; padding:20px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stats b { display:block; font-family:'Noto Serif KR', serif; font-size:28px; }
+  .stats span { color:var(--mute); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px,1fr)); gap:28px; margin-top:40px; }
+  .card { background:#FBF8F1; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .shot { height:260px; overflow:hidden; background:#EDE6D7; border-bottom:1px solid var(--line); display:block; position:relative; }
+  .shot img { width:100%; display:block; object-fit:cover; object-position:top; height:100%; transition:transform 6s ease; }
+  .card:hover .shot img { transform:scale(1.03); }
+  .shot .ph { position:absolute; inset:0; display:grid; place-items:center; color:var(--mute); font-size:14px; }
+  .body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .num { font-family:'Noto Serif KR', serif; color:var(--red); font-size:15px; }
+  .body h2 { margin:0; font-family:'Noto Serif KR', serif; font-size:22px; }
+  .who { color:var(--mute); font-size:15px; margin:0; }
+  .links { margin-top:auto; padding-top:12px; display:flex; flex-wrap:wrap; gap:16px; font-size:15px; }
+  .links a { color:var(--ink); text-decoration:none; border-bottom:1px solid currentColor; }
+  .links a.go { color:var(--red); font-weight:600; }
+  .ideas { margin-top:64px; }
+  .ideas h2 { font-family:'Noto Serif KR', serif; font-size:26px; }
+  .ideas ol { padding-left:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .ideas li { border-top:2px solid var(--ink); padding-top:12px; }
+  .ideas li b { font-family:'Noto Serif KR', serif; font-size:18px; display:block; }
+  .ideas li span { color:var(--mute); font-size:15px; }
+  footer { margin-top:56px; color:var(--mute); font-size:14px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">WEB PROJECT · 2026-12-12</div>
+    <h1>TJKIM COLLECTION<br>웹사이트 기획안 스물여섯 가지</h1>
+    <p>수집가 TJ Kim 이 가진 것을 알리고, 판매·대여·전시로 이어 가기 위한 스물여섯 가지 방향입니다. 각 안마다 기획서와 실제 소장 데이터로 만든 샘플 페이지가 있습니다 (001~005 는 Google Stitch 시안도 있음). 소장품 사진은 구글 드라이브에서 바로 불러옵니다 (로그인 필요 없음).</p>
+    <div class="stats">
+      <div><b>9,136점</b><span>엑셀 소장품 (4개 탭)</span></div>
+      <div><b>3,187점</b><span>한국 관련</span></div>
+      <div><b>2,369 · 2,168 · 3,491 · 1,108</b><span>지도 · 고서 · 판화/포스터 · 기타</span></div>
+    </div>
+  </header>
+
+  <section class="grid" id="grid"></section>
+
+
+  <footer>자세한 비교와 데이터 정리 사항은 <a href="README.md">README.md</a> 에 있습니다. 시안 속 사진은 tmecca.com 영인본 지도이며, 가격은 모두 예시입니다.</footer>
+</div>
+<script>
+const PLANS = [
+  { n:'001', t:'수집가를 만나는 집', who:'처음 오는 일반인 — "수집가는 어떤 사람일까?"' },
+  { n:'002', t:'TJKIM ARCHIVE', who:'딜러·학예사·연구자 — 미드저니식 9,136점 탐색기' },
+  { n:'003', t:'회사 사이트', who:'박물관·도서관·기관 담당자 — 25년의 신뢰' },
+  { n:'004', t:'작품 대여 · 전시 공간', who:'카페·호텔·사무실·촬영팀 — 벽 하나에 300년' },
+  { n:'005', t:'첫 번째 수집', who:'선물·입문자 — 내가 태어난 해의 물건 찾기' },
+  { n:'006', t:'지도 위의 코레아', who:'학생·일반인 — 섬에서 반도로, 연대 슬라이더' },
+  { n:'007', t:'수집인문학 교실', who:'학교·도서관·박물관 — 진품 교구 키트와 출강 수업' },
+  { n:'008', t:'이미지 라이선스', who:'출판·방송·굿즈 회사 — 소장품 사진 사용권' },
+  { n:'009', t:'아트프린트 · 굿즈', who:'선물·인테리어 — 300년 된 지도를 우리 집에' },
+  { n:'010', t:'월간 경매', who:'수집가·딜러 — 매달 30점, 마감 카운트다운' },
+  { n:'011', t:'진품 감정 · 보존 상담소', who:'다른 소장자 — "우리 집 옛 물건, 봐 주세요" 감정·보존·액자 예약' },
+  { n:'012', t:'옛 지도 따라 걷기', who:'여행자·동호회·학교 — 옛 지도 들고 떠나는 답사 투어' },
+  { n:'013', t:'기관 컬렉션 제안실', who:'박물관·도서관·지자체·대학 — 주제·지역별 일괄 구입 제안' },
+  { n:'014', t:'한 점의 이야기', who:'구독자·후원자 — 매주 한 점, 뉴스레터와 영상' },
+  { n:'015', t:'도록 · 그림책 출판', who:'독자·서점·도서관 — 소장품으로 만드는 책' },
+  { n:'016', t:'월간 진품 상자', who:'입문 수집가 — 매달 진품 한 점이 집으로' },
+  { n:'017', t:'시대 고증 · 촬영 소품', who:'방송·영화·광고 제작사 — 사극·근대극 소품과 고증' },
+  { n:'018', t:'위탁 판매 장터', who:'다른 수집가·유족 — 맡기면 tjkim이 검수해 판매' },
+  { n:'019', t:'기업 기념 선물', who:'기업 총무·HR — 창립연도 맞춤 진품과 증명서' },
+  { n:'020', t:'Korea Abroad', who:'해외 교포·외국 수집가 — 영문 해외 판매 숍' },
+  { n:'021', t:'연희우체국 2층, 오래된 물건의 방', who:'홍대·연남동 나들이객 — 매장 영상으로 보는 회사 소개' },
+  { n:'022', t:'포장 · 브랜드 굿즈', who:'매장 손님 — 엽서 한 장도 선물처럼, 봉투·띠지·상자·소인 도장' },
+  { n:'023', t:'판매 대행', who:'소장자·수집가 — 맡기면 여러 판매 채널에 대신 팔아 드려요' },
+  { n:'024', t:'매장을 바꾼다면', who:'매장 운영자 — 영상으로 본 지금 매장과 바꿀 방향 3단계' },
+  { n:'025', t:'수집인문학자 강의 · 책', who:'배우고 싶은 사람 — 29강과 부록 2편, 소장품 55점, 강의 편집' },
+  { n:'026', t:'과거를 걷다 AR', who:'여행자·학생 — 옛 지도를 펼치고 AR 안경으로 그 시대 길을 걷기' },
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = PLANS.map(p => `
+  <article class="card">
+    <a class="shot" href="${p.n}/index.html">
+      <span class="ph">시안 이미지 준비 중</span>
+      <img src="${p.n}/design/sample-desktop.png" alt="${p.t} 샘플 페이지 화면" loading="lazy"
+           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${p.n}/design/stitch-desktop.png'}else{this.remove()}">
+    </a>
+    <div class="body">
+      <div class="num">기획안 ${p.n}</div>
+      <h2>${p.t}</h2>
+      <p class="who">${p.who}</p>
+      <div class="links">
+        <a class="go" href="${p.n}/index.html">샘플 페이지 열기 →</a>
+        <a href="${p.n}/00.기획서.md">기획서</a>
+        <a href="${p.n}/design/">디자인</a>
+      </div>
+    </div>
+  </article>`).join('');
+</script>
+</body>
+</html>

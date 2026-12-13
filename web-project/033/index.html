@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJKIM PROP RENTAL — 기획안 033 샘플 (촬영 소품 대여소)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="proto">
+  <span>기획안 033 샘플 — 데이터·사진은 시안용 · 대여료·예약 상태는 모두 예시</span>
+  <a href="../index.html">← 기획안 목록</a>
+</div>
+
+<header class="hd">
+  <div class="wrap hd-row">
+    <a class="logo" href="#home" aria-label="TJKIM PROP RENTAL 홈">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-t">TJKIM<b>PROP RENTAL</b></span>
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="#list" data-nav="list">소품 찾기</a>
+      <a href="#sets" data-nav="sets">세트</a>
+      <a href="#guide" data-nav="guide">이용 안내</a>
+      <a href="../017/index.html" class="gnb-ext">고증 상담 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">소품 검색</label>
+      <input id="q" type="search" placeholder="제목 · 제작자 · 품번" autocomplete="off">
+      <button type="submit">찾기</button>
+    </form>
+  </div>
+</header>
+
+<!-- 날짜 바: 이 사이트의 핵심. 맨 위에 붙어 있고, 넣은 날짜는 브라우저에 저장된다 -->
+<section class="datebar" id="datebar" aria-label="촬영 날짜">
+  <div class="wrap db-row">
+    <span class="db-label" aria-hidden="true">촬영 날짜</span>
+    <div class="db-field">
+      <label for="dStart">받는 날<span class="only-d"> (촬영 시작일)</span></label>
+      <input type="date" id="dStart">
+    </div>
+    <span class="db-arrow" aria-hidden="true">→</span>
+    <div class="db-field">
+      <label for="dEnd">반납일</label>
+      <input type="date" id="dEnd">
+    </div>
+    <output class="db-days num" id="dDays" for="dStart dEnd" aria-live="polite">1일 기준</output>
+    <button type="button" class="db-clear" id="dClear">지우기</button>
+    <p class="db-msg" id="dMsg" role="alert"></p>
+    <button type="button" class="bag-btn" id="bagOpen" aria-controls="bag" aria-expanded="false">
+      <span class="bag-ico" aria-hidden="true"></span><span class="bag-l">대여 바구니</span>
+      <span class="bag-n num" id="bagCount">0</span>
+    </button>
+  </div>
+</section>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="ft">
+  <div class="clap" aria-hidden="true"></div>
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <div class="logo logo-ft"><span class="logo-mark" aria-hidden="true"></span><span class="logo-t">TJKIM<b>PROP RENTAL</b></span></div>
+      <p>지도 · 판화 · 책 · 지구본 · 신문 같은 옛 소품을 촬영일 단위로 빌려주는 셀프 대여소 (기획안 033 시안).</p>
+      <p class="ft-note">소품 정보는 소장 목록 샘플(공개 열)에서 가져왔습니다. 대여료 · 보증금은 크기(S/M/L)와 가격대 등급으로만 정한 <b>예시</b>이고, 예약 상태는 품번으로 만든 <b>가짜 예약</b>입니다. 예약 요청은 전송되지 않습니다.</p>
+    </div>
+    <div>
+      <h4>함께 보는 기획안</h4>
+      <ul class="ft-links">
+        <li><a href="../017/">017 · 시대 고증 · 촬영 소품 (상담)</a></li>
+        <li><a href="../004/">004 · 작품 장기 대여</a></li>
+        <li><a href="../008/">008 · 사진 파일 사용권</a></li>
+        <li><a href="../032/">032 · 그림 쇼핑몰 (구매 전환)</a></li>
+        <li><a href="../021/">021 · 매장 (소품 보러 오기)</a></li>
+        <li><a href="../index.html">기획안 목록</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>바로 가기</h4>
+      <ul class="ft-links">
+        <li><a href="#list">소품 찾기</a></li>
+        <li><a href="#sets">장면별 세트</a></li>
+        <li><a href="#guide">이용 안내 · 요금표</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ft-biz">
+    <dl>
+      <div><dt>상호</dt><dd>TJKIM COLLECTION</dd></div>
+      <div><dt>대표</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>사업자등록번호</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>통신판매업 신고</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>매장 주소</dt><dd class="tbd">정할 것 (연희동 · 예시)</dd></div>
+      <div><dt>대여 문의</dt><dd class="tbd">정할 것</dd></div>
+      <div><dt>개인정보 관리 책임자</dt><dd class="tbd">정할 것</dd></div>
+    </dl>
+    <p>© TJKIM COLLECTION · 기획안 033 시안</p>
+  </div>
+</footer>
+
+<!-- 대여 바구니 서랍 -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="bag" id="bag" aria-label="대여 바구니" aria-hidden="true" tabindex="-1">
+  <div class="bag-head">
+    <h2>대여 바구니</h2>
+    <button type="button" class="x-btn" id="bagClose" aria-label="바구니 닫기">닫기</button>
+  </div>
+  <div class="bag-body" id="bagBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

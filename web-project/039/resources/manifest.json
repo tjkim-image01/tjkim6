@@ -1,0 +1,143 @@
+[
+  {
+    "id": "K-01",
+    "variant": "a",
+    "source": "generated/K-01_a.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": [
+      {
+        "x": 616,
+        "y": 396,
+        "w": 134,
+        "h": 188,
+        "orient": "port",
+        "outer_width_px": 209
+      },
+      {
+        "x": 904,
+        "y": 394,
+        "w": 274,
+        "h": 194,
+        "orient": "land",
+        "outer_width_px": 435
+      },
+      {
+        "x": 1334,
+        "y": 396,
+        "w": 134,
+        "h": 188,
+        "orient": "port",
+        "outer_width_px": 209
+      }
+    ],
+    "model": "A",
+    "prompt": "Landscape 16:9 luxury South Korean gallery lookbook, single photograph, at least 1920x1080. EXACTLY three straight-on blank brass conservation frames arranged as one row. From left to right AFTER the blank wall: a small portrait frame, one larger landscape centerpiece, a matching small portrait frame. Uniform gaps, centerlines aligned. Picture window in each has a cleanly drawn physical bevel framing a flat EMPTY unmarked ivory insert. Aperture width is 66 percent of each outer frame. Inner apertures are A-series, portrait 1:1.414 and landscape 1.414:1. Fine warm brass profiles, understated trim. Frame group fills the central half; leftmost 30% of entire photograph is dark smooth EMPTY wall with space for a future headline. Rightmost quarter: same fictional Korean woman from reference in a navy pantsuit and ivory blouse, hair in a low ponytail, small gold earrings. At right facing LEFT in serious unsmiling profile, contemplative, no overlap with frames. Three soft overlapping but distinct circular spots of light centered over the three frames. Navy gallery wall, dark edges, faint strip of honed stone floor. Camera parallel to flat wall. Sensory, high-end fashion art direction; no rendered words, no graphics, outlines of continents, prices, signage, logo or watermark.",
+    "tool": "OpenAI ImageGen",
+    "status": "review",
+    "proof": "generated/test/1차검토/K-01.jpg",
+    "label": "연출 이미지 · AI 생성",
+    "generation_original": "generated/생성원본/K-01_a.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "reference": "../../038/resources/generated/cast/A.png",
+    "headline_safe_area": {
+      "x": 0,
+      "y": 0,
+      "w": 576,
+      "h": 980
+    },
+    "proof_art": [
+      {
+        "item_no": "AMKC240307017",
+        "title": "Korean Map by Park Youngho (1894) (朝鮮輿地圖) 조선여지도, 박영호",
+        "source_photo_id": "11h2DBxdakTpcVjXclBwbHGCNJ2WJx6_2",
+        "catalog_size": "78 x 110 cm"
+      },
+      {
+        "item_no": "AM1503020035U",
+        "title": "L'ASIE divisee EN SES PRINCIPAUX ETATS (Janvier, A Paris, 1760)",
+        "source_photo_id": "1lklcjrxdwXf5g7RLB2tghTfBBpvf_eIQ",
+        "catalog_size": "73.5 x 54 cm"
+      },
+      {
+        "item_no": "AMKC240615071",
+        "title": "조선 지도 (Insect map 조선전도: (명치27년)",
+        "source_photo_id": "19M9ygE3pdLN5IkMwYr1haID8q2nRgV3m",
+        "catalog_size": "52 x 78 cm"
+      }
+    ],
+    "notes": "실물 사진은 원래 비율로 창 안에 맞춤. 합성용 빈 매트 창을 정렬하고 Lanczos로 납품 크기에 맞춤."
+  },
+  {
+    "id": "W-01",
+    "variant": "a",
+    "source": "generated/W-01_a.png",
+    "size": [
+      1672,
+      941
+    ],
+    "frames": [],
+    "model": null,
+    "prompt": "Wide horizontal 16:9 high-end interior editorial photograph of a restrained Korean apartment for an art-size preview. A large beautifully smooth EMPTY warm ivory plaster wall occupying the top 68% of the picture. Completely uninterrupted clear negative space for people to later place artwork. Absolutely no frames, pictures, hanging objects, niches, plants, lamps, ornaments, shadows of objects, people or text. Against its base, centered, a complete 220 cm wide three-seat low sofa in warm flax linen with walnut legs: both armrests, ends, edges and all feet inside the photograph. Sofa spans approximately 60 percent of entire image width, entirely facing camera. Quiet subtle directional daylight, restrained navy/ivory palette with wood flooring, faithful neutral perspective for estimating scale. Camera perpendicular at standing eye level, architectural straight-on elevation, perfectly level, no perspective convergence. Sophisticated real photograph with tactile fabric and clean plaster, no decoration, no signage, no logos, no words, no watermarks.",
+    "tool": "OpenAI ImageGen",
+    "status": "review",
+    "proof": "generated/test/1차검토/W-01.jpg",
+    "label": "연출 이미지 · AI 생성",
+    "wall": {
+      "x": 28,
+      "y": 28,
+      "w": 1616,
+      "h": 523
+    },
+    "scale": {
+      "ref": "소파",
+      "cm": 220,
+      "px": 1144,
+      "x_start": 263,
+      "x_end": 1407
+    },
+    "cm_per_px": 0.19230769230769232,
+    "hang_y": 307,
+    "proof_art": [
+      {
+        "item_no": "AM1503020035U",
+        "title": "L'ASIE divisee EN SES PRINCIPAUX ETATS (Janvier, A Paris, 1760)",
+        "source_photo_id": "1lklcjrxdwXf5g7RLB2tghTfBBpvf_eIQ",
+        "catalog_size": "73.5 x 54 cm"
+      }
+    ],
+    "proof_dimensions_cm": {
+      "work": [
+        73.5,
+        54
+      ],
+      "frame": [
+        93.5,
+        74
+      ]
+    },
+    "notes": "소파 폭 220cm는 연출 기준값. 합성 예시 액자는 작품 가로·세로에 각각 총 20cm를 더함."
+  },
+  {
+    "id": "B-01",
+    "variant": "a",
+    "source": "generated/B-01_a.png",
+    "size": [
+      1122,
+      1402
+    ],
+    "frames": [],
+    "model": null,
+    "prompt": "Vertical 4:5 luxury product editorial photograph; flat archival package, long shallow navy cloth-covered rectangular presentation box OPEN on a warm pale limestone surface. Plain detachable lid visible propped neatly beside it, simple exposed dark navy inside lid. In the box a flat, large, softly textured completely BLANK ivory conservation mat-wrapped parcel; unmarked and PRIVATE contents fully covered in archival paper, with an understated brushed brass-gold textile ribbon gracefully tucked beside the wrapping or around one side. Museum handling delicacy, crisp carton folds, tactile paper rather than glossy giftware. Shoot from above at a gentle oblique angle, quiet side light, realistic shadows, soft falloff. All printed surfaces blank; no brand identity, no brand-shaped monograms, no medallion or logo placeholder, no text anywhere, price tag, pattern, decorative stripes, hands, maps, artwork or watermarks.",
+    "tool": "OpenAI ImageGen",
+    "status": "review",
+    "proof": "generated/test/1차검토/B-01.jpg",
+    "label": "연출 이미지 · AI 생성",
+    "notes": "남색 상자에 포장된 상태로 작품이 보이지 않는 장면. 검토 JPG는 원본 확인용."
+  }
+]

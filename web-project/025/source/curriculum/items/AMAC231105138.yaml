@@ -1,0 +1,42 @@
+# 소장품 자료 카드. 형식: ../../wiki/11-lecture-format.md
+# 근거: 소장품 사진 판독(2026-11-26), 컬렉션 원장의 제목과 크기. 사람 검수 전.
+id: AMAC231105138
+status: draft
+title: { original: "Carte de la Province de Quan-tong ou Lyau-tong, et du Royaume de Kau-li ou Corée. Copiée sur la Carte Angloise", korean: "요동과 조선 지도 (벨랭, 『여행 일반사』에 실린 것)" }
+
+facts:
+  - { field: 지도의 제목, value: "CARTE DE LA PROVINCE de Quan-tong ou Lyau-tong ET DU ROYAUME DE KAU-LI ou CORÉE, Copiée sur la Carte Angloise. 꽃무늬 틀 안에 있다", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전)" }
+  - { field: 경도 표시, value: "아래 테두리 안쪽에 Longitude de Pe-king (베이징 기준 경도, 4~15), 바깥쪽에 Longitude de l'Isle de Fer (페르 섬 기준 경도, 138~148) 가 함께 적혀 있다", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전)" }
+  - { field: 제주, value: "Isle de Quelpaert, Suivant les Cartes d'Hollande (네덜란드 지도를 따름)", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전)" }
+  - { field: 바다와 지역 이름, value: "서쪽에 LA MER JAUNE, 동쪽에 MER DE CORÉE, 북서쪽에 GOLPHE DE LYAU TONG. 지방 이름은 KING-KI-TAU, PING-NGAN 처럼 로마자로 적혀 있다", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전)" }
+  - { field: 권과 번호, value: "오른쪽 아래에 Tom. VI. N° 9 (그 위에 작은 숫자가 하나 더 있다)", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전)" }
+  - { field: 함께 찍힌 표제지, value: "HISTOIRE GÉNÉRALE DES VOYAGES ... TOME HUITIÈME. A PARIS, Chez DIDOT ... M. DCC. L. (1750) AVEC APPROBATION ET PRIVILEGE DU ROI. 오른쪽 아래에 SEMINARIUM SENONENSE 라는 둥근 도장", level: confirmed, source: "소장품 사진 판독 (2026-11-26, 사람 검수 전). 지도에는 Tom. VI 로, 표제지에는 8권으로 적혀 있어 같은 권이 아니다" }
+  - { field: 제작자와 연도, value: "원장에는 벨랭(Jacques-Nicolas Bellin), 1748 로 적혀 있다", level: sourced, source: "컬렉션 원장의 값. 지도 면에는 연도가 없다. 근거 확인 필요" }
+  - { field: 크기, value: "원장에는 약 27.5 x 22.5 cm, 접힌 지도로 적혀 있다", level: sourced, source: "컬렉션 원장의 값. 근거 확인 필요" }
+  - { field: 실린 책, value: "『Histoire générale des voyages』(여행 일반사)는 1746~1770년 파리 디도에서 나왔고, 1~7권은 런던 애스틀리가 1745~47년에 낸 영어 여행기 모음을 프레보가 옮긴 것이다", level: sourced, source: "East Carolina University Libraries 목록: https://librarycatalog.ecu.edu/catalog/2764687" }
+
+questions:
+  who_when_why: ""
+  how_passed_down: ""
+  testifies:
+    - { text: "18세기 중엽 프랑스에서 조선을 그린 지도가 여행기 모음의 한 장으로 인쇄되었다", level: view }
+    - { text: "만든 쪽이 지도 안에 '영국 지도를 베꼈다', '제주는 네덜란드 지도를 따랐다'고 바탕 자료를 밝혀 두었다", level: confirmed }
+  cannot_testify:
+    - 조선의 땅이 실제로 이렇게 생겼다는 것
+    - 바다 이름이나 땅의 경계가 어떠해야 하는지. 영토와 이름의 문제는 지도 한 장으로 결론 내리지 않는다
+    - 이 한 장이 정확히 어느 해, 어느 판에서 나왔는지
+  unknown:
+    - 지도의 Tom. VI 와 함께 찍힌 표제지의 8권이 왜 다른지. 표제지는 다른 권의 것일 수 있다
+    - 바탕이 된 '영국 지도'가 정확히 어느 것인지
+    - SEMINARIUM SENONENSE 도장의 주인과, 이 지도가 책에서 떨어져 나온 때
+
+rights:
+  copyright: "확인 필요. 18세기 인쇄물이라 보호 기간은 끝난 것으로 보인다 (해석)"
+  privacy: 해당 없음으로 보임
+  photo_use: 확인 필요
+  context_note: 유럽 사람이 중국과 다른 나라 자료를 거쳐 그린 조선이다. 바다 이름과 경계는 지도 한 장으로 결론 내리지 않는다
+
+images:
+  - { file: map.jpg, alt: "한반도와 요동을 그린 흑백 동판 지도. 왼쪽 아래 꽃무늬 틀 안에 제목이 있고, 아래쪽에 Isle de Quelpaert 와 경도 숫자가 있다" }
+  - { file: title.jpg, alt: "붉은 글자와 검은 글자로 HISTOIRE GÉNÉRALE DES VOYAGES 라고 찍은 표제지. 아래에 파리, 디도, 1750 과 둥근 도장" }
+used_in: ["1-01", "4-01"]
