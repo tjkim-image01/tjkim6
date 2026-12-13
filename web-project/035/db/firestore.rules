@@ -7,6 +7,10 @@ rules_version = '2';
 // - image_index   : 사진 올리기 프로그램이 쓰는 물건별 사진 목록. 관리자만 읽기.
 // - admins/{이메일}: 관리자 허용 목록. 콘솔이나 올리기 스크립트로만 넣는다 (화면에서 못 바꿈).
 // - meta          : 올린 기록. 관리자만.
+// - web_feedback  : 화면 왼쪽 아래 "고칠 것 적기"에 적은 요구사항 (tjkim6/tools/feedback).
+//                   누구나 새 글을 쓸 수 있다 (정해 둔 칸과 길이만, 상태는 대기로만).
+//                   읽기는 글 번호를 아는 사람이 한 건씩만 한다 (자기가 쓴 글의 답 보기). 목록은 못 읽는다.
+//                   답 달기 · 고치기 · 지우기는 로컬 도구(서비스 계정)만 한다.
 // 홈페이지에서 목록을 읽을 때는 반드시 where('published', '==', true) 를 붙여야 규칙을 통과한다.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -40,6 +44,58 @@ service cloud.firestore {
     match /meta/{doc} {
       allow read: if isAdmin();
       allow write: if false;
+    }
+
+    function short(d, key, max) {
+      return d.get(key, '') is string && d.get(key, '').size() <= max;
+    }
+
+    function feedbackView(v) {
+      return v is map
+        && v.keys().hasOnly(['scroll_y', 'scroll_pct', 'viewport_w', 'viewport_h', 'doc_h', 'device'])
+        && v.get('scroll_y', 0) is number && v.get('scroll_pct', 0) is number
+        && v.get('viewport_w', 0) is number && v.get('viewport_h', 0) is number && v.get('doc_h', 0) is number
+        && v.get('device', 'pc') in ['pc', 'phone'];
+    }
+
+    function feedbackWhere(w) {
+      return w is map
+        && w.keys().hasOnly(['heading', 'heading_id', 'trail', 'section_id', 'visible_text'])
+        && short(w, 'heading', 200) && short(w, 'heading_id', 100) && short(w, 'section_id', 100) && short(w, 'visible_text', 200)
+        && w.get('trail', []) is list && w.get('trail', []).size() <= 5 && w.get('trail', []).join('').size() <= 600;
+    }
+
+    function feedbackTarget(t) {
+      return t == null || (t is map
+        && t.keys().hasOnly(['selector', 'tag', 'text', 'src', 'rect'])
+        && short(t, 'selector', 400) && short(t, 'tag', 20) && short(t, 'text', 300) && short(t, 'src', 500)
+        && t.get('rect', {}) is map && t.get('rect', {}).keys().hasOnly(['x', 'y', 'w', 'h'])
+        && t.get('rect', {}).get('x', 0) is number && t.get('rect', {}).get('y', 0) is number
+        && t.get('rect', {}).get('w', 0) is number && t.get('rect', {}).get('h', 0) is number);
+    }
+
+    function feedbackOk(d) {
+      return d.keys().hasOnly(['text', 'author', 'site', 'origin', 'plan', 'page_path', 'page_url', 'page_title', 'via', 'host_path',
+                               'view', 'where', 'target', 'selection', 'ua', 'status', 'created_at', 'updated_at',
+                               'reply', 'replied_at', 'replied_by', 'changed_files'])
+        && d.keys().hasAll(['text', 'site', 'page_path', 'status', 'created_at', 'updated_at', 'reply'])
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 4000
+        && d.site == 'tjkim6' && d.status == 'open' && d.reply == ''
+        && d.created_at == request.time && d.updated_at == request.time
+        && d.page_path is string && d.page_path.size() > 0 && d.page_path.size() <= 400
+        && short(d, 'author', 40) && short(d, 'origin', 200) && short(d, 'plan', 3)
+        && short(d, 'page_url', 1000) && short(d, 'page_title', 200) && short(d, 'via', 20) && short(d, 'host_path', 400)
+        && short(d, 'selection', 500) && short(d, 'ua', 300)
+        && feedbackView(d.get('view', {})) && feedbackWhere(d.get('where', {})) && feedbackTarget(d.get('target', null))
+        && d.get('replied_by', '') == '' && d.get('replied_at', null) == null
+        && d.get('changed_files', []) is list && d.get('changed_files', []).size() == 0;
+    }
+
+    match /web_feedback/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if feedbackOk(request.resource.data);
+      allow update, delete: if false;
     }
 
     match /{other=**} {

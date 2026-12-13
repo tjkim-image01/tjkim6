@@ -27,4 +27,6 @@ for (const route of routes) {
   const page = html.replaceAll('./assets/', relativeRoot + 'assets/')
   fs.writeFileSync(path.join(dir, 'index.html'), page)
 }
+// 공개 사이트에서도 왼쪽 아래 "고칠 것 적기"가 나오게 만든 화면마다 다시 넣는다 (tools/feedback)
+execFileSync('node', ['../../../tools/feedback/embed.mjs', 'web-project/025'], {stdio: 'inherit'})
 console.log('025 · ' + routes.length + '개 주소, 영상 ' + videos.join(', '))

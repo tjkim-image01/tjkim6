@@ -26,3 +26,6 @@ __pycache__/
 
 # GitHub 파일 크기 상한을 넘는 촬영 원본. 매장 사이트 영상은 media/에 있다.
 /src/DJI_20261211162707_0447_D.MP4
+
+# DB 에 닿지 않을 때 이 PC 에 잠시 보관하는 요구사항 글
+/tools/feedback/outbox.jsonl

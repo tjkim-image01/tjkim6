@@ -11,4 +11,9 @@ if lsof -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
 fi
 echo "런처: $URL   (끄기: Ctrl+C)"
 ( sleep 1; open "$URL" ) &
-cd .. && exec python3 -m http.server $PORT --bind 127.0.0.1
+cd ..
+# 모든 화면 왼쪽 아래에 "고칠 것 적기" 대화창을 붙이는 서버 (tools/feedback). node 가 없으면 예전 방식으로 연다 (대화창 없음)
+if command -v node >/dev/null 2>&1; then
+  PORT=$PORT exec node tools/feedback/server.mjs
+fi
+exec python3 -m http.server $PORT --bind 127.0.0.1

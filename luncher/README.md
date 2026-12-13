@@ -7,6 +7,10 @@
 - **`start.command` 더블클릭** → 목록을 새로 만들고(`build.py`), 로컬 서버를 켜고, 브라우저에 <http://127.0.0.1:5600/luncher/> 를 연다. 끄기: 터미널 창에서 Ctrl+C.
 - `index.html` 을 그냥 더블클릭해도 된다. 다만 목록은 마지막으로 `build.py` 를 돌린 때의 것이다.
 
+## 고칠 것 적기 (모든 화면 왼쪽 아래 대화창)
+
+5600 서버(`tools/feedback/server.mjs`)가 모든 화면에 대화창을 붙인다. 글을 적으면 보고 있던 화면과 자리가 함께 Firebase `web_feedback` 에 저장된다. 읽고 답하기: `node tools/feedback/feedback.mjs list`. 자세한 것은 [tools/feedback/README.md](../tools/feedback/README.md).
+
 ## 화면
 
 | 화면 | 주소 | 내용 |
