@@ -110,7 +110,15 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .piece-plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
 .piece-plates .piece-plate { margin: 0; }
 .lecture p + p { margin-top: .8em; }
-.say { font: 600 1.06em/2 var(--serif); }
+/* 여는 말과 이야기, 배경의 본문은 같은 글자로 읽힌다 */
+.say, .piece > p, .piece .lecture-edit-target > p { font: 600 1.06em/2 var(--serif); }
+.flow { margin: 4px 0 18px; padding: 12px 16px; background: var(--card); border-left: 4px solid var(--line); font: 400 .88em/1.7 var(--sans); color: var(--text-2); }
+.flow b { flex: none; width: 3.4em; color: var(--text); font-weight: 800; }
+.flow > p, .flow > div { display: flex; }
+.flow > div { margin-top: 6px; }
+.flow ol { margin: 0; padding-left: 1.3em; }
+.flow p + div { border-top: 1px solid var(--line); padding-top: 6px; }
+@media print { .flow { display: none; } }
 .goals { margin-top: 24px; background: var(--card); border-left: 4px solid var(--red); padding: 16px 20px; }
 .video-wait { aspect-ratio: 16 / 9; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; background: var(--ink); color: var(--ivory); }
 .video-wait strong { font: 900 1.4em/1.4 var(--serif); }

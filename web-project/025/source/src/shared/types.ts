@@ -38,6 +38,9 @@ export interface LectureVersion {
   lecture: Lecture
 }
 
+/** 꼭지 위에 적는 요약. aim: 이 대목이 하려는 말, steps: 글이 흘러가는 순서 */
+export interface Flow { aim?: string; steps?: string[] }
+
 export interface Lecture {
   id: string
   slug: string
@@ -48,10 +51,10 @@ export interface Lecture {
   video?: { url?: string }
   /** 책으로 만들 때의 표지 그림. "소장번호/파일이름" */
   book?: { cover?: string }
-  intro: { question: string; goals: string[]; say: string[] }
+  intro: { question: string; goals: string[]; say: string[]; flow?: Flow }
   /** plates: 그 꼭지 곁에 싣는 도판. "소장번호/파일이름" */
-  story: { title: string; ask?: string; body: string; plates?: string[] }[]
-  background: { topic: string; body: string }[]
+  story: { title: string; ask?: string; body: string; plates?: string[]; flow?: Flow }[]
+  background: { topic: string; body: string; flow?: Flow }[]
   items: string[]
   /** 이 강의의 소장품 목록에서 보여 줄 사진 파일 이름 */
   item_covers?: Record<string, string>

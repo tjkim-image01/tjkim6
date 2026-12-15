@@ -1,0 +1,19 @@
+{
+  "title": "Tổng đài dã chiến kết nối các cuộc điện thoại trên chiến trường.",
+  "label": "Phòng sau · Tổng đài điện thoại di động",
+  "where": "Giữa phòng trong, cạnh một chiếc bàn bida nhỏ.",
+  "script": [
+    "Chiếc hộp màu xanh lá cây ở phòng bên trong này được liệt kê trong kho là tổng đài điện thoại dã chiến của Mỹ từ Chiến tranh Triều Tiên. Là thiết bị kết nối cuộc gọi giữa những người ở xa.",
+    "Khi bạn quay số trên điện thoại di động, bạn sẽ được kết nối trực tiếp với người khác. Ở tổng đài cũ, nhân viên vận hành phải kiểm tra vị trí nào cần kết nối rồi mới nối đường dây. Nhìn vào tay cầm và các kết nối xếp hàng trên hộp.",
+    "Trên chiến trường, thiết bị liên lạc và những người xử lý nó rất quan trọng vì các lĩnh vực cần liên lạc liên tục thay đổi. Trong Thế chiến thứ nhất, các nữ nhân viên điều hành có thể nói được tiếng Anh và tiếng Pháp cũng tham gia vào công việc liên lạc của quân đội Hoa Kỳ.",
+    "Cần phải xác nhận thiết bị này thực sự được sử dụng ở chiến trường nào và chính xác năm nó được sản xuất. Bây giờ chỉ còn lại thiết bị, hãy nghĩ đến công việc của người trực tổng đài đã thực hiện cuộc gọi khẩn cấp."
+  ],
+  "after": "Lật qua các bức ảnh để xem các tay cầm được xếp cạnh nhau.",
+  "photos": [
+    "Ảnh thuộc sở hữu của TJKIM · Tổng đài điện thoại di động",
+    "Ảnh thuộc sở hữu của TJKIM · Tổng đài điện thoại di động",
+    "Cửa hàng video 05:00 · Giữa phòng trong, cạnh bàn bida nhỏ"
+  ],
+  "src": "a8af312d6d",
+  "translation": "machine-draft"
+}

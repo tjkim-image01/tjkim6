@@ -1,0 +1,20 @@
+{
+  "title": "Seeing Seoul in 1904 in 3D, old 3D photo",
+  "label": "Stereo Photo · Old Seoul seen through a stereoscope in a store",
+  "where": "To the right of the dark wooden bookshelf, a black board on a window table · Right row 2",
+  "script": [
+    "This photo of Seoul, published in 1904, is a stereo photo that can be viewed through a stereoscope. The card shows two almost identical landscapes side by side. If you look closely, the two photos are taken at slightly different locations.",
+    "When you insert a card into the stereoscope, it shows one card to your left and right eyes. When the two photos are combined, depth is created in the landscape on a flat piece of paper. You can enjoy a three-dimensional effect even in photos that are over 100 years old.",
+    "Stereoscopic photography has been popular since the 19th century as a way to enjoy travel and landscapes at home. Even if you don't go far, you can look through the lens and see the streets of another city.",
+    "The Library of Congress records a photo with this title as being published in 1904. This is a view taken looking down on Seoul from Namdaemun. Take your time and look between the carts and tile roofs on the street.",
+    "If you would like to view it through a stereoscope at the store, please let us know. We are checking whether the cards on display are old prints or were printed again later."
+  ],
+  "after": "Now, choose a photo you like from the display shelf. Would you like to view it through a stereoscope together at the store?",
+  "photos": [
+    "Original 02:12 · Black board with two photos placed in pairs",
+    "APKC260401217 · Stereoscopic photo of Seoul looking northeast from Namdaemun",
+    "Store video 02:44 · Black board on the window table, to the right of the dark wooden bookshelf · Right row 2"
+  ],
+  "src": "cca32aed08",
+  "translation": "machine-draft"
+}

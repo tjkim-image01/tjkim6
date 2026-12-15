@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1626">
+<title>TJKIM COLLECTION 오디오 가이드</title>
+<meta name="description" content="TJKIM COLLECTION 매장 오디오 가이드. 물건 옆 번호를 누르면 그 물건의 이야기가 들립니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tour.css?v=20261216-3">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.2 12z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.8 5h3.6v14H6.8zM13.6 5h3.6v14h-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5a7 7 0 1 1-6.6 4.7"/><path d="M12 2.4 8.6 5.5 12 8.6"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-7.1 5.1"/><path d="M12 1.8 8.8 4.5 12 7.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.4" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor" stroke="none">15</text></symbol>
+  <symbol id="i-fwd15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 0 7.1 5.1"/><path d="M12 1.8l3.2 2.7L12 7.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.4" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor" stroke="none">15</text></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="4.6" r="1.7"/><circle cx="12" cy="4.6" r="1.7"/><circle cx="18" cy="4.6" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="12" cy="10" r="1.7"/><circle cx="18" cy="10" r="1.7"/><circle cx="6" cy="15.4" r="1.7"/><circle cx="12" cy="15.4" r="1.7"/><circle cx="18" cy="15.4" r="1.7"/><circle cx="12" cy="20.8" r="1.7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.6 12h16.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12z"/><path d="M12.2 9.4l5 5.2M17.2 9.4l-5 5.2"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <header class="bar dark" id="bar" hidden>
+    <a class="bar-back" id="barBack" href="#/">
+      <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>
+      <span id="barBackText">처음 화면</span>
+    </a>
+    <div class="bar-tools">
+      <button class="bar-btn" id="barPad" type="button" aria-label="번호 누르기" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg>
+      </button>
+      <button class="bar-btn bar-lang" id="barLang" type="button" aria-label="언어 바꾸기">
+        <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="barLangText">한국어</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 알림: 불러오는 중, 불러오지 못함 -->
+    <section class="view msg dark" id="vMsg">
+      <p class="msg-text" id="msgText" role="status">불러오는 중입니다</p>
+      <button class="btn-line" id="msgRetry" type="button" hidden>다시 불러오기</button>
+    </section>
+
+    <!-- 1. 시작 -->
+    <section class="view start dark" id="vStart" hidden>
+      <div class="start-top">
+        <h1 class="start-h" id="startH" tabindex="-1">
+          <span class="start-shop" lang="en">TJKIM COLLECTION</span>
+          <img class="cover" src="../media/typewriter.jpg" alt="창가에 놓인 매장의 검은 타자기">
+          <span class="start-guide" data-t="guide">매장 오디오 가이드</span>
+        </h1>
+        <p class="start-name" id="startName" lang="ko" hidden></p>
+        <p class="start-tag" data-t="tagline">이어폰을 끼거나 휴대폰을 귀에 대고 들어 주세요.</p>
+      </div>
+
+      <fieldset class="langs">
+        <legend data-t="language">언어</legend>
+        <div class="langs-grid" id="langGrid"></div>
+      </fieldset>
+
+      <div class="start-go">
+        <p class="start-stat" id="startStat"></p>
+        <a class="btn-main" id="startBtn" href="#/list" data-t="start">시작</a>
+        <a class="start-resume" id="startResume" href="#/list" hidden></a>
+      </div>
+
+      <footer class="start-foot">
+        <p data-t="address">서울 연희동 · 연희우체국 2층</p>
+        <p><a href="../../042/" data-t="home">TJKIM 홈페이지</a></p>
+      </footer>
+    </section>
+
+    <!-- 2. 목록 -->
+    <section class="view list" id="vList" hidden>
+      <header class="list-head">
+        <h1 class="list-h" id="listH" tabindex="-1" data-t="listTitle">이야기 목록</h1>
+        <p class="list-stat" id="listStat"></p>
+      </header>
+      <div id="listBody"></div>
+    </section>
+
+    <!-- 3. 물건 -->
+    <article class="view item" id="vItem" hidden></article>
+
+  </main>
+
+  <!-- 화면 아래에 붙는 것: 번호판 단추, 지금 재생 중 띠, 재생기 -->
+  <div class="foot" id="foot">
+    <button class="pad-fab" id="padFab" type="button" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg>
+      <span data-t="keypad">번호 누르기</span>
+    </button>
+
+    <div class="strip dark" id="strip" hidden>
+      <span class="strip-bar" aria-hidden="true"><i id="stripFill"></i></span>
+      <a class="strip-main" id="stripLink" href="#/list">
+        <span class="strip-dot" aria-hidden="true"></span>
+        <span class="strip-txt">
+          <span class="strip-k" id="stripK">지금 재생 중</span>
+          <span class="strip-t" id="stripT"></span>
+        </span>
+      </a>
+      <button class="strip-btn" id="stripBtn" type="button" aria-label="멈춤">
+        <svg class="ic" aria-hidden="true"><use id="stripIcon" href="#i-pause"/></svg>
+      </button>
+    </div>
+
+    <div class="dock dark" id="dock" hidden>
+      <a class="dock-next" id="dockNext" href="#/list" hidden>
+        <span class="dock-next-k" id="dockNextK">다음</span>
+        <span class="dock-next-n" id="dockNextN"></span>
+        <span class="dock-next-t" id="dockNextT"></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>
+      </a>
+
+      <div class="dock-none" id="dockNone" hidden>
+        <p class="dock-none-1" data-t="noAudio">이 언어의 음성은 준비 중입니다.</p>
+        <p class="dock-none-2" data-t="noAudioSub">아래 글로 읽어 주세요.</p>
+      </div>
+
+      <p class="voice-credit">Voice: <a href="https://typecast.ai/" target="_blank" rel="noopener noreferrer">Typecast</a> · Personal practice</p>
+      <div class="player" id="player" role="group" aria-label="재생기">
+        <p class="player-err" id="playerErr" role="alert" hidden></p>
+        <div class="seek">
+          <span class="seek-t" id="tCur">0:00</span>
+          <input class="seek-bar" id="seek" type="range" min="0" max="100" step="1" value="0" aria-label="재생 위치">
+          <span class="seek-t seek-t-end" id="tDur">0:00</span>
+        </div>
+        <div class="ctl">
+          <span class="ctl-no" id="ctlNo" aria-hidden="true"></span>
+          <button class="ctl-btn" id="bBack" type="button" aria-label="15초 뒤로">
+            <svg class="ic" aria-hidden="true"><use href="#i-back15"/></svg>
+          </button>
+          <button class="ctl-play" id="bPlay" type="button" aria-label="재생">
+            <svg class="ic" aria-hidden="true"><use id="playIcon" href="#i-play"/></svg>
+          </button>
+          <button class="ctl-btn" id="bFwd" type="button" aria-label="15초 앞으로">
+            <svg class="ic" aria-hidden="true"><use href="#i-fwd15"/></svg>
+          </button>
+          <button class="ctl-speed" id="bSpeed" type="button" aria-label="빠르기 1배">1×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 번호판 -->
+  <dialog class="sheet dark" id="padDlg" aria-labelledby="padTitle">
+    <div class="sheet-head">
+      <h2 id="padTitle" data-t="keypadTitle">안내 번호를 눌러 주세요</h2>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="pad-out" id="padOut" aria-live="polite"><span class="pad-ph" aria-hidden="true">0</span></p>
+    <p class="pad-msg" id="padMsg" aria-live="polite" data-t="keypadHint">물건 옆에 적힌 번호입니다.</p>
+    <div class="pad-keys" id="padKeys">
+      <button type="button" data-d="1">1</button>
+      <button type="button" data-d="2">2</button>
+      <button type="button" data-d="3">3</button>
+      <button type="button" data-d="4">4</button>
+      <button type="button" data-d="5">5</button>
+      <button type="button" data-d="6">6</button>
+      <button type="button" data-d="7">7</button>
+      <button type="button" data-d="8">8</button>
+      <button type="button" data-d="9">9</button>
+      <button type="button" class="pad-del" id="padDel" aria-label="지우기">
+        <svg class="ic" aria-hidden="true"><use href="#i-del"/></svg>
+      </button>
+      <button type="button" data-d="0">0</button>
+      <button type="button" class="pad-go" id="padGo" data-t="go">확인</button>
+    </div>
+  </dialog>
+
+  <!-- 언어 고르기 (목록, 물건 화면에서) -->
+  <dialog class="sheet dark" id="langDlg" aria-labelledby="langTitle">
+    <div class="sheet-head">
+      <h2 id="langTitle" data-t="language">언어</h2>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="lang-list" id="langList"></div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-label="사진 확대">
+    <button class="viewer-close" type="button" aria-label="닫기" data-close>
+      <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="viewer-frame"><img id="detailImg" alt=""></div>
+  </dialog>
+  <audio id="audio" preload="none"></audio>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</div>
+
+<script src="ui.js?v=20261216-3"></script>
+<script src="tour.js?v=20261216-3"></script>
+<script src="../../../tools/feedback/widget.js" defer data-tj-feedback></script>
+</body>
+</html>

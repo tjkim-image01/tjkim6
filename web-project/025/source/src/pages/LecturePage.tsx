@@ -34,7 +34,8 @@ export function LecturePage({ site, id, toolsReady }: { site: SiteData; id: stri
   const [editError, setEditError] = useState('')
   // 판 고르기: 왼쪽과 오른쪽에 볼 판. 'now' 는 지금 글, '' 는 보지 않음(한쪽만)
   const [left, setLeft] = useState('now')
-  const [right, setRight] = useState('')
+  // 주소에 ?old=v5 가 있으면 그 판을 오른쪽에 나란히 연다 (고치기 전 글로 돌아가는 링크)
+  const [right, setRight] = useState(() => new URLSearchParams(location.search).get('old') ?? '')
 
   async function toggleEdit() {
     setNotice('')
@@ -136,6 +137,9 @@ export function LecturePage({ site, id, toolsReady }: { site: SiteData; id: stri
                   {choices.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                 </select>
               </label>
+              {R
+                ? <a className="version-link" href={location.pathname}>지금 글만 보기</a>
+                : <a className="version-link" href={`?old=${versions[versions.length - 1].name}`}>고치기 전 글과 나란히 보기 ({versions[versions.length - 1].name})</a>}
             </div>
           )}
           <p role="status">{notice || (editing ? '수정할 글이나 사진을 클릭하세요.' : notes)}</p>

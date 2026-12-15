@@ -1,0 +1,20 @@
+{
+  "title": "Ver Seúl en 1904 en 3D, antigua foto en 3D",
+  "label": "Foto estéreo · El viejo Seúl visto a través de un estereoscopio en una tienda",
+  "where": "A la derecha de la estantería de madera oscura, un tablero negro sobre una mesa junto a la ventana · Fila derecha 2",
+  "script": [
+    "Esta fotografía de Seúl, publicada en 1904, es una fotografía estéreo que se puede ver a través de un estereoscopio. La tarjeta muestra dos paisajes casi idénticos uno al lado del otro. Si miras de cerca, las dos fotografías están tomadas en lugares ligeramente diferentes.",
+    "Cuando insertas una tarjeta en el estereoscopio, muestra una tarjeta a tus ojos izquierdo y derecho. Cuando se combinan las dos fotografías, se crea profundidad en el paisaje en una hoja de papel plana. Podrás disfrutar de un efecto tridimensional incluso en fotografías que tengan más de 100 años.",
+    "La fotografía estereoscópica ha sido popular desde el siglo XIX como una forma de disfrutar de los viajes y los paisajes en casa. Incluso si no vas muy lejos, puedes mirar a través de la lente y ver las calles de otra ciudad.",
+    "La Biblioteca del Congreso registra una fotografía con este título publicada en 1904. Esta es una vista tomada mirando hacia Seúl desde Namdaemun. Tómate tu tiempo y mira entre los carros y los tejados de la calle.",
+    "Si desea verlo a través de un estereoscopio en la tienda, háganoslo saber. Estamos comprobando si las tarjetas expuestas son impresiones antiguas o se imprimieron nuevamente más tarde."
+  ],
+  "after": "Ahora, elige una foto que te guste del estante de exhibición. ¿Te gustaría verlo juntos a través de un estereoscopio en la tienda?",
+  "photos": [
+    "Original 02:12 · Pizarra negra con dos fotografías colocadas de dos en dos.",
+    "APKC260401217 · Foto estereoscópica de Seúl mirando al noreste desde Namdaemun",
+    "Video de la tienda 02:44 · Pizarra negra en la mesa de la ventana, a la derecha de la estantería de madera oscura · Fila 2 derecha"
+  ],
+  "src": "cca32aed08",
+  "translation": "machine-draft"
+}

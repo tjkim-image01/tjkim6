@@ -253,9 +253,12 @@
   var mega = $('#mega'), megaTimer = null;
   function showMega() { clearTimeout(megaTimer); mega.hidden = false; }
   function hideMega(now) { clearTimeout(megaTimer); if (now) { mega.hidden = true; return; } megaTimer = setTimeout(function () { mega.hidden = true; }, 160); }
-  $('#gnb').addEventListener('mouseenter', showMega);
-  $('#gnb').addEventListener('mouseleave', function () { hideMega(); });
-  $('#gnb').addEventListener('focusin', showMega);
+  // 큰 분류표는 공통 상단 메뉴의 "샵" 자리에 붙는다. 메뉴 단추가 보이는 좁은 화면에서는 띄우지 않는다.
+  var shopMenu = $('#siteMenu .is-here');
+  function wideMenu() { return getComputedStyle($('.tjm-btn')).display === 'none'; }
+  shopMenu.addEventListener('mouseenter', function () { if (wideMenu()) showMega(); });
+  shopMenu.addEventListener('mouseleave', function () { hideMega(); });
+  shopMenu.addEventListener('focusin', function () { if (wideMenu()) showMega(); });
   mega.addEventListener('mouseenter', showMega);
   mega.addEventListener('mouseleave', function () { hideMega(); });
   mega.addEventListener('focusout', function (e) { if (!$('#hd').contains(e.relatedTarget)) hideMega(true); });
@@ -273,11 +276,14 @@
   function closeSides(silent) {
     $$('.side.open').forEach(function (s) { s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); });
     scrim.hidden = true; bagOpen = false; document.body.classList.remove('locked');
-    $('#menuOpen').setAttribute('aria-expanded', 'false');
     if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function openBag(tab) { bagTab = tab || bagTab; renderBag(); openSide($('#bag')); bagOpen = true; }
-  $('#menuOpen').addEventListener('click', function () { openSide($('#navDrawer')); this.setAttribute('aria-expanded', 'true'); });
+  // 좁은 화면의 공통 메뉴에서 "샵 › 전체 분류"를 누르면 분류 서랍이 열린다
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-open-menu]')) return;
+    e.preventDefault(); openSide($('#navDrawer'));
+  });
   $('#cartOpen').addEventListener('click', function () { openBag('cart'); });
   $('#wishOpen').addEventListener('click', function () { openBag('wish'); });
   scrim.addEventListener('click', function () { closeSides(); });
@@ -819,7 +825,7 @@
     else { renderHome(); window.scrollTo(0, 0); }
     if (!/^#list\?.*q=/.test(h)) $('#q').value = '';
     saveBag();
-    $$('#gnb a').forEach(function (a) { a.classList.toggle('on', h !== '#/' && h.indexOf(a.getAttribute('href')) === 0); });
+    $$('#siteMenu .is-here .tjm-sub a:not([data-open-menu])').forEach(function (a) { a.classList.toggle('on', h !== '#/' && h.indexOf(a.getAttribute('href')) === 0); });
   }
   window.addEventListener('hashchange', route);
   route();

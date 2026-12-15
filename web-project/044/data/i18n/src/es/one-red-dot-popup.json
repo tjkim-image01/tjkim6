@@ -1,0 +1,22 @@
+{
+  "title": "Si buscas un punto rojo, el trozo de papel cobra vida.",
+  "label": "Estante blanco · Libro emergente de David A. Carter 《One Red Dot》",
+  "where": "Estantes para libros de arte blancos, letras rojas One Red Dot en el lomo blanco en el lado derecho del catálogo KAWS",
+  "script": [
+    "Este libro es 'One Red Dot' del autor de libros emergentes David A. Carter. Cada vez que se abre la estantería, un trozo de papel se eleva en tres dimensiones y el lector busca un punto rojo escondido en cada escena.",
+    "En la tercera escena, hay tres cestas con forma de llamas, y en la octava escena, hay ocho bolas grandes y pequeñas. Cada vez que cambia la escena, el número de objetos a contar aumenta en uno.",
+    "Observa de cerca la gran bola blanca en la octava escena. Se creó una bola tridimensional insertando varios trozos de papel de corte redondo con la ayuda de la funda de un cuchillo. Cuando doblas un libro, la bola queda plana entre las estanterías.",
+    "La Biblioteca Smithsonian presentó el libro de Carter en su exposición Ingeniería del papel, comparándolo con una obra de arte que se puede llevar consigo. Lo vi como un libro de juegos para niños y una obra de diseño en papel.",
+    "Lo divertido de este libro es que puedes disfrutar tanto del juego de encontrar el punto rojo como de la estructura del papel. A medida que mueves la cabeza para encontrar el punto, también puedes ver la estructura del papel plegándose y desplegándose.",
+    "Hojea las escenas abiertas del libro en la pantalla. Las pequeñas conexiones deben moverse correctamente para darle vida a cada escena, por lo que no solo la portada sino también el estado de la estructura del papel es importante a la hora de coleccionar."
+  ],
+  "after": "¿Miramos desde un lado esta vez? ¿Qué forma tendrá la pelota si el libro está medio cerrado?",
+  "photos": [
+    "Guardar vídeo 04:28 · Título rojo sobre lomo de libro blanco",
+    "Escena 3 · Tres cestas que se elevan como llamas",
+    "Escena 8 · Bolas de papel levantándose sobre una estantería roja",
+    "Video de la tienda 04:28 · Primer estante en la parte superior del estante de libros de arte blanco"
+  ],
+  "src": "b5c9983eb8",
+  "translation": "machine-draft"
+}

@@ -1,0 +1,289 @@
+{
+  "munich-otmar-alt": {
+    "text_sha256": "7ff427ae393f81bbb7bdfe0b76eece59dbfef87f2efd98a025cc3efea2ea4f59",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 70.7,
+    "practice_only": true
+  },
+  "munich-hockney": {
+    "text_sha256": "fe3e4ed64092813079f08fc6dbd664621eaebf6006c233734529d9245ff23f1e",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 68.2,
+    "practice_only": true
+  },
+  "munich-jacob-lawrence": {
+    "text_sha256": "96cac6bec7290f1810916e272670450e5be4dc764b4bb87bf2a1e706e9a0fda1",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 68.6,
+    "practice_only": true
+  },
+  "munich-soulages": {
+    "text_sha256": "793af0950d698282ca8a5b218153a63274422f0dc0d6d85e07a4aa227b2ed28b",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 68.7,
+    "practice_only": true
+  },
+  "seoul-olympic-yvaral": {
+    "text_sha256": "526c9ee92eba32dfa0ff427fa8152e12321ebdc81b3e909be1334aea07a65671",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 64.7,
+    "practice_only": true
+  },
+  "mucha-zodiac": {
+    "text_sha256": "c2cd0e99d8f7d4f425bab2b8ff7b3463f64bc97291d5a887bf323f1982718526",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 59.9,
+    "practice_only": true
+  },
+  "warhol-4-dollars": {
+    "text_sha256": "75a3d3aab6950953cc17c8b53231e3a56480160773e0710e20a5791bb35de7b6",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 56.65,
+    "practice_only": true
+  },
+  "little-prince-editions": {
+    "text_sha256": "130f1f09420d84a156cdc916c27ec657a7b18f76d0a2baeaca4708611488b0d0",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 57.3,
+    "practice_only": true
+  },
+  "hope-indiana": {
+    "text_sha256": "a2e490a3d4bd1885232170ad2af05488d67bc4d0b76265074537aee0bd95ffee",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 52.0,
+    "practice_only": true
+  },
+  "gutenberg-bust-press": {
+    "text_sha256": "2f161dd293565a88f8f0374a018d4d7830a36982eb4b82e49624868d5a903f65",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 67.85,
+    "practice_only": true
+  },
+  "typewriters-1904": {
+    "text_sha256": "8a4bdb4d0affd3f8e0e7f186cfbf3d019350ae98d78da470099f8237f4402be9",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 50.55,
+    "practice_only": true
+  },
+  "haring-montreux-1983": {
+    "text_sha256": "86fc6d776f24da7d345f02bda32212dacf18a04bedc8b53509696fd7bd3096aa",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 74.9,
+    "practice_only": true
+  },
+  "japanese-ancestry-order-1942": {
+    "text_sha256": "7b79782048769cf660dcdc3a90a0d6a65f22a331985a12148ec2455d274e1ea9",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 70.15,
+    "practice_only": true
+  },
+  "flags-british-empire-chart": {
+    "text_sha256": "89b14238b34f2c0fbfd3aa58d55ee9f9704273fa84477f59f9b9d04892804a94",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 65.95,
+    "practice_only": true
+  },
+  "seoul88-culture-posters": {
+    "text_sha256": "1722f167a8ca228944aed90543a3c3d1a52f3846e580ef8ba3eae04b548aacbc",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 54.7,
+    "practice_only": true
+  },
+  "daiichi-bank-5-won": {
+    "text_sha256": "a3689c7c4eddb52259c4b3257d134ce11e4ad44dcf7fd83fdc45417fbc759f0a",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 63.75,
+    "practice_only": true
+  },
+  "note-sejong-1960": {
+    "text_sha256": "b2ef0a15f96f3dd814e8215d34f3d30646fd66ae2f8f04a2ed1a943934489b16",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 56.65,
+    "practice_only": true
+  },
+  "note-25day-100hwan": {
+    "text_sha256": "c01fbf4bb71586e71d4c9061b25c2e95aaf20765b65fa9ff41e53afbe5613473",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 57.05,
+    "practice_only": true
+  },
+  "love-stamp-1973": {
+    "text_sha256": "3fbb0b97fe2ca5db077231da976b849e6709a52d57d8a6d01833ca55b3793945",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 71.15,
+    "practice_only": true
+  },
+  "banksy-morons": {
+    "text_sha256": "89f4a35ced52b377d37540ffd9adf73b1cccc5685c5fa62ba9f71c0e441bca95",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 61.85,
+    "practice_only": true
+  },
+  "banksy-difaced-tenner": {
+    "text_sha256": "c1004403ce506df10ee8badd0462888f64f17aaa8a7b898fa8115515917fedcd",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 47.9,
+    "practice_only": true
+  },
+  "kusama-pumpkins": {
+    "text_sha256": "0401d5a9e7003b73ca6a91035a433aeb901d09a8321bc8765cbf9f3bccaa3b08",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 62.2,
+    "practice_only": true
+  },
+  "pira-notebook": {
+    "text_sha256": "a5087ffa575e7ad559a3ce77bade3534d657ef493c5f5cded3d0c845b384a5a2",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 59.45,
+    "practice_only": true
+  },
+  "churchill-voyages-1704": {
+    "text_sha256": "37e495db76367280940b9e98c1bfa534a6edcd0a0a87aa2d2518e8b1a88a76cb",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 49.0,
+    "practice_only": true
+  },
+  "du-halde-two-maps": {
+    "text_sha256": "5f53b354ea0c3fde2d931e5cb0b0e5697064b9e0e3f322e1d319680d2c667f7a",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 66.55,
+    "practice_only": true
+  },
+  "spain-senate-korea-map": {
+    "text_sha256": "a7d0c628ea6d5dbc3aecc92d06ea3b18daf68700fba50a4889bcfb4a7bef980f",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 60.8,
+    "practice_only": true
+  },
+  "lowell-choson": {
+    "text_sha256": "bfa0a8b9ae3d8cc07358d2f7f9bd1fe15d4d5c945b7aa3ff9023f18e4ebb8bb0",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 48.7,
+    "practice_only": true
+  },
+  "ross-corea-history": {
+    "text_sha256": "84049a3491308a1c60ed0955065cef991335b991f123c18b64a18ca92e993585",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 63.85,
+    "practice_only": true
+  },
+  "hulbert-passing-of-korea": {
+    "text_sha256": "728b44c3859c67037de32fde26dedf21c709274a80d2d5ff544792e2201b9724",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 64.6,
+    "practice_only": true
+  },
+  "culin-korean-games": {
+    "text_sha256": "e8497b0b144c3d7b8ef4a92ecc96dd7c0c08dbc4ad22ebf0a64f8a9a4a26dffa",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 54.55,
+    "practice_only": true
+  },
+  "petit-journal-first-automobile": {
+    "text_sha256": "99c0fa93a28b747ab3530fe9799ab62a2183aea4a32ed0966be87e3624f673b6",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 62.05,
+    "practice_only": true
+  },
+  "petit-journal-pavillon-coree": {
+    "text_sha256": "0dc90af876b46dfc2bf41b670cd241b1ffa8e626b64acee8dd24d60c5d80a857",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 60.2,
+    "practice_only": true
+  },
+  "stereoview-seoul-1904": {
+    "text_sha256": "1269c2b4ef3f298247d32d136a6f1222cf9865a2d7ed58d1248ec1aeb86682d6",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 57.1,
+    "practice_only": true
+  },
+  "stereoview-independence-arch": {
+    "text_sha256": "5c85b6a8e348f3195286d64aacf5d4f983a2ecebeffe8b901ce52e6d504a44be",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 56.85,
+    "practice_only": true
+  },
+  "asia-map-1784-mer-de-coree": {
+    "text_sha256": "7576a271d7f39152258115eda1a2ca3a8d7d1509b8835c8a92c94a66f51410c4",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 47.6,
+    "practice_only": true
+  },
+  "worldcup-2002-poster": {
+    "text_sha256": "af651d7dc6a355f6ef7c70e19014df01b2c9ce0d55b7c44bb74b63726acf0533",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 59.7,
+    "practice_only": true
+  },
+  "one-red-dot-popup": {
+    "text_sha256": "ba0e4326d4566dc1b64378476128db9359d029b64d1a2499e30fa2046d908735",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 73.6,
+    "practice_only": true
+  },
+  "hockney-220-for-2020": {
+    "text_sha256": "a1ce597690ed3bdc5990d0caacaac503a910ecae2b644ef7a1c5ba348a76c824",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 54.05,
+    "practice_only": true
+  },
+  "titanic-sailing-notice": {
+    "text_sha256": "1815e0e5f6ffb0087c5eef6f3869934ef190459c8c490825716eceeee806fe54",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 59.0,
+    "practice_only": true
+  },
+  "korean-war-switchboard": {
+    "text_sha256": "103d74aea92b39247fef0159d3bb2edf748147ab239a5b047e56c4a0c8d09dbd",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 50.0,
+    "practice_only": true
+  },
+  "montreal-1976-official-report": {
+    "text_sha256": "8fa4d1cedb6d4d4f408da50bf4d4d879c21ee3fbfe6ab673fcd37f2394842888",
+    "actor": "강일",
+    "source": "typecast-preview",
+    "seconds": 58.6,
+    "practice_only": true
+  }
+}

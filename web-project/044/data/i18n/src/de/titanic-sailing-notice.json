@@ -1,0 +1,19 @@
+{
+  "title": "Die versunkene Titanic sollte von New York aus in See stechen?",
+  "label": "Tisch und Wand in der Mitte · Nachbildung des Abfluginformationsplakats der Titanic New York",
+  "where": "Im Innenraum, zwischen den dunkelbraunen Bücherregalen, unter den Säulen",
+  "script": [
+    "Auf dem Plakat steht, dass die Titanic am Samstag, dem 20. April, von New York aus in See stechen wird. Allerdings sank die Titanic am frühen Morgen des 15. April 1912, fünf Tage zuvor, im Atlantik. Was ist passiert?",
+    "Die Titanic verließ Southampton, England, am 10. April und machte sich auf den Weg nach New York. Der Plan bestand darin, in New York anzukommen, die Passagiere auszusteigen und dann wieder in See zu stechen. Das auf dem Plakat vermerkte Datum kündigt die Rückreise an.",
+    "Tatsächlich wurde damals auch in einer New Yorker Zeitung eine Anzeige für einen geplanten Abflug am 20. April veröffentlicht.",
+    "Da das Schiff nicht in New York ankam, fand die angekündigte Abfahrt nicht statt. Wenn ich nach der Nachricht vom Unfall auf das Datum auf dem Plakat schaue, fallen mir sogar die Pläne der Passagiere ein, die auf die Reise gewartet hätten.",
+    "Was wir in unserem Geschäft haben, ist eine Nachbildung des Plakats, das diese Abschiedsankündigung nachahmt. Suchen Sie unter dem Bild des Bootes nach „New York“ und „20. April“. Es sind noch viele Segelpläne übrig, die eigentlich nicht stattgefunden haben."
+  ],
+  "after": "Suchen Sie nach dem Namen New York und der Docknummer 59 unter dem Schiff.",
+  "photos": [
+    "Foto im Besitz von TJKIM · Nachbildung des Abfluginformationsplakats der Titanic New York",
+    "Store-Video 04:58 · Unter der Säule zwischen den dunkelbraunen Bücherregalen im Innenraum"
+  ],
+  "src": "064302013e",
+  "translation": "machine-draft"
+}

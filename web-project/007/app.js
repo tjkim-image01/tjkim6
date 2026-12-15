@@ -499,12 +499,7 @@
   /* ---------- 기타 ---------- */
   $('#printSheet').addEventListener('click', function () { document.body.classList.add('print-sheet'); window.print(); setTimeout(function () { document.body.classList.remove('print-sheet'); }, 500); });
 
-  var navBtn = $('.nav-toggle');
-  navBtn.addEventListener('click', function () {
-    var open = document.body.classList.toggle('nav-open');
-    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  $$('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('nav-open'); navBtn.setAttribute('aria-expanded', 'false'); }); });
+  // 상단 메뉴 열고 닫기는 ../assets/site-menu.js 가 맡는다 (서브 사이트 공통 메뉴)
 
   var tt;
   function toast(msg) {

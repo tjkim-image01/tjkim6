@@ -1,0 +1,18 @@
+{
+  "title": "Trouver le clavier d'aujourd'hui à partir d'une machine à écrire d'il y a 100 ans",
+  "label": "Outils d'impression près de la fenêtre · Machines à écrire anglaises alignées près de la fenêtre",
+  "where": "Etagère de fenêtre, extrême gauche (arrière)",
+  "script": [
+    "La machine à écrire noire dans la fenêtre est répertoriée sous le nom de L.C. Il est enregistré sous le nom Smith No. 8. Cela peut sembler inconnu, mais si vous regardez le clavier, certaines parties ressemblent aux ordinateurs que nous utilisons quotidiennement.",
+    "Une machine à écrire est une machine qui imprime des lettres sur du papier en appuyant sur une touche et en frappant un ruban encreur avec une barre métallique gravée de lettres. Comme vous ne pouvez pas effacer et ressaisir comme sur un ordinateur, cela a dû demander beaucoup d'efforts pour compléter ne serait-ce qu'un seul document.",
+    "Au fur et à mesure du développement des machines à écrire, des méthodes efficaces d’impression des lettres majuscules et minuscules ont également été inventées. La Remington n°2 de 1878 possédait un dispositif de commutation, une étape importante dans l'histoire des machines à écrire qui a conduit à l'apparition de la touche Maj sur les claviers d'aujourd'hui.",
+    "Jetez un œil à la disposition des lettres sur la machine à écrire du magasin. Cela ne veut pas dire que cette machine est le Remington n°2. Au fur et à mesure que les machines fabriquées par d'autres sociétés ont évolué sur une longue période, elles sont devenues les claviers que nous connaissons désormais."
+  ],
+  "after": "Trouvez la disposition des lettres qui est toujours vivante sur votre clavier.",
+  "photos": [
+    "Photo appartenant à TJKIM · Machines à écrire anglaises placées côte à côte près de la fenêtre",
+    "Vidéo du magasin 00:48 · Étagère de fenêtre, à l'extrême gauche (arrière)"
+  ],
+  "src": "5d6e4d7f45",
+  "translation": "machine-draft"
+}

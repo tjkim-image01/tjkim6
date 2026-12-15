@@ -1,0 +1,18 @@
+{
+  "title": "Encontrar el teclado actual en una máquina de escribir de hace 100 años",
+  "label": "Herramientas de impresión junto a la ventana · Máquinas de escribir inglesas alineadas junto a la ventana",
+  "where": "Estante de ventana, extremo izquierdo (trasero)",
+  "script": [
+    "La máquina de escribir negra en la ventana aparece como L.C. Está registrado como Smith No. 8. Puede que no te resulte familiar, pero si miras el teclado, hay partes que se parecen a las computadoras que usamos todos los días.",
+    "Una máquina de escribir es una máquina que imprime letras sobre papel presionando una tecla y golpeando una cinta de tinta con una barra de metal grabada con letras. Como no se puede borrar y volver a ingresar como en una computadora, debe haber requerido mucho esfuerzo completar incluso un solo documento.",
+    "A medida que se desarrollaron las máquinas de escribir, también se inventaron métodos eficientes para imprimir letras mayúsculas y minúsculas. La Remington No. 2 de 1878 tenía un dispositivo de conmutación, un hito en la historia de las máquinas de escribir que condujo a la tecla Mayús en los teclados actuales.",
+    "Echa un vistazo a la disposición de las letras en la máquina de escribir de la tienda. Eso no significa que esta máquina sea Remington No. 2. A medida que las máquinas fabricadas por otras empresas han evolucionado durante un largo período de tiempo, se han convertido en los teclados que ahora conocemos."
+  ],
+  "after": "Encuentra la disposición de letras que aún está viva en tu teclado.",
+  "photos": [
+    "Foto propiedad de TJKIM · Máquinas de escribir inglesas colocadas una al lado de la otra junto a la ventana",
+    "Guardar vídeo 00:48 · Estante de ventana, extremo izquierdo (atrás)"
+  ],
+  "src": "5d6e4d7f45",
+  "translation": "machine-draft"
+}

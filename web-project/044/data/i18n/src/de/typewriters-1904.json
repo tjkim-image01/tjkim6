@@ -1,0 +1,18 @@
+{
+  "title": "Finden Sie die heutige Tastatur einer Schreibmaschine von vor 100 Jahren",
+  "label": "Druckwerkzeuge am Fenster · Englische Schreibmaschinen, aufgereiht am Fenster",
+  "where": "Fensterablage ganz links (hinten)",
+  "script": [
+    "Die schwarze Schreibmaschine im Fenster ist als L.C. aufgeführt. Es ist als Smith Nr. 8 aufgezeichnet. Es sieht vielleicht ungewohnt aus, aber wenn man sich die Tastatur ansieht, gibt es Teile, die den Computern ähneln, die wir jeden Tag benutzen.",
+    "Eine Schreibmaschine ist eine Maschine, die Buchstaben auf Papier druckt, indem sie eine Taste drückt und auf ein Farbband mit einer Metallstange trifft, in die Buchstaben eingraviert sind. Da man nicht wie am Computer etwas löschen und neu eingeben kann, muss es eine Menge Mühe gekostet haben, auch nur ein einziges Dokument fertigzustellen.",
+    "Mit der Entwicklung von Schreibmaschinen wurden auch effiziente Methoden zum Drucken von Groß- und Kleinbuchstaben erfunden. Die Remington Nr. 2 von 1878 verfügte über eine Umschaltvorrichtung, ein Meilenstein in der Geschichte der Schreibmaschinen, der zur Umschalttaste auf heutigen Tastaturen führte.",
+    "Schauen Sie sich die Buchstabenanordnung auf der Schreibmaschine des Ladens an. Das bedeutet nicht, dass diese Maschine die Nr. 2 von Remington ist. Da sich die Maschinen anderer Unternehmen über einen langen Zeitraum hinweg weiterentwickelt haben, sind sie zu den Tastaturen geworden, mit denen wir heute vertraut sind."
+  ],
+  "after": "Finden Sie die Buchstabenanordnung, die auf Ihrer Tastatur noch aktiv ist.",
+  "photos": [
+    "Foto von TJKIM · Englische Schreibmaschinen nebeneinander am Fenster",
+    "Store-Video 00:48 · Fensterregal, ganz links (hinten)"
+  ],
+  "src": "5d6e4d7f45",
+  "translation": "machine-draft"
+}

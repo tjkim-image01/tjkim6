@@ -1,0 +1,19 @@
+{
+  "title": "Un standard de terrain qui connectait les appels téléphoniques sur le champ de bataille.",
+  "label": "Arrière-salle · Standard téléphonique portable",
+  "where": "Au milieu de la pièce intérieure, à côté d'une petite table de billard.",
+  "script": [
+    "Cette boîte verte située dans la pièce intérieure est répertoriée dans l'inventaire comme standard téléphonique de campagne américain de la guerre de Corée. C'est un appareil qui connecte les appels entre des personnes éloignées.",
+    "Lorsque vous composez un numéro sur un téléphone mobile, vous êtes directement connecté à l'autre personne. Dans l'ancien standard, l'opérateur devait vérifier à quel endroit se connecter puis connecter la ligne. Regardez les poignées et les connexions alignées sur la boîte.",
+    "Sur le champ de bataille, l'équipement de communication et les personnes qui s'en occuperaient étaient importants car les zones où la communication était nécessaire évoluaient constamment. Pendant la Première Guerre mondiale, des opératrices parlant anglais et français ont également participé aux travaux de communication militaires américains.",
+    "Il est nécessaire de confirmer sur quel champ de bataille cet équipement a été réellement utilisé et l'année exacte de sa fabrication. Maintenant qu’il ne reste plus que le matériel, pensez au travail de l’opératrice qui a passé l’appel urgent."
+  ],
+  "after": "Feuilletez les photos pour voir les poignées alignées côte à côte.",
+  "photos": [
+    "Photo appartenant à TJKIM · Standard téléphonique portable",
+    "Photo appartenant à TJKIM · Standard téléphonique portable",
+    "Vidéo du magasin 05:00 · Au milieu de la pièce intérieure, à côté de la petite table de billard"
+  ],
+  "src": "a8af312d6d",
+  "translation": "machine-draft"
+}

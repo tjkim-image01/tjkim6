@@ -1,0 +1,81 @@
+{
+  "note": "tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 직접 고치지 않는다.",
+  "items": [
+    {
+      "label": "회사 소개",
+      "href": "../042/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "매장가기",
+      "href": "../021/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "이미지 찾기",
+      "href": "../008/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "샵",
+      "href": "../032/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "월간 작품 대여",
+      "href": "../038/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "작은 상점",
+      "href": "https://tjkim-image01.github.io/tjsites/site001-bira/#/",
+      "here": false,
+      "sub": [
+        {
+          "href": "https://tjkim-image01.github.io/tjsites/site001-bira/#/",
+          "label": "삐라 상점"
+        }
+      ]
+    },
+    {
+      "label": "옛 지도",
+      "href": "../006/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "교육",
+      "href": "../007/index.html",
+      "here": false,
+      "sub": []
+    },
+    {
+      "label": "도서",
+      "href": "/",
+      "here": true,
+      "sub": [
+        {
+          "href": "/humanities",
+          "label": "수집인문학"
+        },
+        {
+          "href": "/curriculum",
+          "label": "커리큘럼"
+        },
+        {
+          "href": "/archive",
+          "label": "자료실"
+        },
+        {
+          "href": "/about",
+          "label": "소개"
+        }
+      ]
+    }
+  ]
+}

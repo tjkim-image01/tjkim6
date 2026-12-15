@@ -1,0 +1,19 @@
+{
+  "title": "Le Titanic coulé devait quitter New York ?",
+  "label": "Table centrale et mur · Réplique d'information sur le départ du Titanic New York",
+  "where": "Dans la pièce intérieure, entre les bibliothèques marron foncé, sous les piliers",
+  "script": [
+    "L'affiche indique que le Titanic appareillera de New York le samedi 20 avril. Cependant, le Titanic a coulé dans l’océan Atlantique au petit matin du 15 avril 1912, cinq jours plus tôt. Ce qui s'est passé?",
+    "Le Titanic a quitté Southampton, en Angleterre, le 10 avril et s'est dirigé vers New York. Le plan était d'arriver à New York, de débarquer les passagers, puis de repartir. La date inscrite sur l'affiche annonce le voyage de retour.",
+    "En fait, une annonce annonçant un départ prévu le 20 avril avait également été publiée dans un journal new-yorkais à l'époque.",
+    "Le navire n’étant pas arrivé à New York, le départ annoncé n’a pas eu lieu. Regarder la date sur l'affiche après avoir appris l'accident me rappelle même les projets des passagers qui auraient attendu le voyage.",
+    "Ce que nous avons dans notre magasin, c'est une réplique d'affiche imitant cette annonce de départ. Recherchez « New York » et « 20 avril » sous la photo du bateau. Il reste beaucoup de programmes de navigation qui n'ont pas réellement eu lieu."
+  ],
+  "after": "Recherchez le nom de New York et le numéro de quai 59 sous le navire.",
+  "photos": [
+    "Photo appartenant à TJKIM · Réplique de l'affiche d'information sur le départ du Titanic New York",
+    "Vidéo du magasin 04:58 · Sous le pilier entre les étagères marron foncé dans la pièce intérieure"
+  ],
+  "src": "064302013e",
+  "translation": "machine-draft"
+}

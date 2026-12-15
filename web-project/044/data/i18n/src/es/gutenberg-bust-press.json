@@ -1,0 +1,19 @@
+{
+  "title": "Jikji estuvo ante Gutenberg, el último capítulo fue la prueba",
+  "label": "Herramientas de impresión en la ventana · Busto de Gutenberg y modelo de imprenta",
+  "where": "En el estante de la ventana, entre la máquina de escribir y la prensa de libros.",
+  "script": [
+    "Hay un busto de Gutenberg y un modelo de la imprenta que cambió la imprenta europea. Me gustaría hablar de uno de los libros de nuestro país frente a esta máquina. Este es 'Jikji', impreso con tipos de metal durante la dinastía Goryeo.",
+    "Los tipos metálicos son una tecnología que crea letras una por una, las combina y las libera nuevamente después de imprimirlas para que puedan usarse en otros libros. Gutenberg desarrolló la tecnología de impresión en Europa en el siglo XV e imprimió la Biblia.",
+    "Antes de eso, en 1377, el templo Heungdeoksa en Cheongju imprimió Jikji con tipos de metal. La última página del segundo volumen de Jikji, que actualmente se conserva en la Biblioteca Nacional de Francia, indica el lugar y la hora de la impresión.",
+    "El volumen inferior de Jikji permanece en la Biblioteca Nacional de Francia y está registrado como Patrimonio de la Humanidad por la UNESCO. La UNESCO explica que el año 1377, el templo Heungdeoksa, y el hecho de la impresión con tipos metálicos pueden confirmarse en los registros escritos al final del libro.",
+    "Gracias a ese último registro, podemos determinar cuándo y dónde se creó este libro. Mientras miras el modelo de la imprenta en la ventana, piensa en las manos de las personas que recogieron cada letra de metal y la imprimieron en un libro."
+  ],
+  "after": "Busque un lugar plano en el modelo de árbol donde quepa el papel.",
+  "photos": [
+    "Fotos propiedad de TJKIM · Busto de Gutenberg y modelo de imprenta",
+    "Almacenar video 00:40 · En el estante de la ventana, entre la máquina de escribir y la prensa de libros"
+  ],
+  "src": "22984d2ab7",
+  "translation": "machine-draft"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "The sunken Titanic was scheduled to sail from New York?",
+  "label": "Center table and wall · Titanic New York departure information replica poster",
+  "where": "In the inner room, between the dark brown bookcases, under the pillars",
+  "script": [
+    "The poster says the Titanic will set sail from New York on Saturday, April 20th. However, the Titanic sank in the Atlantic Ocean in the early morning of April 15, 1912, five days earlier. What happened?",
+    "Titanic left Southampton, England, on April 10 and headed to New York. The plan was to arrive in New York, disembark the passengers, and then set sail again. The date written on the poster announces the return voyage.",
+    "In fact, an advertisement for a scheduled departure on April 20 was also published in a New York newspaper at the time.",
+    "As the ship failed to arrive in New York, the advertised departure did not take place. Looking at the date on the poster after learning of the accident even reminds me of the plans of the passengers who would have waited for the trip.",
+    "What we have in our store is a replica poster imitating this departure announcement. Look for ‘New York’ and ‘April 20th’ under the picture of the boat. There's a lot of sailing schedule left that didn't actually happen."
+  ],
+  "after": "Look for the name New York and dock number 59 below the ship.",
+  "photos": [
+    "Photo owned by TJKIM · Titanic New York departure information replica poster",
+    "Store video 04:58 · Under the pillar between the dark brown bookshelves in the inner room"
+  ],
+  "src": "064302013e",
+  "translation": "machine-draft"
+}

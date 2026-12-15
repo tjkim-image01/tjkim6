@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { editorAvailable } from './editor'
 import { TextAa } from '@phosphor-icons/react'
-import { Link, usePath, useSite } from './lib'
+import { Link, SITE_BASE, usePath, useSite } from './lib'
+import siteMenu from './site-menu.json'
 import { LEVELS } from './shared/rules.mjs'
 import type { Level } from './shared/types'
 import { Stamp } from './shared/ui/parts'
@@ -13,7 +14,8 @@ import { LecturePage, WorkbookPage } from './pages/LecturePage'
 import { Archive, ItemPage } from './pages/Archive'
 import { BookAll, BookPage } from './pages/BookPage'
 
-const NAV = [['/humanities', '수집인문학'], ['/curriculum', '커리큘럼'], ['/archive', '자료실'], ['/about', '소개']]
+// 다른 사이트로 가는 길(../021/index.html)은 어느 화면에서 눌러도 맞도록 이 사이트 뿌리에서 센다
+const outside = (href: string) => href.startsWith('../') ? `${SITE_BASE}/${href}` : href
 
 export function App() {
   const path = usePath()
@@ -55,10 +57,29 @@ export function App() {
       <header className="top no-print">
         <div className="wrap">
           <Link to="/" className="brand"><strong>수집인문학</strong><span>TJ KIM COLLECTION</span></Link>
-          <nav aria-label="주 메뉴">
-            {NAV.map(([to, label]) => <Link key={to} to={to} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</Link>)}
+          {/* 서브 사이트 공통 상단 메뉴. 차례와 글자는 042 를 따르고 site-menu.json 은 tools/site-menu/apply.mjs 가 만든다. */}
+          <nav className="tjm tjm--025" id="siteMenu" aria-label="주 메뉴">
+            {siteMenu.items.map((it) => !it.sub.length
+              ? <a key={it.label} href={outside(it.href)}>{it.label}</a>
+              : (
+                <div key={it.label} className={it.here ? 'tjm-grp is-here' : 'tjm-grp'}>
+                  {it.here
+                    ? <Link className="tjm-top" to={it.href} aria-haspopup="true" aria-current="page">{it.label}</Link>
+                    : <a className="tjm-top" href={outside(it.href)} aria-haspopup="true">{it.label}</a>}
+                  <ul className="tjm-sub" aria-label={it.label}>
+                    {it.sub.map((s) => (
+                      <li key={s.label}>
+                        {it.here
+                          ? <Link to={s.href} className={path.startsWith(s.href) ? 'on' : undefined} aria-current={path.startsWith(s.href) ? 'page' : undefined}>{s.label}</Link>
+                          : <a href={outside(s.href)}>{s.label}</a>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
           </nav>
           <button type="button" className="big-toggle" aria-pressed={big} onClick={() => setBig(!big)}><TextAa size={22} weight="bold" />큰 글씨</button>
+          <button type="button" className="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span /><span /></button>
         </div>
       </header>
       <main id="main">{page}</main>

@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=navy1">
+<link rel="stylesheet" href="../assets/site-menu.css">
+<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1219px)">
 </head>
 <body>
 
@@ -19,19 +21,38 @@
 
 <header class="hd" id="hd">
   <div class="hd-row wrap">
-    <button class="icon-btn only-m" id="menuOpen" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
     <a class="logo" href="#/" aria-label="TJKIM SHOP 홈">TJKIM<span>SHOP</span></a>
 
-    <nav class="gnb only-d" id="gnb" aria-label="주요 메뉴">
-      <a href="#list?top=1" data-mega>베스트</a>
-      <a href="#list?cat=MAP" data-mega>옛 지도</a>
-      <a href="#list?cat=PRINT" data-mega>판화·포스터</a>
-      <a href="#list?cat=BOOK" data-mega>고서</a>
-      <a href="#list?cat=REPRO" data-mega>프린트·액자</a>
-      <a href="#list?cat=OBJECT" data-mega>오브제</a>
-      <a href="#home/themes" data-mega>테마</a>
+    <nav class="tjm tjm--032" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">회사 소개</a>
+      <a href="../021/index.html">매장가기</a>
+      <a href="../008/index.html">이미지 찾기</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">샵</a>
+        <ul class="tjm-sub" aria-label="샵">
+          <li><a href="#list?top=1">베스트</a></li>
+          <li><a href="#list?cat=MAP">옛 지도</a></li>
+          <li><a href="#list?cat=PRINT">판화·포스터</a></li>
+          <li><a href="#list?cat=BOOK">고서</a></li>
+          <li><a href="#list?cat=REPRO">프린트·액자</a></li>
+          <li><a href="#list?cat=OBJECT">오브제</a></li>
+          <li><a href="#home/themes">테마</a></li>
+          <li class="tjm-narrow"><a href="#" data-open-menu>전체 분류</a></li>
+        </ul>
+      </div>
+      <a href="../038/index.html">월간 작품 대여</a>
+      <div class="tjm-grp">
+        <a class="tjm-top" href="https://tjkim-image01.github.io/tjsites/site001-bira/#/" aria-haspopup="true">작은 상점</a>
+        <ul class="tjm-sub" aria-label="작은 상점">
+          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
+        </ul>
+      </div>
+      <a href="../006/index.html">옛 지도</a>
+      <a href="../007/index.html">교육</a>
+      <a href="../025/index.html">도서</a>
+      <!-- site-menu:end -->
     </nav>
 
     <form class="search" id="searchForm" role="search">
@@ -136,6 +157,7 @@
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
 <script src="app.js"></script>
+<script src="../assets/site-menu.js"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

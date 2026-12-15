@@ -569,3 +569,9 @@ details p { margin: 8px 0 0; }
   .brand-sub{display:inline}
   .guide section{scroll-margin-top:156px}
 }
+
+/* 공통 상단 메뉴 옆의 단추 (라이트박스, 장바구니). 메뉴 글자와 모양은 ../assets/site-menu.css */
+.top-tools{display:flex;align-items:center;gap:6px;flex:none}
+.top-tools .cart-btn{margin-left:0;text-decoration:none;color:inherit;white-space:nowrap}
+.top-search{min-width:150px}
+@media(max-width:720px){.top-tools a.cart-btn{display:none}}

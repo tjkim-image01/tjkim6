@@ -1,0 +1,19 @@
+{
+  "title": "¿El Titanic hundido estaba previsto que zarpara desde Nueva York?",
+  "label": "Mesa central y pared · Réplica del cartel de información de salida del Titanic New York",
+  "where": "En la habitación interior, entre las estanterías de color marrón oscuro, debajo de las columnas.",
+  "script": [
+    "El cartel dice que el Titanic zarpará de Nueva York el sábado 20 de abril. Sin embargo, el Titanic se hundió en el Océano Atlántico la madrugada del 15 de abril de 1912, cinco días antes. ¿Qué pasó?",
+    "El Titanic salió de Southampton, Inglaterra, el 10 de abril y se dirigió a Nueva York. El plan era llegar a Nueva York, desembarcar a los pasajeros y luego zarpar nuevamente. La fecha escrita en el cartel anuncia el viaje de regreso.",
+    "De hecho, en ese momento también se publicó en un periódico de Nueva York un anuncio de una salida programada para el 20 de abril.",
+    "Como el barco no llegó a Nueva York, la salida anunciada no se produjo. Mirar la fecha en el cartel tras enterarme del accidente me recuerda incluso los planes de los pasajeros que habrían esperado el viaje.",
+    "Lo que tenemos en nuestra tienda es una réplica del cartel imitando este anuncio de salida. Busque \"Nueva York\" y \"20 de abril\" debajo de la imagen del barco. Queda mucho cronograma de navegación que en realidad no sucedió."
+  ],
+  "after": "Busque el nombre Nueva York y el muelle número 59 debajo del barco.",
+  "photos": [
+    "Foto propiedad de TJKIM · Réplica del cartel de información de salida del Titanic New York",
+    "Video de la tienda 04:58 · Debajo del pilar entre las estanterías de color marrón oscuro en la habitación interior"
+  ],
+  "src": "064302013e",
+  "translation": "machine-draft"
+}

@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/site-menu.css">
+<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
 </head>
 <body>
 
@@ -27,15 +29,35 @@
         <a class="brand-sub" href="../042/index.html" aria-label="TJKIM COLLECTION 회사 홈페이지로">TJKIM COLLECTION · EDU</a>
       </span>
     </div>
-    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
-      <a href="#kits">키트</a>
-      <a href="#classes">수업</a>
-      <a href="#curriculum">커리큘럼</a>
-      <a href="#booking">예약</a>
-      <a href="#library">자료실</a>
+    <nav class="tjm tjm--007" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">회사 소개</a>
+      <a href="../021/index.html">매장가기</a>
+      <a href="../008/index.html">이미지 찾기</a>
+      <a href="../032/index.html">샵</a>
+      <a href="../038/index.html">월간 작품 대여</a>
+      <div class="tjm-grp">
+        <a class="tjm-top" href="https://tjkim-image01.github.io/tjsites/site001-bira/#/" aria-haspopup="true">작은 상점</a>
+        <ul class="tjm-sub" aria-label="작은 상점">
+          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
+        </ul>
+      </div>
+      <a href="../006/index.html">옛 지도</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">교육</a>
+        <ul class="tjm-sub" aria-label="교육">
+          <li><a href="#kits">키트</a></li>
+          <li><a href="#classes">수업</a></li>
+          <li><a href="#curriculum">커리큘럼</a></li>
+          <li><a href="#booking">예약</a></li>
+          <li><a href="#library">자료실</a></li>
+        </ul>
+      </div>
+      <a href="../025/index.html">도서</a>
+      <!-- site-menu:end -->
     </nav>
     <a class="btn btn-yellow btn-sm" href="#booking">예약 문의</a>
-    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -375,6 +397,7 @@
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
 <script src="app.js"></script>
+<script src="../assets/site-menu.js"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

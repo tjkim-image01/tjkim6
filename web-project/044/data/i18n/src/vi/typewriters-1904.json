@@ -1,0 +1,18 @@
+{
+  "title": "Tìm bàn phím ngày nay từ máy đánh chữ 100 năm trước",
+  "label": "Dụng cụ in ấn bên cửa sổ · Máy đánh chữ tiếng Anh xếp hàng bên cửa sổ",
+  "where": "Kệ cửa sổ, ngoài cùng bên trái (phía sau)",
+  "script": [
+    "Chiếc máy đánh chữ màu đen trong cửa sổ được ghi là L.C. Nó được ghi là Smith số 8. Có thể trông xa lạ nhưng nếu nhìn vào bàn phím, có những bộ phận giống với những chiếc máy tính chúng ta sử dụng hàng ngày.",
+    "Máy đánh chữ là một loại máy in chữ trên giấy bằng cách nhấn một phím và đánh vào dải mực bằng một thanh kim loại có khắc chữ. Vì không thể xóa đi nhập lại như trên máy tính nên chắc hẳn phải mất rất nhiều công sức mới hoàn thành được dù chỉ một văn bản.",
+    "Khi máy đánh chữ phát triển, các phương pháp in chữ hoa và chữ thường hiệu quả cũng được phát minh. Chiếc Remington số 2 năm 1878 có thiết bị chuyển mạch, một cột mốc quan trọng trong lịch sử máy đánh chữ dẫn tới phím shift trên bàn phím ngày nay.",
+    "Hãy nhìn vào cách sắp xếp chữ cái trên máy đánh chữ của cửa hàng. Điều đó không có nghĩa là chiếc máy này là Remington số 2. Vì những chiếc máy do các công ty khác sản xuất đã phát triển trong một thời gian dài nên chúng đã trở thành những chiếc bàn phím mà chúng ta quen thuộc hiện nay."
+  ],
+  "after": "Tìm cách sắp xếp chữ cái vẫn còn tồn tại trên bàn phím của bạn.",
+  "photos": [
+    "Ảnh thuộc sở hữu của TJKIM · Máy đánh chữ tiếng Anh đặt cạnh cửa sổ",
+    "Video cửa hàng 00:48 · Kệ cửa sổ, ngoài cùng bên trái (phía sau)"
+  ],
+  "src": "5d6e4d7f45",
+  "translation": "machine-draft"
+}

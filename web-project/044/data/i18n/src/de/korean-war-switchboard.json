@@ -1,0 +1,19 @@
+{
+  "title": "Eine Feldvermittlungsstelle, die Telefongespräche auf dem Schlachtfeld verband.",
+  "label": "Hinterzimmer · Tragbare Telefonzentrale",
+  "where": "In der Mitte des Innenraums, neben einem kleinen Billardtisch.",
+  "script": [
+    "Dieser grüne Kasten im Innenraum wird im Inventar als amerikanische Feldtelefonzentrale aus dem Koreakrieg aufgeführt. Es handelt sich um ein Gerät, das Anrufe zwischen weit entfernten Personen verbindet.",
+    "Wenn Sie auf einem Mobiltelefon eine Nummer wählen, werden Sie direkt mit der anderen Person verbunden. In der alten Schaltanlage musste der Betreiber prüfen, an welchen Standort er angeschlossen werden sollte, und dann die Leitung anschließen. Schauen Sie sich die Griffe und Anschlüsse an, die an der Box aufgereiht sind.",
+    "Auf dem Schlachtfeld waren Kommunikationsausrüstung und die Menschen, die damit umgehen, wichtig, da sich die Bereiche, in denen Kommunikation benötigt wurde, ständig veränderten. Während des Ersten Weltkriegs beteiligten sich auch weibliche Telefonisten, die Englisch und Französisch sprechen konnten, an der militärischen Kommunikationsarbeit der USA.",
+    "Es muss bestätigt werden, auf welchem ​​Schlachtfeld diese Ausrüstung tatsächlich eingesetzt wurde und in welchem ​​genauen Jahr sie hergestellt wurde. Jetzt, da nur noch die Ausrüstung übrig ist, denken Sie an die Arbeit des Telefonisten, der den dringenden Anruf getätigt hat."
+  ],
+  "after": "Blättern Sie durch die Fotos, um zu sehen, wie die Griffe nebeneinander aufgereiht sind.",
+  "photos": [
+    "TJKIM-eigenes Foto · Tragbare Telefonzentrale",
+    "TJKIM-eigenes Foto · Tragbare Telefonzentrale",
+    "Store-Video 05:00 · In der Mitte des Innenraums, neben dem kleinen Billardtisch"
+  ],
+  "src": "a8af312d6d",
+  "translation": "machine-draft"
+}

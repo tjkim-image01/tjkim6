@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=rental3">
+  <link rel="stylesheet" href="../assets/site-menu.css">
+  <link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
 </head>
 <body id="top">
 
@@ -21,15 +23,35 @@
 <header class="hd">
   <div class="hd__in">
     <a class="logo" href="../042/index.html" aria-label="TJKIM COLLECTION 회사 홈페이지로">TJKIM<span>COLLECTION</span></a>
-    <nav class="nav" id="nav" aria-label="주 메뉴">
-      <a href="#collection">대여 작품</a>
-      <a href="#spaces">공간별 제안</a>
-      <a href="#business">기업·기관</a>
-      <a href="#process">대여 과정</a>
-      <a href="#policy">렌탈 정책</a>
+    <nav class="tjm tjm--038" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">회사 소개</a>
+      <a href="../021/index.html">매장가기</a>
+      <a href="../008/index.html">이미지 찾기</a>
+      <a href="../032/index.html">샵</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">월간 작품 대여</a>
+        <ul class="tjm-sub" aria-label="월간 작품 대여">
+          <li><a href="#collection">대여 작품</a></li>
+          <li><a href="#spaces">공간별 제안</a></li>
+          <li><a href="#business">기업·기관</a></li>
+          <li><a href="#process">대여 과정</a></li>
+          <li><a href="#policy">렌탈 정책</a></li>
+        </ul>
+      </div>
+      <div class="tjm-grp">
+        <a class="tjm-top" href="https://tjkim-image01.github.io/tjsites/site001-bira/#/" aria-haspopup="true">작은 상점</a>
+        <ul class="tjm-sub" aria-label="작은 상점">
+          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
+        </ul>
+      </div>
+      <a href="../006/index.html">옛 지도</a>
+      <a href="../007/index.html">교육</a>
+      <a href="../025/index.html">도서</a>
+      <!-- site-menu:end -->
     </nav>
     <a class="btn btn--sm hd__cta" href="#ask">대여 상담</a>
-    <button type="button" class="hd__menu" id="navBtn" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span><span></span></button>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -316,6 +338,7 @@
 <script src="resources/scenes.js"></script>
 <script src="rental.js"></script>
 <script src="app.js?v=rental3"></script>
+<script src="../assets/site-menu.js"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

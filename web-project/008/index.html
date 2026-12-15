@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=membership1">
+<link rel="stylesheet" href="style.css?v=menu1">
+<link rel="stylesheet" href="../assets/site-menu.css">
+<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1279px)">
 </head>
 <body>
 
@@ -27,16 +29,40 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="topQ" type="search" placeholder="Search maps, prints, leaflets… 검색" aria-label="Search images">
     </form>
-    <nav class="top-nav" aria-label="Main">
-      <a href="#/search" data-nav="search"><span>Search</span><em>검색</em></a>
-      <a href="#/lightbox" data-nav="lightbox"><span>Lightbox</span><em>라이트박스</em><i class="pill num" id="lbCount" hidden>0</i></a>
-      <a href="#/membership" data-nav="membership"><span>Membership</span><em>구독</em></a>
-      <a href="#/guide" data-nav="guide"><span>Licensing</span><em>안내</em></a>
+    <nav class="tjm tjm--008" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">회사 소개</a>
+      <a href="../021/index.html">매장가기</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">이미지 찾기</a>
+        <ul class="tjm-sub" aria-label="이미지 찾기">
+          <li><a href="#/search" data-nav="search">검색</a></li>
+          <li><a href="#/lightbox" data-nav="lightbox">라이트박스</a></li>
+          <li><a href="#/membership" data-nav="membership">구독</a></li>
+          <li><a href="#/guide" data-nav="guide">이용 안내</a></li>
+        </ul>
+      </div>
+      <a href="../032/index.html">샵</a>
+      <a href="../038/index.html">월간 작품 대여</a>
+      <div class="tjm-grp">
+        <a class="tjm-top" href="https://tjkim-image01.github.io/tjsites/site001-bira/#/" aria-haspopup="true">작은 상점</a>
+        <ul class="tjm-sub" aria-label="작은 상점">
+          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
+        </ul>
+      </div>
+      <a href="../006/index.html">옛 지도</a>
+      <a href="../007/index.html">교육</a>
+      <a href="../025/index.html">도서</a>
+      <!-- site-menu:end -->
+    </nav>
+    <div class="top-tools">
+      <a class="cart-btn" href="#/lightbox" aria-label="라이트박스 열기"><span class="cart-lbl">Lightbox</span><i class="pill num" id="lbCount" hidden>0</i></a>
       <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
         <span class="cart-lbl">Cart</span><i class="pill num" id="cartCount">0</i>
       </button>
-    </nav>
+    </div>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -71,6 +97,7 @@
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
 <script src="app.js?v=membership1"></script>
+<script src="../assets/site-menu.js"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

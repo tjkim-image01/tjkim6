@@ -1,0 +1,18 @@
+{
+  "title": "Die Flugblätter, die in Notizbücher umgewandelt wurden, sind heute eine Sammlung im Wert von 1 Million Won.",
+  "label": "Prospektladen · Elternschultage",
+  "where": "Diese Sammlung wird zunächst anhand von Fotografien betrachtet. Fragen Sie im Geschäft nach dem tatsächlichen Produkt.",
+  "script": [
+    "„Hast du als Kind eine Broschüre in die Hand genommen und ein Notizbuch bekommen?“ Frag einfach deine Eltern. Es gibt Leute, die Flugblätter, die sie in der Vergangenheit abgeholt hatten, zur Polizeistation brachten und ein Notizbuch erhielten. Jetzt gibt es Sammler, die dieses Papier finden und einsammeln.",
+    "Auch Tante Okja, die im Prospektladen erschien, erzählt, dass sie Prospekte aus der Grundschule abgeholt und durch neue Hefte ersetzt habe. Damals hätten sich Kinder lieber über ein Notizbuch gefreut, das sie sofort benutzen konnten, als ein Stück Papier zurückzulassen.",
+    "Zu unseren Sammlungen gehört ein Faltblatt mit einem verzeichneten Ladenpreis von 1 Million Won. Seltene Flugblätter mit Kim Il-sungs Gesicht könnten besondere Aufmerksamkeit erregen. Die bloße Tatsache, dass es ein Gesicht hat, entscheidet jedoch nicht über seinen Preis. Sie müssen die Art der Ausgabe, die verbleibende Menge und den Status überprüfen.",
+    "Suchen Sie auf dem zweiten Foto auf dem Bildschirm nach Kim Il-sungs Gesicht. Es wurde nicht bestätigt, dass es sich bei dem Faltblatt auf dem Foto um einen Artikel mit einem regulären Preis von 1 Million Won handelt. Es wäre eine gute Idee, sich an die Flugblätter zu erinnern, die Ihre Eltern früher in Notizbücher verwandelten, und über diese Tage zu sprechen."
+  ],
+  "after": "„Oh mein Gott, ich habe sie alle in Notizbücher umgewandelt. Ich hätte nur eine Seite zwischen die Notizbücher legen sollen!“",
+  "photos": [
+    "„Wo ist dein Vater?“ erscheint im ersten Video des Prospektladens.",
+    "Satirische Karikatur, die Kim Il-sung zeigt, wie er vor dem Tisch sitzt · Rückseite des Flugblatts"
+  ],
+  "src": "2bba50b6db",
+  "translation": "machine-draft"
+}

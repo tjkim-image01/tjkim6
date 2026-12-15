@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>042 · 글꼴 비교</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root { --bar: #141210; --line: #3a352e; --ivory: #f4efe6; --brass: #c9a45c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: "Pretendard", sans-serif; background: #2a2622; }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--bar); color: var(--ivory); padding: 12px 16px 10px; border-bottom: 1px solid var(--line); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bar b { font-size: 14px; margin-right: 6px; }
+  button { font: 600 13px/1 "Pretendard", sans-serif; color: var(--ivory); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #141210; }
+  .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .note { font-size: 13px; line-height: 1.6; color: #cfc8bb; margin: 8px 2px 0; min-height: 1.6em; }
+  .note em { font-style: normal; color: var(--brass); }
+  .stage { display: flex; justify-content: center; height: calc(100% - 92px); }
+  iframe { border: 0; width: 100%; height: 100%; background: #fff; transition: width .25s; }
+  .stage.mobile iframe { width: 390px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="row" id="opts">
+    <b>글꼴</b>
+    <button data-k="now">지금</button>
+    <button data-k="A">A 고지도 도록</button>
+    <button data-k="B">B 현대 출판사</button>
+    <button data-k="C">C 이야기책</button>
+    <button data-k="D">D 박물관 각인</button>
+    <button data-k="E">E 잡지 표지</button>
+    <span class="sep"></span>
+    <button id="mob" aria-pressed="false">휴대폰 너비</button>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<div class="stage" id="stage"><iframe id="f" src="index.html" title="042 샘플"></iframe></div>
+
+<script>
+// 글꼴 후보. 모두 Google Fonts (무료, 상업 사용 가능 — SIL OFL).
+// 042/index.html 과 040/style.css 는 건드리지 않는다. 화면 안에 스타일만 덧씌운다.
+const GF = q => `https://fonts.googleapis.com/css2?${q}&display=swap`;
+const OPTS = {
+  now: {
+    note: '지금 그대로 — 제목 <em>Pretendard 800</em> · 영문 <em>Space Grotesk</em> · 이야기 제목 <em>Noto Serif KR</em>',
+    css: '', link: ''
+  },
+  A: {
+    note: '고지도 도록 — 한글 제목 <em>나눔명조 ExtraBold</em> · 영문 <em>Cormorant Garamond</em> (on paper. 는 기울임) · 본문 Pretendard. 옛 지도 제목 글씨 같은 동판 세리프',
+    link: GF('family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700;800'),
+    css: `:root{--en:"Cormorant Garamond",Georgia,serif;--serif:"Nanum Myeongjo",serif;--head:"Nanum Myeongjo",serif}
+      .hero__en{font-weight:500;text-transform:none;letter-spacing:-.02em}
+      .hero__en .ln:nth-child(2) span{font-style:italic}
+      .eyebrow{font-weight:600;font-size:13px;letter-spacing:.2em}
+      .hd__logo,.ft__logo{font-weight:600;letter-spacing:.12em}
+      h1,h2,h3,.h2,.hero h1{font-family:var(--head);font-weight:800;letter-spacing:-.03em}`
+  },
+  B: {
+    note: '현대 출판사 — 한글 제목 <em>함렛 Hahmlet</em> · 영문 <em>Fraunces</em> · 본문 Pretendard. 요즘 인문서 표지 느낌, 명조인데 단단하다',
+    link: GF('family=Hahmlet:wght@300;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400'),
+    css: `:root{--en:"Fraunces",Georgia,serif;--serif:"Hahmlet",serif;--head:"Hahmlet",serif}
+      .hero__en{font-weight:500;text-transform:none;letter-spacing:-.04em}
+      .hero__en .ln:nth-child(2) span{font-style:italic;font-weight:400}
+      .eyebrow{font-weight:600;letter-spacing:.16em}
+      h1,h2,h3,.h2,.hero h1{font-family:var(--head);font-weight:700;letter-spacing:-.04em}`
+  },
+  C: {
+    note: '이야기책 — 제목 · 본문 모두 <em>고운바탕</em> · 영문 <em>EB Garamond</em>. 가장 부드럽고 읽는 맛이 있다. 본문까지 명조라 글이 많은 곳에 어울림',
+    link: GF('family=Gowun+Batang:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500'),
+    css: `:root{--en:"EB Garamond",Georgia,serif;--serif:"Gowun Batang",serif;--sans:"Gowun Batang",serif;--head:"Gowun Batang",serif}
+      body{font-family:var(--sans)}
+      .hero__en{font-weight:500;text-transform:none;letter-spacing:-.03em}
+      .hero__en .ln:nth-child(2) span{font-style:italic}
+      .eyebrow{letter-spacing:.18em}
+      h1,h2,h3,.h2,.hero h1{font-family:var(--head);font-weight:700;letter-spacing:-.03em}`
+  },
+  D: {
+    note: '박물관 각인 — 영문 <em>Cinzel</em> (로마 비문 대문자) · 한글 제목 <em>Noto Serif KR</em> · 본문 Pretendard. 격식 있고 묵직하다',
+    link: GF('family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600;700'),
+    css: `:root{--en:"Cinzel",Georgia,serif;--serif:"Noto Serif KR",serif;--head:"Noto Serif KR",serif}
+      .hero__en{font-weight:500;letter-spacing:.02em;font-size:clamp(48px,7.6vw,116px)}
+      .eyebrow{font-weight:700;letter-spacing:.24em}
+      .hd__logo,.ft__logo{letter-spacing:.14em}
+      h1,h2,h3,.h2,.hero h1{font-family:var(--head);font-weight:600;letter-spacing:-.03em}`
+  },
+  E: {
+    note: '잡지 표지 — 영문 <em>Bodoni Moda</em> (굵고 가는 대비가 큰 세리프) · 한글 제목 <em>Pretendard 가늘게(300)</em>. 지금 구성에서 영문만 바꾸고 한글을 가볍게 — 바꾸는 폭이 가장 작다',
+    link: GF('family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,400'),
+    css: `:root{--en:"Bodoni Moda",Georgia,serif}
+      .hero__en{font-weight:500;text-transform:none;letter-spacing:-.03em}
+      .hero__en .ln:nth-child(2) span{font-style:italic;font-weight:400}
+      .eyebrow{font-weight:600;letter-spacing:.2em}
+      h2,.h2,.hero h1{font-weight:300;letter-spacing:-.035em}
+      .hero h1 em,.h2 em{font-weight:600}`
+  }
+};
+
+const f = document.getElementById('f'), note = document.getElementById('note');
+let cur = (location.hash || '#now').slice(1);
+if (!OPTS[cur]) cur = 'now';
+
+function apply() {
+  const d = f.contentDocument; if (!d || !d.head) return;
+  const o = OPTS[cur];
+  let l = d.getElementById('fontTryLink'), s = d.getElementById('fontTryCss');
+  if (!l) { l = d.createElement('link'); l.id = 'fontTryLink'; l.rel = 'stylesheet'; d.head.appendChild(l); }
+  if (!s) { s = d.createElement('style'); s.id = 'fontTryCss'; d.head.appendChild(s); }
+  if (o.link) l.href = o.link; else l.removeAttribute('href');
+  // ?still — 첫 화면 등장 애니메이션을 끈다 (스크린샷 확인용)
+  const still = location.search.includes('still') ? '.hero *{animation:none!important;opacity:1!important;transform:none!important}' : '';
+  s.textContent = o.css + still;
+  note.innerHTML = o.note;
+  document.querySelectorAll('#opts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
+}
+f.addEventListener('load', apply);
+document.querySelectorAll('#opts [data-k]').forEach(b => b.onclick = () => { cur = b.dataset.k; history.replaceState(null, '', '#' + cur); apply(); });
+document.getElementById('mob').onclick = e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  document.getElementById('stage').classList.toggle('mobile', on);
+};
+apply();
+</script>
+</body>
+</html>

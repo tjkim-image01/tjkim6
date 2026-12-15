@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>매장 해설 투어 · 이야기 고르기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pick.css">
+</head>
+<body>
+
+<a class="skip" href="#list">이야기 목록으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="top-links" aria-label="다른 화면">
+      <a href="../042/"><span class="hide-s">TJKIM COLLECTION&nbsp;</span>회사 홈</a>
+      <a class="top-tour" href="tour/">오디오 가이드 화면 열기</a>
+    </nav>
+    <h1>매장 해설 투어 <span class="h1-dot" aria-hidden="true">·</span> <span class="h1-sub">이야기 고르기</span></h1>
+    <p class="lede">가이드에 넣을 이야기를 체크하고, 화면 아래에서 가이드를 만듭니다.</p>
+    <dl class="stats">
+      <div><dt>이야기</dt><dd id="statAll">0편</dd></div>
+      <div><dt>고른 것</dt><dd id="statPicked">0편</dd></div>
+      <div><dt>고른 것의 전체 시간</dt><dd id="statTime">0분</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="filters" aria-labelledby="filterTitle">
+    <h2 id="filterTitle">거르기</h2>
+    <div class="filter-grid">
+      <label class="field field-q">
+        <span>낱말 찾기 (제목, 본문)</span>
+        <input type="search" id="fQ" name="q" autocomplete="off" placeholder="예: 올림픽, 지도">
+      </label>
+      <label class="field">
+        <span>구역</span>
+        <select id="fZone" name="zone"><option value="">모든 구역</option></select>
+      </label>
+      <label class="field">
+        <span>각도</span>
+        <select id="fAngle" name="angle"><option value="">모든 각도</option></select>
+      </label>
+      <label class="field">
+        <span>맞춤 정도</span>
+        <select id="fMatch" name="match"><option value="">모두</option></select>
+      </label>
+      <label class="only-picked">
+        <input type="checkbox" id="fPicked" name="picked">
+        <span>고른 것만</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="stories" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">이야기 목록</h2>
+      <p class="shown" id="shown" role="status"></p>
+    </div>
+    <div class="bulk" role="group" aria-label="한꺼번에 고르기">
+      <button type="button" class="btn" id="pickAll">모두 고르기</button>
+      <button type="button" class="btn" id="pickShown">보이는 것 고르기</button>
+      <button type="button" class="btn" id="pickNone">모두 풀기</button>
+      <button type="button" class="btn btn-quiet" id="resetFilters" hidden>거르기 풀기</button>
+    </div>
+    <ol class="cards" id="list"></ol>
+    <p class="empty" id="empty" hidden>맞는 이야기가 없습니다. 거르기를 풀어 보세요.</p>
+    <p class="empty" id="loadFail" hidden>이야기 자료를 읽지 못했습니다. 잠시 뒤에 화면을 새로 열어 주세요.</p>
+  </section>
+
+</main>
+
+<div class="dock" id="dock">
+  <section class="dock-panel" id="dockPanel" aria-labelledby="panelTitle" hidden>
+    <div class="wrap">
+      <div class="panel-head">
+        <h2 id="panelTitle">가이드</h2>
+        <button type="button" class="dbtn" id="panelClose">닫기</button>
+      </div>
+      <div class="result" id="result" hidden></div>
+      <h3 class="guides-title">만든 가이드</h3>
+      <p class="guides-note" id="guidesNote">가이드 목록을 읽는 중입니다.</p>
+      <ul class="guides" id="guideList"></ul>
+    </div>
+  </section>
+
+  <form class="dock-bar" id="guideForm" novalidate aria-label="가이드 만들기">
+    <p class="dock-msg" id="formMsg" role="status"></p>
+    <p class="dock-sum">
+      <span class="sum-label">고른 이야기</span>
+      <b id="dockCount">0편</b>
+      <span class="sum-time" id="dockTime">0분</span>
+    </p>
+    <div class="dock-fields" id="dockFields">
+      <label class="dfield dfield-id">
+        <span>가이드 이름 (주소에 쓰는 영문)</span>
+        <input type="text" id="gid" name="id" value="default" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="formMsg">
+      </label>
+      <label class="dfield dfield-title">
+        <span>보이는 제목</span>
+        <input type="text" id="gtitle" name="title" maxlength="60" autocomplete="off" placeholder="예: 기본 코스">
+      </label>
+      <details class="langs" id="langBox">
+        <summary><span class="langs-label">만들 음성</span><span class="langs-now" id="langNow">한국어</span></summary>
+        <fieldset class="lang-pop">
+          <legend>음성을 만들 언어</legend>
+          <div class="lang-list" id="langList"></div>
+        </fieldset>
+      </details>
+    </div>
+    <div class="dock-actions">
+      <button type="button" class="dbtn" id="panelToggle" aria-expanded="false" aria-controls="dockPanel">
+        <span class="t-wide">만든 가이드</span><span class="t-narrow">이름과 목록</span>
+        <span class="count" id="guideCount"></span>
+      </button>
+      <button type="submit" class="dbtn dbtn-main" id="makeBtn">가이드 만들기</button>
+      <p class="offline" id="offlineNote" hidden>가이드 만들기는 매장 PC 에서만 됩니다</p>
+    </div>
+  </form>
+</div>
+
+<script src="pick.js"></script>
+<script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
+</body>
+</html>

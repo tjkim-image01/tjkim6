@@ -7,12 +7,14 @@ import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createStore, clean, ROOT } from './store.mjs'
+import { createTourStore, cleanGuide } from '../tour/store.mjs'
 
 const PORT = Number(process.env.PORT || 5600)
 const HOST = '127.0.0.1'
 const ORIGINS = [`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]
 const TAG = '<script src="/tools/feedback/widget.js" defer data-tj-feedback></script>'
 const store = createStore()
+const tour = createTourStore() // 044 매장 해설 투어의 가이드 (tour_guides)
 
 const TYPES = {
   html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',
@@ -116,12 +118,25 @@ async function api(req, res, url) {
     return json(res, 200, { item: saved, ...store.state() })
   }
   if (route === 'POST /__feedback/flush') return json(res, 200, await store.flush())
+  // 044 매장 해설 투어: 고른 이야기를 가이드로 저장하고, 없는 음성을 만든다
+  if (route === 'GET /__tour/guides') return json(res, 200, await tour.all())
+  if (route === 'GET /__tour/job') return json(res, 200, { job: tour.job() })
+  const guide = /^\/__tour\/guides\/([^/]+)$/.exec(url.pathname)
+  if (guide && req.method === 'PUT') {
+    if (!(req.headers['content-type'] ?? '').includes('application/json')) return json(res, 415, { error: 'JSON 으로 보내 주세요' })
+    let body, row
+    try { body = JSON.parse(await readBody(req)); row = cleanGuide(guide[1], body) } catch (e) { return json(res, 400, { error: e.message }) }
+    const saved = await tour.save(guide[1], row)
+    const job = body.audio === false ? null : tour.buildAudio(row.items, Array.isArray(body.langs) ? body.langs.filter((x) => /^[a-zA-Z-]{2,8}$/.test(x)) : [])
+    return json(res, 200, { ...saved, job })
+  }
+  if (guide && req.method === 'DELETE') { await tour.remove(guide[1]); return json(res, 200, { ok: true }) }
   return json(res, 404, { error: '없는 주소입니다' })
 }
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`)
-  if (url.pathname.startsWith('/__feedback/')) return api(req, res, url).catch((e) => json(res, 500, { error: e.message }))
+  if (url.pathname.startsWith('/__feedback/') || url.pathname.startsWith('/__tour/')) return api(req, res, url).catch((e) => json(res, 500, { error: e.message }))
   if (req.method !== 'GET' && req.method !== 'HEAD') return text(res, 405, '읽기만 됩니다')
   try { serveFile(req, res, url) } catch (e) { if (!res.headersSent) text(res, 500, e.message); else res.destroy() }
 })

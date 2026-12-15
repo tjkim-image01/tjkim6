@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { CurriculumLecture, Item, Lecture, Part } from '../types'
+import type { CurriculumLecture, Flow, Item, Lecture, Part } from '../types'
 import { Blank, Stamp, StatusBadge, itemImage } from './parts'
 import { InlinePhoto, InlineText, type InlineEditor, type TextPath } from './InlineLectureEdit'
 import { lectureLines, splitParas } from '../lines.mjs'
@@ -30,6 +30,13 @@ export function LectureArticle({ lecture: l, curriculum, part, items, localVideo
     const n = lineOf?.get(key)
     return n ? <span className="ln" aria-label={`줄 ${n}`} title={`줄 ${n}`}>{n}</span> : null
   }
+  // 꼭지 위의 요약: 이 대목이 하려는 말과 글이 흘러가는 순서. 줄 번호와 같이 검토할 때만 보인다
+  const flow = (f?: Flow) => lineNumbers && f && (has(f.aim) || f.steps?.some(has)) ? (
+    <aside className="flow" aria-label="이 대목의 의도와 흐름">
+      {has(f.aim) && <p><b>의도</b>{f.aim}</p>}
+      {f.steps?.some(has) && <div><b>흐름</b><ol>{f.steps.filter(has).map((s, i) => <li key={i}>{s}</li>)}</ol></div>}
+    </aside>
+  ) : null
   const paragraphs = (s: string, key: string) => splitParas(s).map((p, i) => <p key={i}>{ln(`${key}.${i}`)}{p}</p>)
   const text = (path: TextPath, label: string, value: string | undefined, children: ReactNode) => editor
     ? <InlineText editor={editor} path={path} label={label} value={value ?? ''}>{children}</InlineText>
@@ -71,6 +78,7 @@ export function LectureArticle({ lecture: l, curriculum, part, items, localVideo
 
       {section('intro', <>
         {/* 도입의 첫 말이 머리의 질문과 같으면 한 번만 보여 준다 */}
+        {flow(l.intro?.flow)}
         {l.intro?.say?.some(has) ? <div className="say">{l.intro.say.map((s, i) =>
           has(s) && !(i === 0 && s.trim() === l.intro.question?.trim()) &&
           <div className="lecture-paragraph" key={i}>{text(['intro', 'say', i], `도입 문단 ${i + 1}`, s, <p>{ln(`intro.say.${i}`)}{s}</p>)}</div>)}</div>
@@ -88,6 +96,7 @@ export function LectureArticle({ lecture: l, curriculum, part, items, localVideo
       {section('story', l.story?.map((s, i) => (
         <div className="piece" key={i}>
           {text(['story', i, 'title'], '이야기 제목', s.title, <h3>{s.title}</h3>)}
+          {flow(s.flow)}
           {(s.plates?.[0] || editor) && plate(s.plates?.[0] ?? '', i, 0)}
           {text(['story', i, 'body'], `${s.title} 본문`, s.body, has(s.body) ? paragraphs(s.body, `story.${i}.body`)
             : <Blank>인터뷰로 채울 자리{has(s.ask) && <em>{s.ask}</em>}</Blank>)}
@@ -98,6 +107,7 @@ export function LectureArticle({ lecture: l, curriculum, part, items, localVideo
       {section('background', l.background?.map((b, i) => (
         <div className="piece" key={i}>
           {text(['background', i, 'topic'], '배경 제목', b.topic, <h3>{b.topic}</h3>)}
+          {flow(b.flow)}
           {text(['background', i, 'body'], `${b.topic} 본문`, b.body, has(b.body) ? paragraphs(b.body, `background.${i}.body`) : <Blank>출처를 찾은 뒤에 씁니다.</Blank>)}
         </div>
       )))}

@@ -1,0 +1,120 @@
+{
+  "munich-otmar-alt": {
+    "text_sha256": "2a944526c0996d686433ea6b98f889c8b1eb6bbd7c73b2a95a460ee39968075e",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "practice_only": true
+  },
+  "munich-hockney": {
+    "text_sha256": "ff0bc36651afb7821058afed2289ad358f6fcbe5f63935e936f346b1fa66c60b",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 86.65,
+    "practice_only": true
+  },
+  "munich-jacob-lawrence": {
+    "text_sha256": "b1b378b5f63b05f460a48babe88953e5559672820738c3b3f8b61b8cdde579c8",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 88.75,
+    "practice_only": true
+  },
+  "munich-soulages": {
+    "text_sha256": "c253b7dc214516f230c1dc111095313ff17a8704eb91e1b298e96db0026acfe8",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 82.7,
+    "practice_only": true
+  },
+  "seoul-olympic-yvaral": {
+    "text_sha256": "9f411947b3e59979d3bb2577937e71d1f88d6e040a11fb9db5be5dd9e6dd0d41",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 84.0,
+    "practice_only": true
+  },
+  "mucha-zodiac": {
+    "text_sha256": "d5374e24ecefbe14849425dcac82232c91023e76c08b64af76104c97fc992604",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 77.5,
+    "practice_only": true
+  },
+  "warhol-4-dollars": {
+    "text_sha256": "568912c9ea3b4822cae356e482251a1e1a920db830d45fa5e7102d8b9c3d2afa",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 67.95,
+    "practice_only": true
+  },
+  "little-prince-editions": {
+    "text_sha256": "5c303bad8330335f6681716886bbb7955009ae14d4e74efc53e8e2b6603370e9",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 82.55,
+    "practice_only": true
+  },
+  "hope-indiana": {
+    "text_sha256": "8c97f72e05cc3714bf62f286f9090bf64fd8b73d6abbfb88930fe68775582cd0",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 59.65,
+    "practice_only": true
+  },
+  "gutenberg-bust-press": {
+    "text_sha256": "b80764f078817ca83f3d53d3596e37bf2d5943b4f18831c73edba9a35af38b13",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 87.3,
+    "practice_only": true
+  },
+  "typewriters-1904": {
+    "text_sha256": "583fdd3230c6168b5ac91d7a259ee03c9579e87d4ec31b812a66da98091f05d3",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 72.3,
+    "practice_only": true
+  },
+  "haring-montreux-1983": {
+    "text_sha256": "757d797ed2863c44bf4c012b69a6d88cef8d51bfc04950effb2d27cfeb5c6a2a",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 98.85,
+    "practice_only": true
+  },
+  "japanese-ancestry-order-1942": {
+    "text_sha256": "d59ea434397b13bb58f4731ecb169dcf33746edbb706fc8e8a65cc7c9be1e661",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 86.55,
+    "practice_only": true
+  },
+  "flags-british-empire-chart": {
+    "text_sha256": "8f60e81d950213d0ff1541edc3d32af64099d81920d5a4e1dd327faee5958b0c",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 93.7,
+    "practice_only": true
+  },
+  "seoul88-culture-posters": {
+    "text_sha256": "208c33c0b6fd10a95dcc80d82e9ae70f08a575d7c944dc0371aeeab4043bd6cb",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 61.9,
+    "practice_only": true
+  },
+  "daiichi-bank-5-won": {
+    "text_sha256": "d100e4f2585974b2fc3fa50acfec4e8092705f6238df4d6c3b3e3e56feeaa3e8",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 104.85,
+    "practice_only": true
+  },
+  "note-sejong-1960": {
+    "text_sha256": "33b48870898fc3860d78ede7dcef73efc635fa6dc952a5fd894ed604db3d8b85",
+    "actor": "셰인",
+    "source": "typecast-preview",
+    "seconds": 77.95,
+    "practice_only": true
+  }
+}
