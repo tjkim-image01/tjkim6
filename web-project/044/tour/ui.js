@@ -797,3 +797,108 @@ Object.assign(window.TOUR_UI, {
     "notFound": "Мы не смогли найти эту остановку."
   }
 });
+
+// 044 대표 인사 · 번역 초안
+for (const [lang, text] of Object.entries({
+  "ko": {
+    "welcomeTitle": "안녕하세요, 김태진입니다.",
+    "welcomeRole": "대한민국을 대표하는 고서·고지도 수집가 중 한 사람",
+    "welcomeIntro": "저는 세계 곳곳에서 우리 역사와 사람들의 이야기가 담긴 오래된 자료를 찾아왔습니다.",
+    "welcomeStore": "이곳 연희동 매장에는 고지도와 고서, 사진과 판화가 함께합니다. 한 점 한 점 천천히 살펴보며 그 안에 살아 있는 역사를 만나고, 뜻밖의 감동을 안고 돌아가시길 바랍니다.",
+    "welcomeSign": "TJKIM COLLECTION 대표 김태진"
+  },
+  "en": {
+    "welcomeTitle": "Hello, I’m TJ Kim.",
+    "welcomeRole": "One of Korea’s leading collectors of antiquarian books and maps",
+    "welcomeIntro": "I have travelled around the world in search of old materials that hold the stories of our history and the people who lived it.",
+    "welcomeStore": "Here in our Yeonhui-dong shop, old maps and books sit alongside photographs and prints. Take your time with each object, discover the history within it, and I hope you leave with a story that moves you.",
+    "welcomeSign": "TJ Kim, founder of TJKIM COLLECTION"
+  },
+  "de": {
+    "welcomeTitle": "Hallo, das ist Taejin Kim.",
+    "welcomeRole": "Einer der führenden Sammler alter Bücher und Karten in Korea.",
+    "welcomeIntro": "Ich habe nach alten Materialien aus der ganzen Welt gesucht, die die Geschichten unserer Geschichte und unserer Menschen erzählen.",
+    "welcomeStore": "Dieser Laden in Yeonhui-dong führt alte Karten, alte Bücher, Fotos und Drucke. Ich hoffe, dass Sie sich jedes Stück langsam ansehen, auf die lebendige Geschichte darin stoßen und mit einem unerwarteten Gefühl nach Hause gehen.",
+    "welcomeSign": "Taejin Kim, CEO von TJKIM COLLECTION"
+  },
+  "ja": {
+    "welcomeTitle": "こんにちは、キム・テジンです。",
+    "welcomeRole": "大韓民国を代表する古書・古地図コレクターの一人",
+    "welcomeIntro": "私は世界中から私たちの歴史と人々の物語を含む古い資料を見つけました。",
+    "welcomeStore": "ここヨンヒドン店には古地図と古書、写真と版画が一緒にあります。一点一点ゆっくり見て、その中に生きている歴史に会い、意外な感動を抱いて帰ってください。",
+    "welcomeSign": "TJKIM COLLECTION代表キム・テジン"
+  },
+  "zh-CN": {
+    "welcomeTitle": "大家好，我是金泰镇。",
+    "welcomeRole": "韩国领先的旧书和旧地图收藏家之一。",
+    "welcomeIntro": "我一直在寻找来自世界各地的旧材料，讲述我们的历史和人民的故事。",
+    "welcomeStore": "这家位于延熙洞的商店出售旧地图、旧书籍、照片和印刷品。希望你慢慢地看着每一件作品，邂逅其中活生生的历史，带着意想不到的情感离开。",
+    "welcomeSign": "Taejin Kim，TJKIM COLLECTION 首席执行官"
+  },
+  "vi": {
+    "welcomeTitle": "Xin chào, đây là Taejin Kim.",
+    "welcomeRole": "Một trong những nhà sưu tập sách cổ và bản đồ cũ hàng đầu Hàn Quốc.",
+    "welcomeIntro": "Tôi đã tìm kiếm những tài liệu cũ từ khắp nơi trên thế giới kể những câu chuyện về lịch sử và con người chúng ta.",
+    "welcomeStore": "Cửa hàng Yeonhui-dong này bán bản đồ cũ, sách cũ, ảnh và bản in. Tôi mong rằng bạn sẽ từ từ ngắm nhìn từng tác phẩm, bắt gặp lịch sử sống động bên trong nó và ra về với những cảm xúc bất ngờ.",
+    "welcomeSign": "Taejin Kim, Giám đốc điều hành của TJKIM COLLECTION"
+  },
+  "id": {
+    "welcomeTitle": "Halo, ini Taejin Kim.",
+    "welcomeRole": "Salah satu kolektor buku-buku tua dan peta-peta tua terkemuka di Korea.",
+    "welcomeIntro": "Saya telah mencari materi lama dari seluruh dunia yang menceritakan kisah sejarah dan masyarakat kita.",
+    "welcomeStore": "Toko Yeonhui-dong ini menjual peta tua, buku tua, foto, dan cetakan. Saya harap Anda perlahan-lahan melihat setiap bagiannya, menemukan sejarah hidup di dalamnya, dan pergi dengan emosi yang tidak terduga.",
+    "welcomeSign": "Taejin Kim, CEO TJKIM COLLECTION"
+  },
+  "th": {
+    "welcomeTitle": "สวัสดี นี่แทจิน คิม",
+    "welcomeRole": "หนึ่งในนักสะสมหนังสือเก่าและแผนที่เก่าชั้นนำของเกาหลี",
+    "welcomeIntro": "ฉันมองหาวัสดุเก่าๆ จากทั่วทุกมุมโลกที่บอกเล่าเรื่องราวประวัติศาสตร์และผู้คนของเรา",
+    "welcomeStore": "ร้านยอนฮุยดงแห่งนี้จำหน่ายแผนที่เก่า หนังสือเก่า ภาพถ่าย และภาพพิมพ์ ฉันหวังว่าคุณจะค่อยๆ ดูแต่ละชิ้น พบกับประวัติศาสตร์ที่มีชีวิตภายในนั้น และจากไปพร้อมกับอารมณ์ที่ไม่คาดคิด",
+    "welcomeSign": "แทจิน คิม ซีอีโอของ TJKIM COLLECTION"
+  },
+  "zh-TW": {
+    "welcomeTitle": "大家好，我是金泰鎮。",
+    "welcomeRole": "韓國領先的舊書和舊地圖收藏家之一。",
+    "welcomeIntro": "我一直在尋找來自世界各地的舊材料，講述我們的歷史和人民的故事。",
+    "welcomeStore": "這家位於延熙洞的商店出售舊地圖、舊書籍、照片和印刷品。希望你慢慢看著每一件作品，邂逅其中活生生的歷史，帶著意想不到的情感離開。",
+    "welcomeSign": "Taejin Kim，TJKIM COLLECTION 首席執行官"
+  },
+  "zh-HK": {
+    "welcomeTitle": "你好，呢個係金泰珍。",
+    "welcomeRole": "韓國領先嘅舊書同舊地圖收藏家之一。",
+    "welcomeIntro": "我一直搵緊嚟自世界各地嘅舊材料，嚟講我哋嘅歷史同人民嘅故事。",
+    "welcomeStore": "呢間延惠洞店有舊地圖、舊書、相片同印刷品。希望你會慢慢睇每一幅，遇到佢入面嘅活生生嘅歷史，然後帶住一種意想不到嘅感動離開。",
+    "welcomeSign": "金泰真， TJKIM 系列嘅行政總裁"
+  },
+  "hi": {
+    "welcomeTitle": "नमस्ते, मैं ताएजिन किम हूं।",
+    "welcomeRole": "पुरानी किताबों और पुराने नक्शों के कोरिया के अग्रणी संग्रहकर्ताओं में से एक।",
+    "welcomeIntro": "मैं दुनिया भर से पुरानी सामग्रियों की तलाश में हूं जो हमारे इतिहास और लोगों की कहानियां बताती हैं।",
+    "welcomeStore": "यह येओनहुई-डोंग स्टोर पुराने नक्शे, पुरानी किताबें, तस्वीरें और प्रिंट रखता है। मुझे आशा है कि आप धीरे-धीरे प्रत्येक टुकड़े को देखेंगे, उसके भीतर जीवित इतिहास का सामना करेंगे, और एक अप्रत्याशित भावना के साथ निकलेंगे।",
+    "welcomeSign": "ताइजिन किम, टीजेकेआईएम कलेक्शन के सीईओ"
+  },
+  "es": {
+    "welcomeTitle": "Hola, soy Taejin Kim.",
+    "welcomeRole": "Uno de los principales coleccionistas de libros y mapas antiguos de Corea.",
+    "welcomeIntro": "He estado buscando materiales antiguos de todo el mundo que cuenten historias de nuestra historia y nuestra gente.",
+    "welcomeStore": "Esta tienda de Yeonhui-dong vende mapas antiguos, libros antiguos, fotografías y grabados. Espero que mires lentamente cada pieza, encuentres la historia viva que contiene y te vayas con una emoción inesperada.",
+    "welcomeSign": "Taejin Kim, director ejecutivo de COLECCIÓN TJKIM"
+  },
+  "ru": {
+    "welcomeTitle": "Привет, это Тэджин Ким.",
+    "welcomeRole": "Один из ведущих коллекционеров старых книг и старых карт Кореи.",
+    "welcomeIntro": "Я искал старые материалы со всего мира, рассказывающие истории нашей истории и людей.",
+    "welcomeStore": "В этом магазине в Ёнхуэй-доне продаются старые карты, старые книги, фотографии и гравюры. Я надеюсь, что вы медленно рассмотрите каждое произведение, встретите в нем живую историю и уйдете с неожиданными эмоциями.",
+    "welcomeSign": "Тэджин Ким, генеральный директор TJKIM COLLECTION"
+  },
+  "fr": {
+    "welcomeTitle": "Bonjour, voici Taejin Kim.",
+    "welcomeRole": "L'un des principaux collectionneurs coréens de livres anciens et de cartes anciennes.",
+    "welcomeIntro": "Je suis à la recherche de matériaux anciens du monde entier qui racontent l'histoire de notre histoire et de nos peuples.",
+    "welcomeStore": "Ce magasin de Yeonhui-dong propose des cartes anciennes, des livres anciens, des photographies et des gravures. J'espère que vous regarderez lentement chaque pièce, rencontrerez l'histoire vivante qu'elle contient et repartirez avec une émotion inattendue.",
+    "welcomeSign": "Taejin Kim, PDG de TJKIM COLLECTION"
+  }
+})) Object.assign(window.TOUR_UI[lang], text);
+
+// Portrait alternative text
+for (const [lang, value] of Object.entries({ko:'김태진 대표의 모습',en:'Portrait of TJ Kim',ja:'キム・テジン代表の写真',de:'Porträt von TJ Kim',fr:'Portrait de TJ Kim',es:'Retrato de TJ Kim',ru:'Портрет Ти Джея Кима',hi:'टी जे किम का चित्र',th:'ภาพคุณทีเจ คิม',vi:'Chân dung ông TJ Kim',id:'Potret TJ Kim','zh-CN':'金泰镇代表的肖像','zh-TW':'金泰鎮代表的肖像','zh-HK':'金泰鎮代表的肖像'})) window.TOUR_UI[lang].welcomePhoto = value;

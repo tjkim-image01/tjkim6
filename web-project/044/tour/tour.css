@@ -194,3 +194,9 @@ body:has(dialog[open]) { overflow:hidden }
 .location-photo{position:relative;margin:0;overflow:hidden}.location-photo-pin{position:absolute;left:26%;top:20%;display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:50%;background:#713f34;color:white;font:600 12px var(--mono);box-shadow:0 2px 12px #28160940}
 
 .voice-credit {text-align:center;font-size:11px;letter-spacing:.03em;color:#c8c0b0;margin:4px 0}.voice-credit a {color:inherit;text-decoration:underline}
+
+/* 대표 인사: 실물 사진과 짧은 안내 */
+.owner-welcome {display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:0;max-width:600px;margin:30px auto 8px;text-align:left;background:#efe6d7;color:#302820;border:6px solid #e0d1bc;box-shadow:0 12px 32px #060b141a}
+.owner-portrait {min-height:100%;background:#cbb89e;overflow:hidden}.owner-portrait img {display:block;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:48% 24%}
+.owner-message {padding:clamp(19px,4.2vw,30px);font-size:14px;line-height:1.8}.owner-eyebrow {font:600 10px/1.5 var(--mono);letter-spacing:.13em;color:#95734d;margin-bottom:10px}.owner-message h2 {font:700 clamp(19px,4.3vw,25px)/1.4 var(--serif);letter-spacing:-.04em}.owner-role {font-size:12px;color:#8c604c;margin:7px 0 15px}.owner-message p+p {margin-top:10px}.owner-message .owner-sign {margin-top:16px;font-weight:700;font-size:12px;color:#77513d}
+@media(max-width:420px){.owner-welcome {margin:25px 16px 6px;grid-template-columns:105px minmax(0,1fr)}.owner-message {padding:18px 14px;font-size:13px}.owner-message h2{font-size:19px}.owner-role{font-size:11px}.owner-portrait img{object-position:46% 20%}}

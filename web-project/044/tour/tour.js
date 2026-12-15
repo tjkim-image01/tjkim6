@@ -236,6 +236,7 @@
     document.documentElement.lang = S.lang;
     S.locs.clear();
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('[data-t-alt]').forEach((el) => { el.alt = t(el.dataset.tAlt); });
     document.querySelectorAll('[data-close]').forEach((el) => el.setAttribute('aria-label', t('close')));
     $('barPad').setAttribute('aria-label', t('keypad'));
     $('barLang').setAttribute('aria-label', `${t('changeLang')} (${langInfo(S.lang).name})`);
