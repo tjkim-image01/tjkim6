@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tour.css?v=20261216-4">
+<link rel="stylesheet" href="tour.css?v=20261216-5">
 </head>
 <body>
 
@@ -191,6 +191,7 @@
     </div>
     <p class="pad-out" id="padOut" aria-live="polite"><span class="pad-ph" aria-hidden="true">0</span></p>
     <p class="pad-msg" id="padMsg" aria-live="polite" data-t="keypadHint">물건 옆에 적힌 번호입니다.</p>
+    <div id="padLocation" class="pad-location" hidden></div>
     <div class="pad-keys" id="padKeys">
       <button type="button" data-d="1">1</button>
       <button type="button" data-d="2">2</button>
@@ -207,6 +208,11 @@
       <button type="button" data-d="0">0</button>
       <button type="button" class="pad-go" id="padGo" data-t="go">확인</button>
     </div>
+    <section class="pad-map" aria-labelledby="padMapTitle">
+      <h3 id="padMapTitle">번호별 매장 구역</h3>
+      <p id="padMapNote">구역을 그림으로 묶은 안내입니다. 실제 평면도는 아닙니다.</p>
+      <div class="pad-map-grid" id="padMapGrid"></div>
+    </section>
   </dialog>
 
   <!-- 언어 고르기 (목록, 물건 화면에서) -->
@@ -231,7 +237,7 @@
 </div>
 
 <script src="ui.js?v=20261216-4"></script>
-<script src="tour.js?v=20261216-5"></script>
+<script src="tour.js?v=20261216-6"></script>
 <script src="../../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

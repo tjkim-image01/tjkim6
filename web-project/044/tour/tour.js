@@ -824,6 +824,43 @@
 
   const padMax = () => Math.max(1, ...S.items.map((it) => String(it.id).length));
   const padHit = () => (padVal ? S.items.find((it) => String(it.id) === padVal) || null : null);
+  const mapWords = {
+    ko:['번호별 매장 구역','구역을 그림으로 묶은 안내입니다. 실제 평면도는 아닙니다.'],
+    en:['Find a number by area','Illustrated groups, not a floor plan.'],
+    ja:['番号から店内の場所を探す','エリア別のイラスト案内です。実際の平面図ではありません。'],
+    de:['Nummern nach Bereich','Illustrative Bereiche, kein Grundriss.'],
+    fr:['Numéros par espace','Espaces illustrés, sans plan à l’échelle.'],
+    es:['Números por zona','Áreas ilustradas; no es un plano.'],
+    'zh-CN':['按区域查找编号','区域示意图，并非实际平面图。'],
+    'zh-TW':['按區域查找編號','區域示意圖，並非實際平面圖。'],
+    'zh-HK':['按區域查找編號','區域示意圖，並非實際平面圖。'],
+    vi:['Tìm số theo khu vực','Hình minh họa theo khu vực, không phải sơ đồ mặt bằng.'],
+    id:['Cari nomor menurut area','Ilustrasi area, bukan denah sebenarnya.'],
+    th:['ค้นหาหมายเลขตามพื้นที่','ภาพแสดงกลุ่มพื้นที่ ไม่ใช่แผนผังจริง'],
+    hi:['क्षेत्र के अनुसार नंबर खोजें','यह क्षेत्रों का चित्र है, वास्तविक नक्शा नहीं।'],
+    ru:['Номера по зонам','Схематичные группы, не план помещения.']
+  };
+  function renderPadMap(hit) {
+    const words = mapWords[S.lang] || mapWords.en;
+    $('padMapTitle').textContent = words[0];
+    $('padMapNote').textContent = words[1];
+    const groups = [];
+    for (const item of S.items) {
+      let group = groups.find(g => g.zone === item.zone);
+      if (!group) { group = { zone:item.zone, items:[] }; groups.push(group); }
+      group.items.push(item);
+    }
+    const areaIcon = zone => {
+      const drawing = /포스터/.test(zone) ? '<rect x="10" y="4" width="28" height="27" rx="1"/><circle cx="29" cy="11" r="3"/><path d="m13 26 7-8 5 5 4-4 6 7z"/>'
+        : /책장|서가|선반/.test(zone) ? '<path d="M7 31V5h34v26M7 17h34M7 31h34M12 7v9m4-9v9m5-9 2 9m5-9v9m5-9v9M12 20v10m5-10v10m5-10 2 10m5-10v10m5-10v10"/>'
+        : /탁자|진열대/.test(zone) ? '<path d="M5 17h38v4H5zM9 21v10m30-10v10M15 17V9h18v8M19 9V6h10v3"/>'
+        : /창가/.test(zone) ? '<path d="M8 31V5h32v26M8 18h32M24 5v26M5 31h38"/>'
+        : /방/.test(zone) ? '<path d="M7 31h34M12 31V6h24v25M27 18h1M16 10h16"/>'
+        : '<rect x="8" y="5" width="32" height="26" rx="2"/><path d="M8 18h32M19 5v26M29 5v26"/>';
+      return `<svg viewBox="0 0 48 36" aria-hidden="true">${drawing}</svg>`;
+    };
+    $('padMapGrid').innerHTML = groups.map(g => `<div class="pad-map-area${hit && hit.zone === g.zone ? ' is-current' : ''}">${areaIcon(g.zone)}<div><strong>${esc(loc(g.items[0]).zone)}</strong><div class="pad-map-numbers">${g.items.map(it => `<button type="button" data-map-number="${it.id}"${hit && it.id === hit.id ? ' aria-pressed="true"' : ''} aria-label="${esc(t('number'))} ${it.id}: ${esc(loc(it).title)}">${String(it.id).padStart(2,'0')}</button>`).join('')}</div></div></div>`).join('');
+  }
 
   function syncPad() {
     const out = $('padOut');
@@ -835,10 +872,14 @@
     if (hit) {
       const L = loc(hit);
       msg.innerHTML = `<span${langAttr(L)}>${esc(L.title)}</span>`;
+      $('padLocation').hidden = false;
+      $('padLocation').innerHTML = `<strong>${esc(L.zone)}</strong>${L.where ? `<span>${esc(L.where)}</span>` : ''}`;
     } else {
       msg.textContent = t(padNone ? 'keypadNone' : 'keypadHint');
+      $('padLocation').hidden = true;
     }
     $('padGo').classList.toggle('is-ready', !!hit);
+    renderPadMap(hit);
   }
   function padPress(d) {
     if (padNone) { padVal = ''; padNone = false; }
@@ -915,6 +956,14 @@
       if (b.dataset.d != null) padPress(b.dataset.d);
       else if (b.id === 'padDel') padDelete();
       else if (b.id === 'padGo') padGo();
+    });
+    $('padMapGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-map-number]');
+      if (!b) return;
+      padVal = b.dataset.mapNumber;
+      padNone = false;
+      syncPad();
+      $('padOut').scrollIntoView({block:'nearest', behavior:'smooth'});
     });
     $('padDlg').addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
