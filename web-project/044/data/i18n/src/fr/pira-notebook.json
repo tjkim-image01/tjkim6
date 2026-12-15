@@ -1,18 +1,18 @@
 {
   "title": "Les tracts transformés en cahiers constituent désormais une collection valant 1 million de won.",
   "label": "Brochure · Journées scolaires des parents",
-  "where": "Cette collection est d'abord vue à travers des photographies. Renseignez-vous sur le produit réel au magasin.",
+  "where": "Il s’agit d’une histoire de tract racontée à travers des photos.",
   "script": [
     "« Avez-vous acheté un dépliant et un cahier quand vous étiez jeune ? Demandez simplement à vos parents. Il y a des gens qui ont apporté au commissariat des tracts qu'ils avaient ramassés dans le passé et ont reçu un cahier. Il y a maintenant des collectionneurs qui trouvent et récupèrent ce papier.",
     "Tante Okja, qui est apparue dans la boutique de dépliants, dit également qu'elle a récupéré des dépliants à l'école primaire et les a remplacés par de nouveaux cahiers. À cette époque, les enfants auraient été plus satisfaits d’avoir un cahier qu’ils pouvaient utiliser immédiatement plutôt que de laisser un morceau de papier derrière eux.",
     "Parmi nos collections se trouve un dépliant dont le prix magasin enregistré est de 1 million de won. De rares tracts représentant le visage de Kim Il-sung pourraient attirer une attention particulière. Cependant, le simple fait qu’il ait un visage ne détermine pas son prix. Vous devez vérifier le type d'émission, la quantité restante et le statut.",
-    "Cherchez le visage de Kim Il-sung sur la deuxième photo à l'écran. Il n'a pas été confirmé que le dépliant sur la photo est un article dont le prix régulier est d'un million de won. Ce serait une bonne idée de se remémorer les dépliants que vos parents transformaient en cahiers et de parler de cette époque."
+    "Cherchez le visage de Kim Il-sung sur la deuxième photo à l'écran. Ce serait une bonne idée de se remémorer les dépliants que vos parents transformaient en cahiers et de parler de cette époque."
   ],
   "after": "\"Oh mon Dieu, je les ai tous transformés en cahiers. J'aurais dû mettre juste une page entre les cahiers !\"",
   "photos": [
     "\"Où est ton père?\" apparaît dans la première vidéo du dépliant du magasin.",
     "Caricature satirique représentant Kim Il-sung assis devant la table · Verso du dépliant"
   ],
-  "src": "2bba50b6db",
+  "src": "410c12776f",
   "translation": "machine-draft"
 }

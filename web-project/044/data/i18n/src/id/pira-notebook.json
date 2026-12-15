@@ -1,18 +1,18 @@
 {
   "title": "Selebaran yang diubah menjadi buku catatan kini menjadi koleksi senilai 1 juta won.",
   "label": "Toko selebaran · Hari-hari sekolah orang tua",
-  "where": "Koleksi ini pertama kali dilihat melalui foto. Tanyakan tentang produk sebenarnya di toko.",
+  "where": "Ini adalah kisah selebaran yang diceritakan melalui foto.",
   "script": [
     "“Apakah kamu mengambil brosur dan mendapatkan buku catatan ketika kamu masih muda?” Tanyakan saja pada orang tuamu. Ada orang yang membawa brosur yang mereka ambil sebelumnya ke kantor polisi dan menerima buku catatan. Kini ada kolektor yang menemukan dan mengoleksi kertas itu.",
     "Bibi Okja, yang muncul di toko brosur, juga mengatakan bahwa dia mengambil brosur dari sekolah dasar dan menggantinya dengan buku catatan baru. Pada saat itu, anak-anak akan lebih senang dengan buku catatan yang bisa langsung digunakan daripada meninggalkan secarik kertas.",
     "Di antara koleksi kami adalah selebaran dengan harga toko tercatat 1 juta won. Selebaran langka dengan wajah Kim Il-sung mungkin menarik perhatian khusus. Namun, fakta bahwa ia memiliki wajah tidak menentukan harganya. Anda perlu memeriksa jenis penerbitan, jumlah sisa, dan status.",
-    "Cari wajah Kim Il-sung di foto kedua di layar. Belum bisa dipastikan brosur di foto tersebut merupakan barang dengan harga reguler 1 juta won. Ada baiknya Anda mengingat kembali selebaran yang digunakan orang tua Anda untuk dijadikan buku catatan dan membicarakan masa-masa itu."
+    "Cari wajah Kim Il-sung di foto kedua di layar. Ada baiknya Anda mengingat kembali selebaran yang digunakan orang tua Anda untuk dijadikan buku catatan dan membicarakan masa-masa itu."
   ],
   "after": "Ya ampun, aku mengubah semuanya menjadi buku catatan.Seharusnya aku meletakkan satu halaman saja di antara buku catatan itu!",
   "photos": [
     "“Di mana ayahmu?” muncul di video pertama toko brosur.",
     "Kartun satir yang menggambarkan Kim Il-sung duduk di depan meja · Belakang selebaran"
   ],
-  "src": "2bba50b6db",
+  "src": "410c12776f",
   "translation": "machine-draft"
 }

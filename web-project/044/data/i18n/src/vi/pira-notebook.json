@@ -1,18 +1,18 @@
 {
   "title": "Những tờ rơi được biến thành sổ tay giờ đây đã trở thành bộ sưu tập trị giá 1 triệu won.",
   "label": "Cửa hàng tờ rơi · Ngày đến trường của phụ huynh",
-  "where": "Bộ sưu tập này lần đầu tiên được nhìn thấy qua các bức ảnh. Hỏi về sản phẩm thực tế tại cửa hàng.",
+  "where": "Đây là một câu chuyện tờ rơi được kể qua hình ảnh.",
   "script": [
     "“Khi còn trẻ, bạn có nhặt một tờ rơi và một cuốn sổ không?” Chỉ cần hỏi bố mẹ bạn. Có người đã mang những tờ rơi nhặt được trước đây đến đồn công an và nhận được một cuốn sổ. Bây giờ có những nhà sưu tập tìm và thu thập được tờ giấy đó.",
     "Dì Okja, người xuất hiện trong cửa hàng bán tờ rơi, cũng nói rằng bà đã nhặt những tờ rơi từ thời tiểu học và thay chúng bằng những cuốn tập mới. Khi đó, trẻ em sẽ hài lòng hơn với một cuốn sổ có thể sử dụng ngay thay vì để lại một mảnh giấy.",
     "Trong số các bộ sưu tập của chúng tôi có một tờ rơi có giá bán tại cửa hàng là 1 triệu won. Những tờ rơi hiếm hoi in hình Kim Il-sung có thể thu hút sự chú ý đặc biệt. Tuy nhiên, việc nó có khuôn mặt không quyết định được giá của nó. Bạn cần kiểm tra loại phát hành, số lượng còn lại và trạng thái.",
-    "Hãy tìm khuôn mặt của Kim Il-sung trong bức ảnh thứ hai trên màn hình. Hiện chưa xác nhận tờ rơi trong ảnh là mặt hàng có giá thông thường 1 triệu won. Sẽ là một ý kiến ​​hay nếu bạn hồi tưởng lại những tờ rơi mà cha mẹ bạn từng ghi thành sổ tay và kể về những ngày đó."
+    "Hãy tìm khuôn mặt của Kim Il-sung trong bức ảnh thứ hai trên màn hình. Sẽ là một ý kiến ​​hay nếu bạn hồi tưởng lại những tờ rơi mà cha mẹ bạn từng ghi thành sổ tay và kể về những ngày đó."
   ],
   "after": "\"Ôi chao, tôi đã đổi hết thành sổ ghi chép. Lẽ ra tôi chỉ nên đặt một trang giữa các cuốn sổ!\"",
   "photos": [
     "\"Cha của bạn ở đâu?\" xuất hiện trong video đầu tiên của cửa hàng tờ rơi.",
     "Phim hoạt hình châm biếm miêu tả Kim Il-sung ngồi trước bàn · Mặt sau tờ rơi"
   ],
-  "src": "2bba50b6db",
+  "src": "410c12776f",
   "translation": "machine-draft"
 }

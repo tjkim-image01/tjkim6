@@ -5,12 +5,19 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
+import crypto from 'node:crypto'
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // yaml 은 025 강의 사이트가 쓰는 것을 빌려 쓴다 (새로 설치하지 않는다)
 const YAML = createRequire(path.resolve(SITE, '../025/source/package.json'))('yaml')
 export const LANGS = ['ko', 'en', 'zh-CN', 'zh-TW', 'zh-HK', 'vi', 'fr', 'de', 'id', 'ja', 'th', 'hi', 'es', 'ru']
 const MATCH = ['확실', '유력', '추정', '엑셀에 없음']
+const readJSON = (file, fallback={}) => { try {return JSON.parse(fs.readFileSync(file, 'utf8'))} catch {return fallback} }
+const sha256 = text => crypto.createHash('sha256').update(text).digest('hex')
+const sha1short = text => crypto.createHash('sha1').update(text).digest('hex').slice(0,10)
+const practiceKo = readJSON(path.join(SITE, 'data/typecast-practice.json'))
+const practiceEn = readJSON(path.join(SITE, 'data/typecast-en-practice.json'))
+const packEn = readJSON(path.join(SITE, 'data/i18n/en.json'))
 const CPS = 5.6 // 한국어 기계 음성이 1초에 읽는 글자 수 (빈칸 포함). 음성이 없을 때 길이를 어림한다
 
 const errors = []
@@ -51,7 +58,20 @@ for (const f of files) {
   const audio = {}
   for (const lang of LANGS) {
     const rel = `media/audio/${lang}/${head.key}.mp3`
-    if (fs.existsSync(path.join(SITE, rel))) audio[lang] = { file: rel, seconds: seconds(path.join(SITE, rel)) }
+    if (!fs.existsSync(path.join(SITE, rel))) continue
+    const bodyAfter = (sec['듣고 나서'] ?? '').replace(/\s*\n\s*/g, ' ')
+    if (lang === 'ko' && practiceKo[head.key] && practiceKo[head.key].text_sha256 !== sha256([head.title,...script].join('\n\n'))) continue
+    if (lang !== 'ko') {
+      const practice = lang === 'en' ? practiceEn : readJSON(path.join(SITE,`data/typecast-${lang}-practice.json`))
+      if (practice[head.key]) {
+        const pack = lang === 'en' ? packEn : readJSON(path.join(SITE,`data/i18n/${lang}.json`))
+        const tr = pack.items?.[head.key]
+        const src = readJSON(path.join(SITE,`data/i18n/src/${lang}`,`${head.key}.json`))
+        const mark = sha1short([head.title,head.label ?? '',head.where ?? '',...script,bodyAfter].join('\n'))
+        if (!tr || src.src !== mark || practice[head.key].text_sha256 !== sha256([tr.title,...tr.script].join('\n\n'))) continue
+      }
+    }
+    audio[lang] = { file: rel, seconds: seconds(path.join(SITE, rel)) }
   }
   items.push({
     id: head.id, key: head.key, title: head.title, label: head.label ?? '', zone: head.zone, where: head.where ?? '',

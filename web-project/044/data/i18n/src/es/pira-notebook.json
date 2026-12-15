@@ -1,18 +1,18 @@
 {
   "title": "Los folletos que se convirtieron en cuadernos ahora son una colección valorada en 1 millón de wones.",
   "label": "Tienda de folletos · Días escolares para padres",
-  "where": "Esta colección se ve por primera vez a través de fotografías. Pregunta sobre el producto real en la tienda.",
+  "where": "Esta es la historia de un folleto contada a través de fotografías.",
   "script": [
     "“¿Recogiste un folleto y un cuaderno cuando eras joven?” Pregúntale a tus padres. Hay personas que llevaron panfletos que habían recogido en el pasado a la comisaría y recibieron una libreta. Ahora hay coleccionistas que encuentran y coleccionan ese papel.",
     "La tía Okja, que apareció en la tienda de folletos, también dice que recogió folletos de la escuela primaria y los reemplazó con cuadernos nuevos. En aquella época, los niños habrían estado más contentos con un cuaderno que pudieran utilizar de inmediato en lugar de dejar un trozo de papel.",
     "Entre nuestras colecciones hay un folleto con un precio de tienda registrado de 1 millón de wones. Los raros folletos con la cara de Kim Il-sung pueden atraer especial atención. Sin embargo, el mero hecho de que tenga cara no determina su precio. Debe verificar el tipo de emisión, la cantidad restante y el estado.",
-    "Busque el rostro de Kim Il-sung en la segunda foto de la pantalla. No se ha confirmado que el folleto de la foto sea un artículo con un precio normal de 1 millón de wones. Sería buena idea recordar los folletos que tus padres solían convertir en cuadernos y hablar de aquellos días."
+    "Busque el rostro de Kim Il-sung en la segunda foto de la pantalla. Sería buena idea recordar los folletos que tus padres solían convertir en cuadernos y hablar de aquellos días."
   ],
   "after": "\"Oh, los cambié todos en cuadernos. ¡Debería haber puesto solo una página entre los cuadernos!\"",
   "photos": [
     "“¿Dónde está tu padre?” Aparece en el primer vídeo de la tienda de folletos.",
     "Caricatura satírica que representa a Kim Il-sung sentado frente a la mesa · Reverso del folleto"
   ],
-  "src": "2bba50b6db",
+  "src": "410c12776f",
   "translation": "machine-draft"
 }

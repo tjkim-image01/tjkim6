@@ -7,7 +7,7 @@
     "Lorsque vous insérez une carte dans le stéréoscope, celui-ci montre une carte à vos yeux gauche et droit. Lorsque les deux photos sont combinées, une profondeur est créée dans le paysage sur une feuille de papier plate. Vous pouvez profiter d’un effet tridimensionnel même sur des photos vieilles de plus de 100 ans.",
     "La photographie stéréoscopique est populaire depuis le 19ème siècle comme moyen de profiter des voyages et des paysages à la maison. Même si vous n'allez pas loin, vous pouvez regarder à travers l'objectif et voir les rues d'une autre ville.",
     "La Bibliothèque du Congrès enregistre une photo portant ce titre comme ayant été publiée en 1904. Il s'agit d'une vue prise de Séoul depuis Namdaemun. Prenez votre temps et regardez entre les charrettes et les toits de tuiles de la rue.",
-    "Si vous souhaitez le visionner au stéréoscope en magasin, veuillez nous en informer. Nous vérifions si les cartes exposées sont des tirages anciens ou si elles ont été réimprimées ultérieurement."
+    "Profitez du vieux paysage de Séoul à travers un stéréoscope au magasin. Alors que la profondeur se crée entre la charrette et le toit de tuiles, une rue d'il y a plus de cent ans se déroule sous vos yeux."
   ],
   "after": "Maintenant, choisissez une photo que vous aimez sur l’étagère d’affichage. Souhaitez-vous le voir ensemble au stéréoscope au magasin ?",
   "photos": [
@@ -15,6 +15,6 @@
     "APKC260401217 · Photo stéréoscopique de Séoul vers le nord-est depuis Namdaemun",
     "Vidéo du magasin 02:44 · Tableau noir sur la table de la fenêtre, à droite de l'étagère en bois sombre · Rangée 2 de droite"
   ],
-  "src": "cca32aed08",
+  "src": "28a8dbdaed",
   "translation": "machine-draft"
 }

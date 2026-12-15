@@ -1,19 +1,19 @@
 {
   "title": "295/300 in the Seoul Olympics print, what this number means",
   "label": "Comparative Collections · Ivan’s 1988 Seoul Olympic Lithograph",
-  "where": "This collection is first seen through photographs. Ask about the actual product at the store.",
+  "where": "This is a store collection that can be seen in photos.",
   "script": [
     "Look at ‘295/300’ written at the bottom right of this engraving. This means that among the 300 limited editions created by artist Ivan, the number attached to this work is number 295. You can see it first in photos at the store.",
     "The title is ‘Let’s turn the Demilitarized Zone into an ethnic park.’ This work was produced to commemorate the 1988 Seoul Olympics. From a distance, two black lines intersect like a big X.",
     "Follow the line upward and you will see a red flame. The two lines are a torch, and the artist expressed the handle in the shape of a human thigh bone. It contains the scars left by the Korean War within the splendid symbol of the Olympics.",
     "The small text between the torches contains the armistice agreement and the author's family genealogy. For the author, who suffered from guilt by association after his father went to North Korea, division was also part of his family's history.",
-    "Look again at the signature and number in the right margin. The recorded store price for this collection is 2.7 million won. Please check with the store for prices and locations where you can see the actual product."
+    "Look again at the signature and number in the right margin. The store price for this collection is 2.7 million won. Among the works limited to 300 pieces of the same painting, the number 295 is contained in the number."
   ],
   "after": "If the park Ivan dreamed of really opens, who would you want to walk along that path with?",
   "photos": [
     "Ivan, 〈Let’s make the Demilitarized Zone into an ethnic park〉, 1988",
     "TJKIM collection · Pencil signature at the tip of the black torch and 295/300"
   ],
-  "src": "e9dfe597a5",
+  "src": "8fea17e868",
   "translation": "machine-draft"
 }
