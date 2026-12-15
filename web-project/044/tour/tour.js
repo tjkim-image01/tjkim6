@@ -1,5 +1,5 @@
 /* 044 · 모바일 오디오 가이드
-   화면: #/ (시작), #/list (목록), #/item/<key> (물건)
+   화면: #/ (시작), #/list (목록), #/map (배치도), #/item/<key> (물건)
    자료: ../data/items.json, 가이드(/__tour/guides 또는 ../data/guides.json), 번역(../data/i18n/<언어>.json)
    소리: <audio> 하나. 물건이 바뀌면 src 만 바꾼다. 저절로 틀거나 다음 편으로 넘어가지 않는다. */
 (() => {
@@ -158,6 +158,11 @@
         break;
       }
     }
+    if (displayZones[it.id]) {
+      // 일부 설명은 옛 구역 이름으로 시작한다. 물건 제목은 그대로 보인다.
+      if (out.label.startsWith(out.zone + ' · ')) out.label = out.label.slice(out.zone.length + 3);
+      out.zone = zoneName(zoneOf(it));
+    }
     S.locs.set(it.key, out);
     return out;
   }
@@ -175,6 +180,7 @@
     const i = S.items.indexOf(it);
     return i < 0 ? null : S.items[i + dir] || null;
   };
+  const listHref = () => S.listMode === 'location' ? '#/map' : '#/list';
   const itemHref = (it) => '#/item/' + encodeURIComponent(it.key);
 
   async function load() {
@@ -278,6 +284,7 @@
 
   function parseHash() {
     const h = location.hash.replace(/^#\/?/, '').replace(/[?#].*$/, '');
+    if (h === 'map') return { v: 'list', map: true };
     if (h === 'list') return { v: 'list' };
     if (h.startsWith('item/')) {
       let key = h.slice(5);
@@ -292,6 +299,11 @@
     const r = parseHash();
     if (S.view === 'list') S.listScroll = window.scrollY;
     for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    const openMap = r.map && (S.view !== 'item' || S.listMode !== 'location');
+    if (r.v === 'list') {
+      S.listMode = r.map ? 'location' : 'gallery';
+      if (openMap || !r.map) S.listZone = '';
+    }
     S.view = r.v;
     S.item = r.v === 'item' ? (S.byKey.get(r.key) || S.allByKey.get(r.key) || null) : null;
     S.itemKey = r.v === 'item' ? r.key : '';
@@ -304,6 +316,7 @@
       el.classList.add('view-in');
     }
     window.scrollTo(0, r.v === 'list' ? S.listScroll : 0);
+    if (openMap) $('listBody').scrollIntoView();
     if (!S.first) {
       const h = { start: $('startH'), list: $('listH'), item: $('itemH') }[r.v];
       if (h) h.focus({ preventScroll: true });
@@ -321,7 +334,7 @@
     $('bar').hidden = v === 'start';
     $('barPad').hidden = v !== 'item';
     document.body.dataset.screen = v;
-    $('barBack').href = v === 'item' ? '#/list' : '#/';
+    $('barBack').href = v === 'item' ? listHref() : '#/';
     $('barBackText').textContent = v === 'item' ? t('list') : t('toStart');
 
     if (v === 'start') renderStart();
@@ -375,12 +388,6 @@
     document.title = `${t('listTitle')} · ${t('docTitle')}`;
     const cache = [S.lang,S.listMode,S.listZone].join('|');
     if (S.listMade !== cache) {
-      const groups = [];
-      for (const it of S.items) {
-        let g = groups.find(x => x.zone === it.zone);
-        if (!g) {g = {zone:it.zone, items:[]}; groups.push(g);}
-        g.items.push(it);
-      }
       const gallery = S.listMode === 'gallery';
       const controls = `<div class="browse-controls" role="group" aria-label="${esc(bw(3))}"><button type="button" data-mode="gallery" aria-pressed="${gallery}">${esc(bw(0))}</button><button type="button" data-mode="location" aria-pressed="${!gallery}">${esc(bw(1))}</button></div>`;
       let content;
@@ -388,8 +395,20 @@
         content = `<div class="gallery-intro"><p>THE COLLECTION <span>·</span> 01 — ${String(S.items.length).padStart(2,'0')}</p><h2>${esc(bw(0))}</h2></div><ul class="gallery-grid">${S.items.map(galleryHtml).join('')}</ul>`;
       } else {
         const selected = S.listZone;
-        const areas = `<div class="location-intro"><div><span class="location-kicker">TJKIM COLLECTION · IN THE SHOP</span><h2>${esc(bw(2))}</h2><p>${esc(bw(4))}</p></div><img src="../media/guide-illustration.svg" alt="" aria-hidden="true"></div><div class="zone-picker"><button type="button" data-zone="" aria-pressed="${!selected}">${esc(bw(5))}</button>${groups.map(g=>`<button type="button" data-zone="${esc(g.zone)}" aria-pressed="${selected===g.zone}">${esc(loc(g.items[0]).zone)} <small>${g.items.length}</small></button>`).join('')}</div>`;
-        content = areas + groups.filter(g=>!selected||selected===g.zone).map((g,gi)=>`<section class="zone" aria-labelledby="zone${gi}"><h2 class="zone-h" id="zone${gi}"${langAttr(loc(g.items[0]))}>${esc(loc(g.items[0]).zone)}</h2><ul class="gallery-grid">${g.items.map(galleryHtml).join('')}</ul></section>`).join('');
+        const groups = shopAreas();
+        const words = mapText();
+        content = `<section class="shop-map" aria-labelledby="shopMapTitle">
+          <div class="plan-head"><h2 id="shopMapTitle">${esc(words[0])}</h2>
+            <button type="button" data-zone="" aria-pressed="${!selected}">${esc(bw(5))}</button>
+          </div>
+          <p>${esc(words[3])} ${esc(words[4])}</p>
+          ${floorPlan(groups)}
+        </section>`;
+        content += groups.filter(g => g.items.length && (!selected || selected === g.zone)).map((g, gi) =>
+          `<section class="zone" aria-labelledby="zone${gi}">
+            <h2 class="zone-h" id="zone${gi}">${esc(zoneName(g.zone))}</h2>
+            <ul class="gallery-grid">${g.items.map(galleryHtml).join('')}</ul>
+          </section>`).join('');
       }
       $('listBody').innerHTML = controls + content;
       S.listMade = cache;
@@ -449,7 +468,7 @@
       box.innerHTML = `
         <div class="item-body item-none">
           <h1 class="item-title" id="itemH" tabindex="-1">${esc(t('notFound'))}</h1>
-          <p><a class="btn-line on-paper" href="#/list">${esc(t('list'))}</a></p>
+          <p><a class="btn-line on-paper" href="${listHref()}">${esc(t('list'))}</a></p>
         </div>`;
       return;
     }
@@ -511,7 +530,7 @@
         <nav class="item-nav" aria-label="${esc(t('prev'))} · ${esc(t('next'))}">
           ${navCard(next, 'next')}
           ${navCard(prev, 'prev')}
-          <a class="nav-list" href="#/list">${esc(t('list'))}</a>
+          <a class="nav-list" href="${listHref()}">${esc(t('list'))}</a>
         </nav>
       </div>`;
 
@@ -724,7 +743,7 @@
         $('dockNextT').textContent = L.title;
         if (L.lang !== S.lang) $('dockNextT').lang = L.lang; else $('dockNextT').removeAttribute('lang');
       } else {
-        nextBtn.href = '#/list';
+        nextBtn.href = listHref();
         $('dockNextK').textContent = t('list');
         $('dockNextN').textContent = '';
         $('dockNextT').textContent = '';
@@ -822,44 +841,86 @@
 
   /* ── 번호판 ─────────────────────────────────────── */
 
-  const padMax = () => Math.max(1, ...S.items.map((it) => String(it.id).length));
-  const padHit = () => (padVal ? S.items.find((it) => String(it.id) === padVal) || null : null);
-  const mapWords = {
-    ko:['번호별 매장 구역','구역을 그림으로 묶은 안내입니다. 실제 평면도는 아닙니다.'],
-    en:['Find a number by area','Illustrated groups, not a floor plan.'],
-    ja:['番号から店内の場所を探す','エリア別のイラスト案内です。実際の平面図ではありません。'],
-    de:['Nummern nach Bereich','Illustrative Bereiche, kein Grundriss.'],
-    fr:['Numéros par espace','Espaces illustrés, sans plan à l’échelle.'],
-    es:['Números por zona','Áreas ilustradas; no es un plano.'],
-    'zh-CN':['按区域查找编号','区域示意图，并非实际平面图。'],
-    'zh-TW':['按區域查找編號','區域示意圖，並非實際平面圖。'],
-    'zh-HK':['按區域查找編號','區域示意圖，並非實際平面圖。'],
-    vi:['Tìm số theo khu vực','Hình minh họa theo khu vực, không phải sơ đồ mặt bằng.'],
-    id:['Cari nomor menurut area','Ilustrasi area, bukan denah sebenarnya.'],
-    th:['ค้นหาหมายเลขตามพื้นที่','ภาพแสดงกลุ่มพื้นที่ ไม่ใช่แผนผังจริง'],
-    hi:['क्षेत्र के अनुसार नंबर खोजें','यह क्षेत्रों का चित्र है, वास्तविक नक्शा नहीं।'],
-    ru:['Номера по зонам','Схематичные группы, не план помещения.']
+  const padMax = () => Math.max(2, ...S.items.map((it) => String(it.id).length));
+  const padHit = () => (padVal ? S.items.find((it) => String(it.id) === String(Number(padVal))) || null : null);
+  // 입구에서 안쪽을 바라본 약도. 구역 자리는 코스 구성이나 언어가 달라져도 유지한다.
+  const floorZones = {
+    '입구 포스터 벽': 'posters', '입구 진열대': 'stand',
+    '창가의 인쇄 도구': 'press', '창가 포스터와 지폐': 'window',
+    '팝아트 선반': 'pop', '고서 책장': 'books', '한국 코너': 'korea',
+    '아트북 서가': 'art', '가운데 탁자와 벽': 'wall', '안쪽 방': 'room',
   };
-  function renderPadMap(hit) {
-    const words = mapWords[S.lang] || mapWords.en;
-    $('padMapTitle').textContent = words[0];
-    $('padMapNote').textContent = words[1];
-    const groups = [];
-    for (const item of S.items) {
-      let group = groups.find(g => g.zone === item.zone);
-      if (!group) { group = { zone:item.zone, items:[] }; groups.push(group); }
-      group.items.push(item);
+  // 해설 순서상 묶음과 실물 자리가 다르면 작품별 위치 설명(where)을 따른다.
+  const displayZones = {
+    5: 'photos', 28: 'photos',
+    15: '고서 책장', 16: '가운데 탁자와 벽', 53: '안쪽 방',
+  };
+  const mapWords = {
+    ko: ['매장 배치도', '입구', '사진으로 보기', '입구에서 안쪽을 바라본 약도입니다.', '구역을 누르면 그곳의 작품만 볼 수 있어요.', '번호를 누르면 작품 위치가 표시됩니다.', '안쪽 벽'],
+    en: ['Shop map', 'Entrance', 'Photos only', 'Approximate layout as you enter.', 'Select an area to see its objects.', 'Tap a number for its location.', 'Inner wall'],
+    ja: ['店内マップ', '入口', '写真のみ', '入口から見たおおよその配置です。', 'エリアを選ぶと展示品が見られます。', '番号を押すと展示場所が表示されます。', '奥の壁'],
+    de: ['Lageplan', 'Eingang', 'Nur Fotos', 'Schematischer Plan vom Eingang aus.', 'Bereich wählen, um die Exponate zu sehen.', 'Nummer für den Standort antippen.', 'Innenwand'],
+    fr: ['Plan de la boutique', 'Entrée', 'En photo', 'Plan simplifié vu de l’entrée.', 'Choisissez un espace pour voir ses objets.', 'Touchez un numéro pour situer l’objet.', 'Mur intérieur'],
+    es: ['Plano de la tienda', 'Entrada', 'Solo fotos', 'Plano aproximado desde la entrada.', 'Elige una zona para ver sus objetos.', 'Pulsa un número para ver la ubicación.', 'Pared interior'],
+    'zh-CN': ['店内示意图', '入口', '仅照片', '从入口向内看的大致布局。', '点击区域查看展品。', '点击编号查看具体位置。', '内侧墙'],
+    'zh-TW': ['店內示意圖', '入口', '僅照片', '從入口往內看的大致配置。', '點選區域查看展品。', '點選編號查看具體位置。', '內側牆'],
+    'zh-HK': ['店內示意圖', '入口', '僅相片', '從入口往內看的大致佈局。', '點選區域查看展品。', '點選編號查看具體位置。', '內牆'],
+    vi: ['Sơ đồ cửa hàng', 'Lối vào', 'Chỉ có ảnh', 'Sơ đồ gần đúng nhìn từ lối vào.', 'Chọn khu vực để xem hiện vật.', 'Nhấn số để xem vị trí.', 'Tường phía trong'],
+    id: ['Denah toko', 'Pintu masuk', 'Foto saja', 'Perkiraan tata letak dari pintu masuk.', 'Pilih area untuk melihat koleksi.', 'Ketuk nomor untuk melihat lokasi.', 'Dinding dalam'],
+    th: ['แผนผังร้าน', 'ทางเข้า', 'ภาพถ่ายเท่านั้น', 'แผนผังโดยประมาณเมื่อมองจากทางเข้า', 'แตะพื้นที่เพื่อดูสิ่งจัดแสดง', 'แตะหมายเลขเพื่อดูตำแหน่ง', 'ผนังด้านใน'],
+    hi: ['दुकान का नक्शा', 'प्रवेश', 'केवल तस्वीरें', 'प्रवेश से दिखने वाला अनुमानित नक्शा।', 'वस्तुएँ देखने के लिए क्षेत्र चुनें।', 'स्थान देखने के लिए नंबर दबाएँ।', 'भीतरी दीवार'],
+    ru: ['Схема магазина', 'Вход', 'Только фото', 'Примерная схема со стороны входа.', 'Выберите зону, чтобы увидеть экспонаты.', 'Нажмите номер, чтобы узнать расположение.', 'Внутренняя стена'],
+  };
+  const mapText = () => mapWords[S.lang] || mapWords.en;
+  const zoneOf = it => displayZones[it.id] || it.zone;
+  function zoneName(zone) {
+    if (zone === 'photos') return mapText()[2];
+    if (zone === '가운데 탁자와 벽') return mapText()[6];
+    return S.packs[S.lang]?.zones?.[zone] || (S.lang === 'ko' ? zone : S.packs.en?.zones?.[zone] || zone);
+  }
+  function shopAreas() {
+    const groups = new Map(Object.keys(floorZones).map(zone => [zone, []]));
+    for (const it of S.items) {
+      const zone = zoneOf(it);
+      if (!groups.has(zone)) groups.set(zone, []);
+      groups.get(zone).push(it);
     }
-    const areaIcon = zone => {
-      const drawing = /포스터/.test(zone) ? '<rect x="10" y="4" width="28" height="27" rx="1"/><circle cx="29" cy="11" r="3"/><path d="m13 26 7-8 5 5 4-4 6 7z"/>'
-        : /책장|서가|선반/.test(zone) ? '<path d="M7 31V5h34v26M7 17h34M7 31h34M12 7v9m4-9v9m5-9 2 9m5-9v9m5-9v9M12 20v10m5-10v10m5-10 2 10m5-10v10m5-10v10"/>'
-        : /탁자|진열대/.test(zone) ? '<path d="M5 17h38v4H5zM9 21v10m30-10v10M15 17V9h18v8M19 9V6h10v3"/>'
-        : /창가/.test(zone) ? '<path d="M8 31V5h32v26M8 18h32M24 5v26M5 31h38"/>'
-        : /방/.test(zone) ? '<path d="M7 31h34M12 31V6h24v25M27 18h1M16 10h16"/>'
-        : '<rect x="8" y="5" width="32" height="26" rx="2"/><path d="M8 18h32M19 5v26M29 5v26"/>';
-      return `<svg viewBox="0 0 48 36" aria-hidden="true">${drawing}</svg>`;
+    return Array.from(groups, ([zone, items]) => ({zone, items}));
+  }
+
+  function floorPlan(groups, keypad = false) {
+    const area = ({zone, items}) => {
+      const pos = floorZones[zone];
+      const name = esc(zoneName(zone));
+      const numbers = items.map(it => {
+        const num = String(it.id).padStart(2, '0');
+        if (!keypad) return `<span>${num}</span>`;
+        return `<button type="button" data-map-number="${it.id}" aria-pressed="false"
+          aria-label="${esc(t('number'))} ${it.id} · ${esc(loc(it).title)}">${num}</button>`;
+      }).join('');
+      const columns = Math.min(items.length, ({books:4, korea:3, room:3, window:3, posters:4})[pos] || 2);
+      const content = `<strong>${name}</strong><span class="plan-numbers"${columns ? ` style="--columns:${columns}"` : ''}>${numbers}</span>`;
+      const attrs = `class="plan-area${items.length ? '' : ' is-empty'}" data-place="${pos || 'extra'}"`;
+      if (keypad || !items.length) return `<div ${attrs} role="group" aria-label="${name}">${content}</div>`;
+      return `<button type="button" ${attrs} data-zone="${esc(zone)}" aria-pressed="${S.listZone === zone}">${content}</button>`;
     };
-    $('padMapGrid').innerHTML = groups.map(g => `<div class="pad-map-area${hit && hit.zone === g.zone ? ' is-current' : ''}">${areaIcon(g.zone)}<div><strong>${esc(loc(g.items[0]).zone)}</strong><div class="pad-map-numbers">${g.items.map(it => `<button type="button" data-map-number="${it.id}"${hit && it.id === hit.id ? ' aria-pressed="true"' : ''} aria-label="${esc(t('number'))} ${it.id}: ${esc(loc(it).title)}">${String(it.id).padStart(2,'0')}</button>`).join('')}</div></div></div>`).join('');
+    return `<div class="plan">
+      <div class="plan-floor">
+        ${groups.filter(g => floorZones[g.zone]).map(area).join('')}
+        <div class="plan-door">
+          <svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 26V3M3 12l9-9 9 9"/></svg>
+          ${esc(mapText()[1])}
+        </div>
+      </div>
+      ${groups.filter(g => !floorZones[g.zone] && g.items.length).map(area).join('')}
+    </div>`;
+  }
+
+  function renderPadMap() {
+    const words = mapText();
+    $('padMapTitle').textContent = words[0];
+    $('padMapNote').textContent = words[3] + ' ' + words[5];
+    $('padMapGrid').innerHTML = floorPlan(shopAreas(), true);
   }
 
   function syncPad() {
@@ -879,7 +940,10 @@
       $('padLocation').hidden = true;
     }
     $('padGo').classList.toggle('is-ready', !!hit);
-    renderPadMap(hit);
+    for (const b of $('padMapGrid').querySelectorAll('[data-map-number]')) {
+      const active = !!hit && b.dataset.mapNumber === String(hit.id);
+      b.setAttribute('aria-pressed', String(active));
+    }
   }
   function padPress(d) {
     if (padNone) { padVal = ''; padNone = false; }
@@ -902,8 +966,10 @@
   function openPad() {
     padVal = '';
     padNone = false;
+    renderPadMap();
     syncPad();
     $('padDlg').showModal();
+    $('padDlg').scrollTop = 0;
   }
 
   /* ── 손이 닿는 것들 ─────────────────────────────── */
@@ -914,8 +980,20 @@
     $('listBody').addEventListener('click', (event) => {
       const mode=event.target.closest('[data-mode]');
       const zone=event.target.closest('[data-zone]');
-      if (mode) { S.listMode=mode.dataset.mode; S.listZone=''; renderList(); }
-      if (zone) { S.listZone=zone.dataset.zone; renderList(); }
+      if (mode) {
+        S.listMode = mode.dataset.mode;
+        S.listZone = '';
+        history.replaceState(history.state, '', listHref());
+        renderList();
+        $('listBody').querySelector('[data-mode][aria-pressed="true"]').focus({preventScroll:true});
+        if (S.listMode === 'location') $('listBody').scrollIntoView({behavior:reduced() ? 'instant' : 'smooth'});
+      }
+      if (zone) {
+        const next = zone.dataset.zone;
+        S.listZone = S.listZone === next ? '' : next;
+        renderList();
+        $('listBody').querySelector('[data-zone][aria-pressed="true"]').focus({preventScroll:true});
+      }
     });
 
     $('langGrid').addEventListener('change', (e) => { if (e.target && e.target.name === 'lang') setLang(e.target.value); });
@@ -963,13 +1041,14 @@
       padVal = b.dataset.mapNumber;
       padNone = false;
       syncPad();
-      $('padOut').scrollIntoView({block:'nearest', behavior:'smooth'});
+      $('padGo').focus({preventScroll:true});
+      $('padDlg').scrollTo({top:0, behavior:reduced() ? 'instant' : 'smooth'});
     });
     $('padDlg').addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^[0-9]$/.test(e.key)) { e.preventDefault(); padPress(e.key); }
       else if (e.key === 'Backspace') { e.preventDefault(); padDelete(); }
-      else if (e.key === 'Enter' && !e.target.closest('[data-close]')) { e.preventDefault(); padGo(); }
+      else if (e.key === 'Enter' && !e.target.closest('[data-close],[data-map-number]')) { e.preventDefault(); padGo(); }
     });
 
     $('bPlay').addEventListener('click', () => {

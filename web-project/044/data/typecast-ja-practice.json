@@ -4,5 +4,285 @@
     "actor": "은솔",
     "source": "typecast-preview",
     "practice_only": true
+  },
+  "munich-hockney": {
+    "text_sha256": "a2b1613346ab6cbe396a59c66d3f3baa928cbfc4dd98ee86dc3c307879b4a937",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 72.0,
+    "practice_only": true
+  },
+  "munich-jacob-lawrence": {
+    "text_sha256": "139782641ffab381a3f64ad18bbf4adcc616dd6ffe2d7103a73b092655e337f6",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 82.6,
+    "practice_only": true
+  },
+  "munich-soulages": {
+    "text_sha256": "d05d51dc698c2f5b4b899a833d63cbf550c681af796ac78d3f5f148ee1439865",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 76.45,
+    "practice_only": true
+  },
+  "seoul-olympic-yvaral": {
+    "text_sha256": "400ba09dc60569546eeabc2f9ad0713ac0e428c66894426d5a621e78f513f26f",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 76.15,
+    "practice_only": true
+  },
+  "mucha-zodiac": {
+    "text_sha256": "e0ed56267caf6091dd1adba378cf1e7b377ffeafc8b26133535604ef1803e23a",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 67.15,
+    "practice_only": true
+  },
+  "warhol-4-dollars": {
+    "text_sha256": "b67afe0cf338906cf500498da859afe25183519edf1762f128cd7c7c2f2dbf0f",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 64.1,
+    "practice_only": true
+  },
+  "little-prince-editions": {
+    "text_sha256": "878b060878ab79c1394ddfaf7d5409ad0dc1c2d24867e380a6798ac17c2ec356",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 70.45,
+    "practice_only": true
+  },
+  "hope-indiana": {
+    "text_sha256": "007afe17fa9adb27942db56e8db6628d83f35a50d14e863d7d96c4415637b845",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 58.7,
+    "practice_only": true
+  },
+  "gutenberg-bust-press": {
+    "text_sha256": "bee51c048af7822589b923721f223a21fc3c9ba6d538a23fb896b51a0bf3ea50",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 79.25,
+    "practice_only": true
+  },
+  "typewriters-1904": {
+    "text_sha256": "52029aea56db26f76a1056c27b292c68708a6c3a3da8fd6970156ff7b4c7228d",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 58.1,
+    "practice_only": true
+  },
+  "haring-montreux-1983": {
+    "text_sha256": "abc3500f12c7cc749d74819bad5e9e8b99a82c96783a1d563f4ef2fb62078dff",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 78.3,
+    "practice_only": true
+  },
+  "japanese-ancestry-order-1942": {
+    "text_sha256": "2ad28c2d2b46683cd91e6c0b49dcc44958278f396dcb0118305dc0e7cde5f580",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 78.95,
+    "practice_only": true
+  },
+  "flags-british-empire-chart": {
+    "text_sha256": "407ba80bd06cd644c2daee686b30d59a1d090d40ab91368c9b9a59956de9a01b",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 71.5,
+    "practice_only": true
+  },
+  "seoul88-culture-posters": {
+    "text_sha256": "4fd8433d1652ab986e5d1b582621405f5d67632ee3d8c9b6929bac26b9d19a7c",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 62.2,
+    "practice_only": true
+  },
+  "daiichi-bank-5-won": {
+    "text_sha256": "f38f6b88c506f7ac9c8528ce6d4508c2bbd3835dd88ae11008a6ff1aed1fcf12",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 70.55,
+    "practice_only": true
+  },
+  "note-sejong-1960": {
+    "text_sha256": "9f0189fcea3c23a12e9686fcadeb96c0aa373c30a5e917cfe127d759aee96754",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 71.55,
+    "practice_only": true
+  },
+  "note-25day-100hwan": {
+    "text_sha256": "60b84c38e431d68aadc885a1d506b12cee55d776fb7cd5ca678e54a333b9d31c",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 65.7,
+    "practice_only": true
+  },
+  "love-stamp-1973": {
+    "text_sha256": "9b367eadcad9413632676febe9b024e3ec9e922265edeebd680b00eb43562aed",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 85.15,
+    "practice_only": true
+  },
+  "banksy-morons": {
+    "text_sha256": "96aec6d85a4be40d8ac0842f1cb4aca8c373c627a6589a56810556d4a79e739d",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 67.15,
+    "practice_only": true
+  },
+  "banksy-difaced-tenner": {
+    "text_sha256": "2d262c48cbc78a13ab214e2527ed9bef6c45dbc7c1c1ee8d299b014f57df3c80",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 58.35,
+    "practice_only": true
+  },
+  "kusama-pumpkins": {
+    "text_sha256": "93ae3d609aae2e2a808376f19ded6f74e4afa66cef775e75aa0279cf25c1ffbd",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 65.65,
+    "practice_only": true
+  },
+  "pira-notebook": {
+    "text_sha256": "1bb216f62ec0cd8edc1d6e4fa843346ce20933b7a457d8c91beefe255d94f306",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 62.7,
+    "practice_only": true
+  },
+  "churchill-voyages-1704": {
+    "text_sha256": "482c434c91d3cfdb824b2db05375fcdfe698316691060acadda55641610caa22",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 55.1,
+    "practice_only": true
+  },
+  "du-halde-two-maps": {
+    "text_sha256": "4fcd2f76d69c3842acda4de39b788c71d546a4a8d7c865c2afa8cc4bab2e998f",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 79.0,
+    "practice_only": true
+  },
+  "spain-senate-korea-map": {
+    "text_sha256": "3e33fc2477b8539c90388e924843866e65817c10677430d76c26131e265edd5d",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 69.25,
+    "practice_only": true
+  },
+  "lowell-choson": {
+    "text_sha256": "dbcd873aa5cb1017972d3d23077ce6013d46aa073c6df205bdeba3863b549b32",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 57.45,
+    "practice_only": true
+  },
+  "ross-corea-history": {
+    "text_sha256": "33ab34fbb4f2f50339777ec9d5ca9ac3b8e9ef7e228a3d5f959636fb3401ec75",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 76.35,
+    "practice_only": true
+  },
+  "hulbert-passing-of-korea": {
+    "text_sha256": "411dda08771d82854288f839e1b1484bed35164c633e60ebcc45dccc6d75ba93",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 76.4,
+    "practice_only": true
+  },
+  "culin-korean-games": {
+    "text_sha256": "94833ccacff922d2960af096bb7ccec2ef14ee858fd31fd5ce56c987b0174a5a",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 62.45,
+    "practice_only": true
+  },
+  "petit-journal-first-automobile": {
+    "text_sha256": "c3f84ce8a26c3510bb6ff6bc3a33dcb999faad74b9fd60ea4451bdbef1532af7",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 68.45,
+    "practice_only": true
+  },
+  "petit-journal-pavillon-coree": {
+    "text_sha256": "441a6821469ae04fd31b55308405076375e550d77d8217e22da8d1671f122fd6",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 69.9,
+    "practice_only": true
+  },
+  "stereoview-seoul-1904": {
+    "text_sha256": "f6f21614687ca2432e232fb880d618bb0ecd6fa1118462454816e0f9c72712dc",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 67.95,
+    "practice_only": true
+  },
+  "stereoview-independence-arch": {
+    "text_sha256": "ff697cd99294bc01886875cc459e2500042d422bdd3ab6e6e6b2667585816f1f",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 63.35,
+    "practice_only": true
+  },
+  "asia-map-1784-mer-de-coree": {
+    "text_sha256": "1c718a0f882f19995d4f89e1c927abe7e799161ac5133d35e120a1c0f5971d44",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 57.3,
+    "practice_only": true
+  },
+  "worldcup-2002-poster": {
+    "text_sha256": "87c6a5e59d44512b2c4931890c6afdd9c2e28c0665bd3b6b64abe181f60ad8dd",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 67.85,
+    "practice_only": true
+  },
+  "one-red-dot-popup": {
+    "text_sha256": "59003e713c86bc491cf9b58a1429e7b595c7383aea769db8849cc625abb9bd0a",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 79.5,
+    "practice_only": true
+  },
+  "hockney-220-for-2020": {
+    "text_sha256": "0b68d6f7436093db074559fd401e49dd63e449f1abe7b46dd5cc28cf349bbaa2",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 54.25,
+    "practice_only": true
+  },
+  "titanic-sailing-notice": {
+    "text_sha256": "6a77ab77d60f295eb35208acf3962c7bc45a7d3ee356a41bad3c36081d5de8eb",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 64.4,
+    "practice_only": true
+  },
+  "korean-war-switchboard": {
+    "text_sha256": "3c97551c6f9270de726bd5c1a64de41c1c8a3482915d83a84ff818c617cb2689",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 52.6,
+    "practice_only": true
+  },
+  "montreal-1976-official-report": {
+    "text_sha256": "426d35c5bd70b7317402620aea9c4648432e6f37766c6afaaf5954bc9a28ff57",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 70.4,
+    "practice_only": true
   }
 }
