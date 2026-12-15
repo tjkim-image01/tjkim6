@@ -10,6 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT = path.resolve(here, '../..')
 const DB_DIR = path.join(ROOT, 'web-project/035/db')
 export const COLLECTION = 'web_feedback'
+const PUBLIC = 'web_feedback_public'
 export const OUTBOX = path.join(here, 'outbox.jsonl')
 export const STATUS = { open: '대기', done: '반영함', hold: '보류' }
 
@@ -33,6 +34,41 @@ function db() {
     dbPromise.catch(() => { dbPromise = null })
   }
   return dbPromise
+}
+
+// 원본에는 기기 정보, 선택한 문구와 전체 주소가 있다. 게시판에는 아래 값만 보낸다.
+function publicNote(d) {
+  return { text: d.text, author: d.author || '', page_path: d.page_path, created_at: d.created_at,
+    status: d.status, reply: d.reply || '', scroll_y: d.view?.scroll_y || 0, scroll_pct: d.view?.scroll_pct || 0 }
+}
+
+async function writeNote(row) {
+  const client = await db()
+  const ref = client.collection(COLLECTION).doc()
+  const batch = client.batch()
+  batch.create(ref, row)
+  batch.create(client.collection(PUBLIC).doc(ref.id), publicNote(row))
+  await batch.commit()
+  return ref
+}
+
+// 기존 글을 처음 공유할 때 사용. 원본과 게시판이 이미 일치하면 쓰지 않는다.
+export async function publishExisting() {
+  const client = await db()
+  const snap = await client.collection(COLLECTION).get()
+  let added = 0
+  for (const d of snap.docs) {
+    const ref = client.collection(PUBLIC).doc(d.id)
+    const created = await client.runTransaction(async tx => {
+      if ((await tx.get(ref)).exists) return false
+      const src = await tx.get(d.ref)
+      if (!src.exists) return false
+      tx.create(ref, publicNote(src.data()))
+      return true
+    })
+    if (created) added++
+  }
+  return { total: snap.size, added }
 }
 
 const iso = (v) => (v && typeof v.toDate === 'function' ? v.toDate().toISOString() : v instanceof Date ? v.toISOString() : v ?? null)
@@ -71,7 +107,7 @@ export function createStore({ ttl = 20000 } = {}) {
     const now = new Date()
     const row = { ...doc, status: 'open', created_at: now, updated_at: now, reply: '', replied_at: null, replied_by: '', changed_files: [] }
     try {
-      const ref = await withTimeout((await db()).collection(COLLECTION).add(row), 12000, 'DB 쓰기')
+      const ref = await withTimeout(writeNote(row), 12000, 'DB 쓰기')
       const saved = out(ref.id, row)
       if (cache) cache.push(saved)
       lastError = null
@@ -92,7 +128,7 @@ export function createStore({ ttl = 20000 } = {}) {
     for (const r of rows) {
       const { id, queued, ...doc } = r
       try {
-        await withTimeout((await db()).collection(COLLECTION).add({ ...doc, created_at: new Date(doc.created_at), updated_at: new Date(), replied_at: null }), 12000, 'DB 쓰기')
+        await withTimeout(writeNote({ ...doc, created_at: new Date(doc.created_at), updated_at: new Date(), replied_at: null }), 12000, 'DB 쓰기')
         sent++
       } catch (e) { lastError = e.message; left.push(r) }
     }
@@ -102,12 +138,26 @@ export function createStore({ ttl = 20000 } = {}) {
   }
 
   async function update(id, patch) {
-    await withTimeout((await db()).collection(COLLECTION).doc(id).update({ ...patch, updated_at: new Date() }), 12000, 'DB 쓰기')
+    const client = await db()
+    const ref = client.collection(COLLECTION).doc(id)
+    await withTimeout(client.runTransaction(async tx => {
+      const snap = await tx.get(ref)
+      if (!snap.exists) throw new Error('없는 글입니다')
+      tx.update(ref, { ...patch, updated_at: new Date() })
+      tx.set(client.collection(PUBLIC).doc(id), publicNote({ ...snap.data(), ...patch }))
+    }), 12000, 'DB 쓰기')
     at = 0
   }
   const reply = (id, text, { status = 'done', files = [], by = 'claude' } = {}) => update(id, { status, reply: text, replied_at: new Date(), replied_by: by, changed_files: files })
   const reopen = (id) => update(id, { status: 'open' })
-  async function remove(id) { await withTimeout((await db()).collection(COLLECTION).doc(id).delete(), 12000, 'DB 쓰기'); at = 0 }
+  async function remove(id) {
+    const client = await db()
+    const batch = client.batch()
+    batch.delete(client.collection(COLLECTION).doc(id))
+    batch.delete(client.collection(PUBLIC).doc(id))
+    await withTimeout(batch.commit(), 12000, 'DB 쓰기')
+    at = 0
+  }
 
   return { all, add, flush, reply, reopen, remove, state: () => ({ error: lastError, queued: readOutbox().length }) }
 }

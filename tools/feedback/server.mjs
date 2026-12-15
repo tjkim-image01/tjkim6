@@ -107,7 +107,7 @@ async function api(req, res, url) {
   if (route === 'GET /__feedback/list') {
     const items = await store.all()
     const page = url.searchParams.get('page')
-    const mine = page ? items.filter((x) => x.page_path === page) : items.slice(0, 200)
+    const mine = page ? items.filter((x) => x.page_path === page) : items
     return json(res, 200, { items: mine, open_total: items.filter((x) => x.status === 'open').length, ...store.state() })
   }
   if (route === 'POST /__feedback/add') {

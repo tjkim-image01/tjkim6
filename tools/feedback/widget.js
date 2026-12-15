@@ -81,7 +81,7 @@
     '<div class="note" data-r="note" hidden></div>',
     '</div>',
     '<div class="tabs" role="tablist"><button class="tab" type="button" role="tab" data-tab="page" aria-selected="true">이 화면</button><button class="tab" type="button" role="tab" data-tab="all" aria-selected="false">전체</button></div>',
-    '<div class="only" data-r="only" hidden>이 기기에서 적은 글만 보입니다.</div>',
+    '<div class="only">이름과 글, 답변은 링크를 연 누구나 볼 수 있습니다.</div>',
     '<div class="list" data-r="list"></div>',
     '</section>',
   ].join('')
@@ -251,7 +251,7 @@
   }
 
   // ── 저장하고 읽기
-  // ── 밖에서: Firestore 에 바로 쓴다. 새 글 쓰기와 내가 쓴 글 한 건씩 읽기만 된다 (보안 규칙)
+  // 공개 화면은 원본과 공개용 글을 한 번에 쓰고, 공개용 목록만 읽는다.
   function enc(v) {
     if (v === null || v === undefined) return { nullValue: null }
     if (typeof v === 'string') return { stringValue: v }
@@ -272,11 +272,10 @@
     if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; Object.keys(f).forEach(function (k) { o[k] = dec(f[k]) }); return o }
     return null
   }
-  function mineIds() { try { return JSON.parse(localStorage.getItem('tjfb.mine') || '[]') } catch (e) { return [] } }
   function post(url, body) {
     return fetch(FS + url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
       return r.json().then(function (j) {
-        if (!r.ok) throw new Error(r.status === 403 ? '지금은 저장할 수 없습니다. 글은 그대로 있으니 잠시 뒤에 다시 눌러 주세요.' : '저장하지 못했습니다. 인터넷 연결을 확인해 주세요.')
+        if (!r.ok) throw new Error(url === ':runQuery' ? '글 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.' : '저장하지 못했습니다. 새로고침 후 다시 시도해 주세요.')
         return j
       })
     })
@@ -296,26 +295,29 @@
       selection: cut(b.selection, 500), ua: cut(navigator.userAgent, 300),
       status: 'open', reply: '', replied_at: null, replied_by: '', changed_files: [],
     }
-    return post(':commit', { writes: [{ update: { name: DOCS + id, fields: enc(doc).mapValue.fields }, currentDocument: { exists: false },
-      updateTransforms: [{ fieldPath: 'created_at', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updated_at', setToServerValue: 'REQUEST_TIME' }] }] }).then(function () {
-      var ids = mineIds()
-      ids.unshift(id)
-      try { localStorage.setItem('tjfb.mine', JSON.stringify(ids.slice(0, 200))) } catch (e) { /* 목록에 안 보일 뿐 저장은 됐다 */ }
-      doc.id = id
-      doc.created_at = new Date().toISOString()
-      return { item: doc }
-    })
+    var shared = { text: doc.text, author: doc.author, page_path: doc.page_path, status: 'open', reply: '',
+      scroll_y: doc.view.scroll_y, scroll_pct: doc.view.scroll_pct }
+    function create(name, data, dates) {
+      return { update: { name: name, fields: enc(data).mapValue.fields }, currentDocument: { exists: false },
+        updateTransforms: dates.map(function (key) { return { fieldPath: key, setToServerValue: 'REQUEST_TIME' } }) }
+    }
+    return post(':commit', { writes: [
+      create(DOCS + id, doc, ['created_at', 'updated_at']),
+      create(DOCS.replace(/web_feedback\/$/, 'web_feedback_public/') + id, shared, ['created_at']),
+    ] }).then(function () { return { item: doc } })
   }
   function remoteList(page) {
-    var ids = mineIds()
-    if (!ids.length) return Promise.resolve({ items: [], open_total: 0 })
-    return post(':batchGet', { documents: ids.map(function (i) { return DOCS + i }) }).then(function (rows) {
-      var items = rows.filter(function (r) { return r.found }).map(function (r) {
-        var d = dec({ mapValue: { fields: r.found.fields } })
-        d.id = r.found.name.split('/').pop()
+    var query = { from: [{ collectionId: 'web_feedback_public' }] }
+    if (page) query.where = { fieldFilter: { field: { fieldPath: 'page_path' }, op: 'EQUAL', value: enc(page) } }
+    return post(':runQuery', { structuredQuery: query }).then(function (rows) {
+      var items = rows.filter(function (r) { return r.document }).map(function (r) {
+        var d = dec({ mapValue: { fields: r.document.fields } })
+        d.plan = planOf(d.page_path)
+        d.view = { scroll_y: d.scroll_y, scroll_pct: d.scroll_pct }
+        d.where = {}
         return d
-      }).sort(function (x, y) { return String(y.created_at).localeCompare(String(x.created_at)) })
-      return { items: page ? items.filter(function (x) { return x.page_path === page }) : items, open_total: items.filter(function (x) { return x.status === 'open' }).length }
+      }).sort(function (x, y) { return Date.parse(y.created_at) - Date.parse(x.created_at) })
+      return { items: items, open_total: items.filter(function (x) { return x.status === 'open' }).length }
     })
   }
   var api = onPc
@@ -327,20 +329,28 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || '저장하지 못했습니다'); return j }) })
   }
   function say(msg) { el.note.hidden = !msg; el.note.textContent = msg || '' }
+  var loadId = 0
   function load() {
-    var w = targetWin()
-    state.key = keyOf(w)
-    return api.list(state.key).then(function (j) {
-      state.items = j.items
-      var n = j.items.filter(function (x) { return x.status === 'open' }).length
+    var key = keyOf(targetWin()), id = ++loadId
+    // 닫힌 상태에서는 이 화면의 배지만 갱신한다. 창을 열면 두 탭을 한 번에 갱신한다.
+    var full = state.open
+    state.key = key
+    return api.list(full ? '' : key).then(function (j) {
+      if (id !== loadId) return
+      if (full) state.all = j.items
+      state.items = j.items.filter(function (x) { return x.page_path === key })
+      var n = state.items.filter(function (x) { return x.status === 'open' }).length
       badge.hidden = !n
       badge.textContent = n
-      root.querySelector('[data-tab=page]').textContent = '이 화면 ' + j.items.length
-      root.querySelector('[data-tab=all]').textContent = '전체 (대기 ' + j.open_total + ')'
-      if (state.open && state.tab === 'page') paintList()
-    }).catch(function () { badge.hidden = true })
+      root.querySelector('[data-tab=page]').textContent = '이 화면 ' + state.items.length
+      if (full) root.querySelector('[data-tab=all]').textContent = '전체 ' + j.items.length + ' (대기 ' + j.open_total + ')'
+      if (state.open) paintList()
+    }).catch(function () {
+      if (id !== loadId) return
+      badge.hidden = true
+      if (state.open) el.list.textContent = '글 목록을 불러오지 못했습니다. 탭을 눌러 다시 시도해 주세요.'
+    })
   }
-  function loadAll() { return api.list('').then(function (j) { state.all = j.items; paintList() }).catch(function () { /* 다음에 다시 읽는다 */ }) }
   function send() {
     var text = el.text.value.trim()
     if (!text || state.busy) { if (!text) { say('고칠 것을 적어 주세요.'); el.text.focus() } return }
@@ -361,6 +371,7 @@
       say(j.item.queued ? 'DB에 닿지 않아 이 PC에 보관했습니다. 연결되면 올립니다.' : '')
       state.tab = 'page'
       paintTabs()
+      el.list.scrollTop = 0
       return load()
     }).catch(function (e) { say(e.message) }).then(function () { state.busy = false })
   }
@@ -371,6 +382,7 @@
   function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
   function paintList() {
     var rows = state.tab === 'page' ? state.items : state.all
+    var scroll = el.list.scrollTop
     el.list.textContent = ''
     if (!rows.length) { el.list.appendChild(make('div', 'empty', state.tab === 'page' ? '이 화면에 적은 글이 아직 없습니다.' : '적은 글이 아직 없습니다.')); return }
     rows.forEach(function (it) {
@@ -387,14 +399,19 @@
       if (it.reply) box.appendChild(make('div', 'reply', it.reply))
       el.list.appendChild(box)
     })
+    el.list.scrollTop = scroll
   }
   function go(it) {
     var w = targetWin()
     if (keyOf(w) !== it.page_path) {
-      try { sessionStorage.setItem('tjfb.goto', JSON.stringify(it)) } catch (e) { /* 자리 없이 옮긴다 */ }
+      // 다른 사람이 적은 경로는 이 사이트 안에서만 이동한다.
       var href = BASE + (it.host_path || it.page_path)
       try { if (!it.host_path && it.page_url) { var u = new URL(it.page_url); href = BASE + it.page_path + u.search + u.hash } } catch (e) { /* 주소만으로 간다 */ }
-      location.href = href
+      if (!/^\/(?![\/\\])/.test(href)) return
+      var dest = new URL(href, location.origin)
+      if (dest.origin !== location.origin || dest.pathname.indexOf(BASE + '/') !== 0) return
+      try { sessionStorage.setItem('tjfb.goto', JSON.stringify(it)) } catch (e) { /* 자리 없이 옮긴다 */ }
+      location.href = dest.href
       return
     }
     if (!(it.target && flash(w, it.target))) w.scrollTo({ top: it.view.scroll_y, behavior: 'smooth' })
@@ -411,7 +428,7 @@
     state.open = open
     panel.hidden = !open
     fab.setAttribute('aria-expanded', String(open))
-    if (open) { paintHead(); paintTabs(); paintList(); load(); if (state.tab === 'all') loadAll(); setTimeout(function () { el.text.focus() }, 0) }
+    if (open) { paintHead(); paintTabs(); paintList(); load(); setTimeout(function () { el.text.focus() }, 0) }
     else if (state.picking) stopPick()
   }
 
@@ -421,7 +438,7 @@
     var a = e.target.closest ? e.target.closest('[data-a],[data-tab]') : null
     if (!a) return
     var act = a.getAttribute('data-a')
-    if (a.hasAttribute('data-tab')) { state.tab = a.getAttribute('data-tab'); paintTabs(); if (state.tab === 'all') loadAll(); else { paintList(); load() } }
+    if (a.hasAttribute('data-tab')) { state.tab = a.getAttribute('data-tab'); el.list.scrollTop = 0; paintTabs(); paintList(); load() }
     else if (act === 'close') { toggle(false); fab.focus() }
     else if (act === 'pick') startPick()
     else if (act === 'pick-cancel') stopPick()
@@ -438,7 +455,6 @@
 
   function start() {
     document.body.appendChild(host)
-    root.querySelector('[data-r=only]').hidden = onPc
     try { el.name.value = localStorage.getItem('tjfb.name') || '' } catch (e) { /* 비워 둔다 */ }
     load()
     // 화면이 바뀌거나(런처, 강의 사이트는 새로 고침 없이 바뀐다) 스크롤하면 다시 읽는다
@@ -448,7 +464,7 @@
       var w = targetWin()
       tick++
       if (keyOf(w) !== state.key) { state.target = null; paintTarget(); load() }
-      else if (state.open && tick % 30 === 0) { load(); if (state.tab === 'all') loadAll() }   // 답이 달렸는지 가끔 다시 읽는다
+      else if (state.open && tick % 30 === 0) { load() }   // 답이 달렸는지 가끔 다시 읽는다
       if (state.open) paintHead()
     }, 900)
     var goto = null

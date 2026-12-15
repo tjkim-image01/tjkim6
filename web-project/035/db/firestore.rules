@@ -9,7 +9,7 @@ rules_version = '2';
 // - meta          : 올린 기록. 관리자만.
 // - web_feedback  : 화면 왼쪽 아래 "고칠 것 적기"에 적은 요구사항 (tjkim6/tools/feedback).
 //                   누구나 새 글을 쓸 수 있다 (정해 둔 칸과 길이만, 상태는 대기로만).
-//                   읽기는 글 번호를 아는 사람이 한 건씩만 한다 (자기가 쓴 글의 답 보기). 목록은 못 읽는다.
+// - web_feedback_public : 공개 목록. 원본과 함께 생성하며 기기 정보와 선택한 문구는 원본에만 남긴다.
 //                   답 달기 · 고치기 · 지우기는 로컬 도구(서비스 계정)만 한다.
 // 홈페이지에서 목록을 읽을 때는 반드시 where('published', '==', true) 를 붙여야 규칙을 통과한다.
 service cloud.firestore {
@@ -91,10 +91,25 @@ service cloud.firestore {
         && d.get('changed_files', []) is list && d.get('changed_files', []).size() == 0;
     }
 
+    function publicFeedback(id, note) {
+      let src = getAfter(/databases/$(database)/documents/web_feedback/$(id)).data;
+      let view = src.get('view', {});
+      return src.created_at == request.time && note == {
+        'text': src.text, 'author': src.get('author', ''), 'page_path': src.page_path,
+        'status': 'open', 'reply': '', 'created_at': request.time,
+        'scroll_y': view.get('scroll_y', 0), 'scroll_pct': view.get('scroll_pct', 0)
+      };
+    }
+
     match /web_feedback/{id} {
-      allow get: if true;
-      allow list: if false;
-      allow create: if feedbackOk(request.resource.data);
+      allow create: if feedbackOk(request.resource.data)
+        && existsAfter(/databases/$(database)/documents/web_feedback_public/$(id));
+      allow read, update, delete: if false;
+    }
+
+    match /web_feedback_public/{id} {
+      allow read: if true;
+      allow create: if publicFeedback(id, request.resource.data);
       allow update, delete: if false;
     }
 

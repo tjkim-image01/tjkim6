@@ -17,7 +17,8 @@
 공개 사이트 `https://tjkim-image01.github.io/tjkim6/` 에서도 같은 단추가 나오고 같은 DB 에 저장된다.
 
 - 누구나 새 글을 쓸 수 있다. 로그인은 없다.
-- 목록에는 **그 기기에서 적은 글만** 보인다 (글 번호를 브라우저에 기억해 두고 한 건씩 읽는다). 다른 사람의 글은 보이지 않는다.
+- **링크를 연 누구나 이름과 글, 처리 상태, 답변을 읽을 수 있다.** 이 화면 탭은 현재 페이지, 전체 탭은 기기나 페이지 구분 없이 모든 글을 보여 준다. 글에 개인정보를 적지 않는다.
+- 공개 목록은 `web_feedback_public`에서 읽는다. 이름과 본문, 상태, 답변, 작성 시각, 페이지 경로와 스크롤 위치만 담는다. 기기 정보, 전체 URL, 화면에서 선택한 문구와 사진 등은 원본에만 둔다.
 - 답 달기, 고치기, 지우기는 이 PC 의 도구로만 한다.
 - 화면 주소는 어디서 적든 같게 남는다 (`/web-project/021/index.html`). 적은 곳은 `origin` 칸에 있다.
 
@@ -53,10 +54,10 @@ node tools/feedback/feedback.mjs hold <id> "사용자가 정해야 하는 까닭
 ## 구조
 
 - `server.mjs`: 이 PC 의 5600 서버. 파일을 그대로 보여 주고, 대화창이 아직 안 들어간 HTML 에는 끝에 `widget.js` 를 붙이고, `/__feedback/*` 로 DB 를 읽고 쓴다 (모든 글의 목록과 상태가 보인다).
-- `widget.js`: 대화창. 화면 스타일과 섞이지 않게 따로 그린다. 이 PC 에서는 5600 서버를 거치고, 밖에서는 Firestore 에 바로 쓴다.
+- `widget.js`: 대화창. 화면 스타일과 섞이지 않게 따로 그린다. 이 PC 에서는 5600 서버를 거치고, 밖에서는 Firestore 에 원본과 공개용 글을 한 번에 쓴다.
 - `store.mjs`: 이 PC 에서 DB 에 닿는 길. 관리자 키는 `web-project/035/db/설정.json` 의 경로로만 읽는다. 키는 저장소에 없다.
 - DB 에 닿지 않으면 `outbox.jsonl` 에 보관하고 `feedback.mjs flush` 로 올린다.
 - `embed.mjs`: 공개 사이트에는 서버가 없으므로 HTML 파일 끝에 대화창을 직접 넣는다. **화면을 새로 만들었으면 `node tools/feedback/embed.mjs` 를 돌리고 커밋한다.** 여러 번 돌려도 되고 `--remove` 로 모두 뺀다. 025 는 빌드가 끝나면 스스로 돌린다.
-- 보안 규칙: `web-project/035/db/firestore.rules` 의 `web_feedback`. 새 글 쓰기(정해 둔 칸과 길이, 상태는 대기로만)와 한 건 읽기만 열려 있다. 시험: `web-project/035/db` 에서 `npm run test:rules`.
+- 보안 규칙은 `web-project/035/db/firestore.rules`에 있다. 브라우저는 원본을 읽을 수 없고, 공개용 글은 원본과 일치해야 함께 저장할 수 있다. 시험: `web-project/035/db` 에서 `npm run test:rules`.
 - 켜기: `luncher/start.command` 또는 `node tools/feedback/server.mjs`. 점으로 시작하는 파일(`.mcp.json` 등)은 내보내지 않는다.
 - 읽기 한도를 아끼려고 서버가 목록을 20초 기억한다. 명령으로 단 답은 그 뒤에 화면에 보인다.
