@@ -27,10 +27,10 @@
     "practice_only": true
   },
   "seoul-olympic-yvaral": {
-    "text_sha256": "9f411947b3e59979d3bb2577937e71d1f88d6e040a11fb9db5be5dd9e6dd0d41",
+    "text_sha256": "ae494d5b932c45c8a21381b01fe9f6d7c62f12b2e03a4aa9118096fd6324156c",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 84.0,
+    "seconds": 90.85,
     "practice_only": true
   },
   "mucha-zodiac": {
@@ -76,10 +76,10 @@
     "practice_only": true
   },
   "haring-montreux-1983": {
-    "text_sha256": "757d797ed2863c44bf4c012b69a6d88cef8d51bfc04950effb2d27cfeb5c6a2a",
+    "text_sha256": "48bd6c3e3bfdeb47e957ff98b7181bdab91a127cb9c1ad5bffe08071ecb57a6e",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 98.85,
+    "seconds": 79.55,
     "practice_only": true
   },
   "japanese-ancestry-order-1942": {
@@ -90,10 +90,10 @@
     "practice_only": true
   },
   "flags-british-empire-chart": {
-    "text_sha256": "8f60e81d950213d0ff1541edc3d32af64099d81920d5a4e1dd327faee5958b0c",
+    "text_sha256": "98787232f78207814747e9d152d07f7bd4207842a7a9b867a118c2ed4df92120",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 93.7,
+    "seconds": 77.4,
     "practice_only": true
   },
   "seoul88-culture-posters": {
@@ -104,17 +104,17 @@
     "practice_only": true
   },
   "daiichi-bank-5-won": {
-    "text_sha256": "d100e4f2585974b2fc3fa50acfec4e8092705f6238df4d6c3b3e3e56feeaa3e8",
+    "text_sha256": "730cbd4eaf288bfd39e84384d44e1ae8d81a2fbf34c7f758ea8ec67309c211f2",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 104.85,
+    "seconds": 78.35,
     "practice_only": true
   },
   "note-sejong-1960": {
-    "text_sha256": "33b48870898fc3860d78ede7dcef73efc635fa6dc952a5fd894ed604db3d8b85",
+    "text_sha256": "52ac2c4251a6f959f49ec6ac5f74780a889c22ce12e56e7812d780eef281cd63",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 77.95,
+    "seconds": 74.1,
     "practice_only": true
   },
   "note-25day-100hwan": {
@@ -132,31 +132,31 @@
     "practice_only": true
   },
   "banksy-morons": {
-    "text_sha256": "e4ffd000b3893cbaab339aa6afee49a4526b580709197e77b69a6b25c1f5c993",
+    "text_sha256": "5ac14fb9cf40f4370eccfda7f88467094b6bf95eeb0b9b69bffbf9bd2625518b",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 72.15,
+    "seconds": 65.75,
     "practice_only": true
   },
   "banksy-difaced-tenner": {
-    "text_sha256": "17a34532002a4e0b75abe1e7b73a4bb90bea26f95eeeb2de6f89cd1ae8828922",
+    "text_sha256": "7cbf84bc9b729f6acc4c3cd330d7bf0dc0ca2b81435b6e015fc6e6972690c992",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 56.15,
+    "seconds": 60.1,
     "practice_only": true
   },
   "kusama-pumpkins": {
-    "text_sha256": "97e2a4cd8896b74f8f526661c067949026ca68e727e2ad3d2aa0f4eb53c6818b",
+    "text_sha256": "cf84d589e0e3ce9a5c4acc464ccab0b610baa0b3531cee3a47e1f7a6d8a65253",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 80.2,
+    "seconds": 64.95,
     "practice_only": true
   },
   "pira-notebook": {
-    "text_sha256": "d6de2fc7575bac6a3edd24e73480e5f87854b1f990c42b3a6a9452fe99561141",
+    "text_sha256": "3fd4c39d1159bbfe534064944b9e1c20ea6e3ee22d7652d3a0ef0fcfe1ed4bb7",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 80.3,
+    "seconds": 61.9,
     "practice_only": true
   },
   "churchill-voyages-1704": {
@@ -223,31 +223,31 @@
     "practice_only": true
   },
   "stereoview-seoul-1904": {
-    "text_sha256": "ce2089e3f360dc8c268c062672e5478c2489e29af8c8ae1eeee32da5b8a44014",
+    "text_sha256": "5f500df1faebb74078722b22bb8ce341d7983c1203ffa2830ca20bfa8b7dc9c5",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 78.3,
+    "seconds": 81.35,
     "practice_only": true
   },
   "stereoview-independence-arch": {
-    "text_sha256": "c51cc325e3e4159d323e94f17fdcec3df84c6b32abbeaa1639b1815232eb9374",
+    "text_sha256": "83c305e164762d346687de92902a4202ee946f49cb640454663a4010db7ae452",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 82.0,
+    "seconds": 64.45,
     "practice_only": true
   },
   "asia-map-1784-mer-de-coree": {
-    "text_sha256": "f96559c4ec673cf88e06715f40b12e915e11655723548c1b2582ff7359b19ad7",
+    "text_sha256": "27cef9aa715d7acfab0a362a5372b8498525f3c4fa7a78e168867af70a564b5f",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 59.9,
+    "seconds": 50.15,
     "practice_only": true
   },
   "worldcup-2002-poster": {
-    "text_sha256": "c0a7a1bcf5a6169cc0192a63bb75c1cbf94e7074b3277b55e40b8b0f2120602e",
+    "text_sha256": "45e65bcd3ceb68bbae9984091ecdc4dd87cb14805b294bb6981662fa900da36f",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 85.05,
+    "seconds": 77.45,
     "practice_only": true
   },
   "one-red-dot-popup": {
@@ -258,10 +258,10 @@
     "practice_only": true
   },
   "hockney-220-for-2020": {
-    "text_sha256": "01f3ad79d87f4e11defd110f6ffad20016d03737684782c9e86f85cde366ff94",
+    "text_sha256": "e7a83758b611b2008861644ebe58515625b525dc552462015548b027841a6f32",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 79.3,
+    "seconds": 64.25,
     "practice_only": true
   },
   "titanic-sailing-notice": {
@@ -272,10 +272,10 @@
     "practice_only": true
   },
   "korean-war-switchboard": {
-    "text_sha256": "389ce7bcc33a4d719443068b92a963386c6dd3d0ffb55d067e9bb6ae57a2de65",
+    "text_sha256": "5a23f61ec52ed85303639c1f35eca34d39b5e31f8a6fb62bd72ca25b2c7c2198",
     "actor": "셰인",
     "source": "typecast-preview",
-    "seconds": 62.45,
+    "seconds": 54.55,
     "practice_only": true
   },
   "montreal-1976-official-report": {
