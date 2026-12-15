@@ -38,7 +38,9 @@ button{cursor:pointer}
 
 /* 머리 */
 .site-header{position:sticky;top:0;z-index:40;background:rgba(14,22,38,.94);backdrop-filter:blur(8px) saturate(1.2);color:var(--paper);border-bottom:1px solid var(--line-dk)}
-.header-inner{display:flex;align-items:center;gap:24px;min-height:60px}
+.header-inner{display:flex;align-items:center;gap:18px;min-height:60px}
+.audio-guide{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;color:var(--brass-2);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;border-radius:var(--r)}
+.audio-guide:hover,.audio-guide:focus-visible{color:var(--paper-l)}
 .logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
 .logo-main{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.08em}
 .logo-sub{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--brass-2);margin-top:4px}
@@ -344,9 +346,15 @@ dialog::backdrop{background:rgba(7,11,20,.88)}
 }
 
 /* ───────── 반응형 ───────── */
+@media (min-width:1081px) and (max-width:1199px){
+  .header-inner{gap:12px}
+  .tjm--021{--tjm-gap:18px}
+}
+@media (max-width:480px), (min-width:1081px) and (max-width:1199px){
+  .audio-guide span{display:none}
+}
 @media (max-width: 1080px){
   .main-nav{display:none}
-  .header-inner > .btn{margin-left:auto}
   .do-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .it-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .phone-screen{width:220px}
@@ -366,6 +374,7 @@ dialog::backdrop{background:rgba(7,11,20,.88)}
   .proto-banner{font-size:12px;padding:6px 12px}
   .header-inner{min-height:54px;gap:12px}
   .logo-main{font-size:15px}
+  .header-inner .btn--sm{padding-inline:10px}
   .hero{min-height:calc(100svh - 90px);max-height:760px}
   .hero-inner{padding-top:90px;padding-bottom:84px}
   .hero-title{font-size:clamp(34px,10.4vw,44px)}
@@ -409,6 +418,14 @@ dialog::backdrop{background:rgba(7,11,20,.88)}
   .lb-fig{max-width:94vw}
   .tour-head{padding:10px 10px 10px 16px}
   .tour-title{font-size:16px}
+}
+@media (max-width:400px){
+  .header-inner{padding-inline:12px;gap:6px}
+  .header-inner .logo-main{font-size:clamp(12px,4vw,15px);letter-spacing:.04em}
+}
+@media (max-width:350px){
+  .header-inner{gap:4px}
+  .header-inner .btn--sm{padding-inline:7px;font-size:13px}
 }
 .it:has(.ph.no-photo) .it-m{display:none}
 
