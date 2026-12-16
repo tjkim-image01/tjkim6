@@ -1,10 +1,19 @@
-/* 첫 화면에 영상 하나. 본문 스타일은 ../040/style.css. 여기에는 첫 화면만 있다. */
+/* 042 전용 스타일. 공통 본문 스타일은 ../040/style.css. */
 .hero--vid .hero__fig { inset: 0 0 0 34%; }
 .hero--vid .hero__fig video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .hero--vid .hero__fig::after { background: linear-gradient(90deg, var(--night) 0%, rgba(14, 22, 38, .72) 20%, rgba(14, 22, 38, .12) 52%, rgba(14, 22, 38, 0) 70%), linear-gradient(0deg, rgba(14, 22, 38, .6) 0, rgba(14, 22, 38, 0) 22%); }
 @media (max-width: 860px) {
   .hero--vid .hero__fig { inset: 0; }
   .hero--vid .hero__fig::after { background: linear-gradient(180deg, rgba(14, 22, 38, .74), rgba(14, 22, 38, .84)); }
+
+  /* 한 열에서는 대표 사진과 글을 스크롤 전부터 함께 표시한다. */
+  .story__in > .rv,
+  .story__fig > img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .story__fig > img { clip-path: none; }
 }
 
 /* 월간 작품 대여 */
