@@ -5,16 +5,10 @@
 @media (max-width: 860px) {
   .hero--vid .hero__fig { inset: 0; }
   .hero--vid .hero__fig::after { background: linear-gradient(180deg, rgba(14, 22, 38, .74), rgba(14, 22, 38, .84)); }
-
-  /* 한 열에서는 대표 사진과 글을 스크롤 전부터 함께 표시한다. */
-  .story__in > .rv,
-  .story__fig > img {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .story__fig > img { clip-path: none; }
 }
+
+/* 대표 사진은 화면 크기와 관계없이 처음부터 표시한다. */
+.story__fig > img { clip-path: none; transform: none; transition: none; }
 
 /* 월간 작품 대여 */
 .monthly{background:var(--night);color:var(--ivory);padding:clamp(55px,7vw,104px) 0}
