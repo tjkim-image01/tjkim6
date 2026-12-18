@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko" data-font="suit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TJKIM ARCHIVE · 연희동 작은 박물관 — 매장 · 오디오 가이드</title>
+<meta name="description" content="연희우체국 2층, 400년 고지도·고서·근현대 사료를 가까이서 읽고, 듣고, 체험하는 연희동 작은 박물관과 오디오 가이드.">
+<meta property="og:title" content="TJKIM ARCHIVE · 연희동 작은 박물관">
+<meta property="og:image" content="../021/media/posters/hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 공통 아이콘 스프라이트 (stroke-width 1.75 통일) -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7.5 5.5v13L18.5 12z" fill="currentColor"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M6.5 5.5h3.8v13H6.5zM13.7 5.5h3.8v13h-3.8z" fill="currentColor"/></symbol>
+  <symbol id="ic-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="7" rx="1.5"/><rect x="18" y="13" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="ic-keypad" viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="5.5" r="1.5"/><circle cx="12" cy="5.5" r="1.5"/><circle cx="17.5" cy="5.5" r="1.5"/><circle cx="6.5" cy="10.5" r="1.5"/><circle cx="12" cy="10.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="6.5" cy="15.5" r="1.5"/><circle cx="12" cy="15.5" r="1.5"/><circle cx="17.5" cy="15.5" r="1.5"/><circle cx="12" cy="20" r="1.5"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3.2 12h17.6"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V5.5"/><path d="M8 7.5h8M8 11.5h6"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="ic-back15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a7.5 7.5 0 1 1-7.1 5.1"/><path d="M12 2.2 8.8 5 12 7.8"/><text x="12" y="15.4" text-anchor="middle" font-size="7.2" font-weight="700" font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none">15</text></symbol>
+  <symbol id="ic-fwd15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a7.5 7.5 0 1 0 7.1 5.1"/><path d="M12 2.2 15.2 5 12 7.8"/><text x="12" y="15.4" text-anchor="middle" font-size="7.2" font-weight="700" font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none">15</text></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="ic-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="ic-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="ic-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12z"/><path d="m12.2 9.4 5 5.2m0-5.2-5 5.2"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5z"/><path d="m12 7 5 5"/><path d="M12.5 14.5 9.5 11.5"/></symbol>
+  <symbol id="ic-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#mainContent">본문으로 바로가기</a>
+
+<!-- 독립 헤더 (단일 줄, 68px 고정 높이) -->
+<header class="site-header" id="top">
+  <div class="wrap header-bar">
+    <a class="brand" href="../042/index.html" id="brandHome" title="TJKIM COLLECTION 메인(042)으로 돌아가기">
+      <span class="brand-mark" aria-hidden="true">TK</span>
+      <span class="brand-text">
+        <strong class="brand-name">TJKIM ARCHIVE</strong>
+        <span class="brand-loc mono">YEONHUI 2F · SEOUL</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#highlights" data-nav="explore">학술 사료</a>
+      <a href="#spaces" data-nav="explore">영상 탐험</a>
+      <a href="#experience" data-nav="explore">체험·코스</a>
+      <a href="#capsule" data-nav="explore">타임캡슐</a>
+      <a href="#visit" data-nav="explore">방문 안내</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-pill" id="openKeypadHeader" aria-label="현장 번호판 열기" title="매장 번호 입력">
+        <svg class="ic" aria-hidden="true"><use href="#ic-keypad"/></svg>
+        <span class="hide-sm">번호판</span>
+      </button>
+      <button type="button" class="icon-pill" id="openLangHeader" aria-label="해설 언어 선택">
+        <svg class="ic" aria-hidden="true"><use href="#ic-globe"/></svg>
+        <span id="headerLangCode" class="mono">KO</span>
+      </button>
+      <button type="button" class="btn btn--primary btn--sm" id="modeSwitchBtn" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg>
+        <span id="modeSwitchLabel">오디오 가이드</span>
+      </button>
+      <button type="button" class="icon-pill font-trigger" id="fontPickerBtn" popovertarget="fontLayer" aria-expanded="false" aria-controls="fontLayer" aria-label="글씨체 선택" title="글씨체 바꾸기">
+        <svg class="ic" aria-hidden="true"><use href="#ic-pen"/></svg>
+        <span class="font-trigger-label hide-sm" id="fontTriggerLabel">SUIT</span>
+        <svg class="ic ic--caret" aria-hidden="true"><use href="#ic-chev-d"/></svg>
+      </button>
+      <div id="fontLayer" class="font-layer" popover="auto" aria-labelledby="fontLayerTitle">
+        <div class="font-layer-head">
+          <div>
+            <h2 id="fontLayerTitle" class="font-layer-title">글씨체 선택</h2>
+            <p class="font-layer-sub">세련된 펜글씨와 현대 서체를 바로 비교해 보세요</p>
+          </div>
+          <button type="button" class="font-layer-close" id="fontLayerClose" aria-label="글씨체 창 닫기">
+            <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+          </button>
+        </div>
+
+        <div class="font-scope-bar" role="group" aria-label="글씨체 적용 범위">
+          <button type="button" class="font-scope-btn" data-font-scope="all" aria-pressed="true">전체 적용</button>
+          <button type="button" class="font-scope-btn" data-font-scope="headings" aria-pressed="false">제목·인용만</button>
+        </div>
+
+        <div class="font-layer-body" id="fontOptionList">
+          <!-- JS로 세련된 펜글씨 및 현대 서체 목록 주입 -->
+        </div>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 모바일 내비게이션 드로어 -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav class="mobile-drawer-nav" aria-label="모바일 메뉴">
+      <a href="#highlights" data-nav="explore">학술 사료</a>
+      <a href="#spaces" data-nav="explore">영상으로 걷는 창고</a>
+      <a href="#experience" data-nav="explore">몸으로 체험하기 · 코스</a>
+      <a href="#capsule" data-nav="explore">태어난 해 타임캡슐</a>
+      <a href="#visit" data-nav="explore">방문 안내 · 예약</a>
+      <button type="button" class="mobile-drawer-guide" id="mobileGuideBtn">
+        <svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg>
+        <span>전체 오디오 가이드 (56편)</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="mainContent">
+
+  <!-- =========================================================
+       VIEW A: 매장 · 지식 박물관 탐험 모드 (기본)
+       ========================================================= -->
+  <div id="exploreView" class="view-explore">
+
+    <!-- 1. 비대칭 분할 히어로 (초기 뷰포트 안에 완결) -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">YEONHUI POST OFFICE 2F · OPEN ARCHIVE</p>
+          <h1 id="heroTitle" class="hero-title">400년 기록을 <span class="nb">가까이서 만나는,</span><br>연희동 작은 박물관</h1>
+          <p class="hero-sub">연희우체국 2층에 모인 고지도·고서·근현대 사료 9,136점. 책과 기록 속에 머물던 역사를 눈앞에서 읽고, 듣고, 천천히 들여다보는 열린 공간입니다.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn--primary" id="heroGuideCta">
+              <svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg>
+              <span>오디오 가이드 시작</span>
+            </button>
+            <button type="button" class="btn btn--outline" id="openTourBtn">
+              <svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg>
+              <span>1분 매장 영상</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-video-frame">
+            <video id="heroVideo" class="hero-video" autoplay muted loop playsinline width="1280" height="720"
+              poster="../021/media/posters/hero.jpg"
+              data-src-lg="../021/media/hero-1080.mp4"
+              data-src-sm="../021/media/hero-720.mp4"
+              aria-label="연희우체국 2층 매장 내부 고서와 고지도 서가 영상"></video>
+            <button type="button" class="video-ctrl" id="heroToggle" aria-pressed="false" aria-label="배경 영상 멈추기">
+              <svg class="ic" aria-hidden="true"><use id="heroToggleIcon" href="#ic-pause"/></svg>
+              <span id="heroToggleTxt" class="mono">PAUSE</span>
+            </button>
+            <span class="stage-caption mono">ACTUAL SPACE · SEOUL YEONHUI 2F</span>
+          </div>
+
+          <!-- 영상 속 숨은 학술 사료 3점 즉시 미리듣기 -->
+          <div class="hero-discover" aria-label="영상 속 대표 학술 사료 미리듣기">
+            <div class="hero-discover-head">
+              <span>방금 영상에 스쳐 지나간 원본 사료</span>
+              <span class="mono">AUDIO PREVIEW</span>
+            </div>
+            <div class="hero-discover-list" id="heroPreviewList">
+              <!-- JS로 3개 대표 사료 카드 주입 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 박물관 아카이브 지표 띠 (여백과 숫자로만 호흡) -->
+    <section class="metrics-band" aria-label="아카이브 현황">
+      <div class="wrap metrics-grid">
+        <div class="metric">
+          <span class="metric-val mono">9,136</span>
+          <span class="metric-label">고지도·고서·근현대 소장품</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono">3,187</span>
+          <span class="metric-label">한국사·조선 관련 원본 사료</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono">56<small>편</small></span>
+          <span class="metric-label">현장 음성 해설 · 약 65분</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono">14<small>개국어</small></span>
+          <span class="metric-label">외국인 방문객 다국어 해설</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 학술지·박물관급 핵심 사료 6선 (비대칭 벤토 그리드, 6셀 = 6점) -->
+    <section class="sec highlights" id="highlights" aria-labelledby="highlightsTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="highlightsTitle" class="sec-title">책과 지도 속에 남은<br>우리 문화와 역사의 장면들</h2>
+          <p class="sec-lead">국회도서관, 미국 의회도서관, 스페인 상원 도서관의 연구 자료와 대조한 대표 사료 6점입니다. 카드를 누르면 학술 출처와 음성 해설이 열립니다.</p>
+        </div>
+        <div class="bento-grid" id="highlightsGrid">
+          <!-- JS로 6개 학술 사료 벤토 카드 주입 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 영상으로 걷는 지식 창고 (비디오 × 오디오 가이드 통합 워크벤치) -->
+    <section class="sec spaces" id="spaces" aria-labelledby="spacesTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow mono">VIDEO × AUDIO ARCHIVE EXPLORER</p>
+          <h2 id="spacesTitle" class="sec-title">영상 속 그 책장, 무엇이 숨어 있을까요?</h2>
+          <p class="sec-lead">겉보기엔 빼곡한 서가와 진열대지만, 구역을 골라 해설을 켜는 순간 56편의 숨은 역사가 드러납니다.</p>
+        </div>
+
+        <!-- 단일 줄 접근성 탭 (Modern Web Guidance 패턴) -->
+        <div class="space-tabs-wrap">
+          <div class="space-tabs scroller" id="spaceTablist" role="tablist" aria-label="매장 구역 선택">
+            <!-- JS로 6개 공간 탭 생성 -->
+          </div>
+        </div>
+
+        <!-- 비디오 + 해당 구역 실제 오디오 가이드 목록 -->
+        <div class="workbench" id="spaceWorkbench" role="tabpanel" aria-labelledby="tab-books">
+          <div class="wb-video-col">
+            <div class="wb-video-box">
+              <video id="zoneVideo" class="wb-video" loading="lazy" muted loop playsinline preload="none" width="1280" height="720" poster="../021/media/posters/books.jpg" aria-label="선택한 구역의 실제 매장 영상"></video>
+              <button type="button" class="video-ctrl" id="zoneVideoToggle" aria-pressed="false" aria-label="구역 영상 재생 또는 멈춤">
+                <svg class="ic" aria-hidden="true"><use id="zoneVideoIcon" href="#ic-pause"/></svg>
+                <span id="zoneVideoTxt" class="mono">PAUSE</span>
+              </button>
+            </div>
+            <div class="wb-meta">
+              <div class="wb-meta-top">
+                <span class="wb-code mono" id="wbZoneCode">ZONE 01</span>
+                <span class="wb-count mono" id="wbZoneCount">7 ITEMS</span>
+              </div>
+              <h3 class="wb-title" id="wbZoneTitle">고서 책장 · 서양인의 눈에 담긴 조선</h3>
+              <p class="wb-desc" id="wbZoneDesc"></p>
+              <button type="button" class="btn btn--outline btn--sm" id="wbOpenInGuide">
+                <svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg>
+                <span>이 구역 오디오 가이드로 듣기</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wb-items-col">
+            <div class="wb-items-head">
+              <span>이 장면에서 발견할 수 있는 자료</span>
+              <span class="mono" id="wbItemsHint">클릭하면 해설과 출처가 열립니다</span>
+            </div>
+            <ul class="wb-items-list" id="wbItemsList">
+              <!-- JS로 선택된 구역의 실제 044 아이템 주입 -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 역사를 몸으로 체험하는 4가지 방식 + 테마별 오디오 코스 4종 -->
+    <section class="sec experience" id="experience" aria-labelledby="expTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="expTitle" class="sec-title">눈으로 보고, 돋보기로 찾고,<br>손과 귀로 쌓는 문화 지식</h2>
+          <p class="sec-lead">지나치듯 구경하는 매장이 아니라, 120년 전 입체경과 300년 전 고지도를 직접 들여다보며 역사를 체감하는 공간입니다.</p>
+        </div>
+
+        <!-- 4컬럼 건축적 보더 그리드 (카드 박스 남발 방지) -->
+        <ol class="exp-strip">
+          <li class="exp-cell">
+            <span class="exp-no mono">01</span>
+            <h3>1904년 서울을 입체경 3D로</h3>
+            <p>남대문과 독립문 스테레오 사진 카드를 입체경에 끼우고 두 눈으로 120년 전 거리를 내려다봅니다.</p>
+            <button type="button" class="text-link" data-open-item="stereoview-seoul-1904">관련 해설 미리보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-r"/></svg></button>
+          </li>
+          <li class="exp-cell">
+            <span class="exp-no mono">02</span>
+            <h3>고지도 속 ‘한국해’와 독도 찾기</h3>
+            <p>1735년 당빌과 1784년 파리 원본 지도 위에서 프랑스어 표기 ‘Mer de Corée’와 동해 두 섬을 직접 확인합니다.</p>
+            <button type="button" class="text-link" data-open-item="asia-map-1784-mer-de-coree">관련 해설 미리보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-r"/></svg></button>
+          </li>
+          <li class="exp-cell">
+            <span class="exp-no mono">03</span>
+            <h3>장갑 끼고 만져 보는 고서와 사료</h3>
+            <p>1895년 미국에서 출판된 한국의 윷놀이 연구서, 헐버트의 대한제국 기록, 근현대 지폐 실물을 가까이서 살핍니다.</p>
+            <button type="button" class="text-link" data-open-item="culin-korean-games">관련 해설 미리보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-r"/></svg></button>
+          </li>
+          <li class="exp-cell">
+            <span class="exp-no mono">04</span>
+            <h3>이어폰 하나로 56편 셀프 도슨트</h3>
+            <p>물건 옆 안내 번호(1~56)를 누르면 한국어 음성 56편과 다국어 해설, 학술 출처가 바로 열립니다.</p>
+            <button type="button" class="text-link" data-launch-course="all">전체 가이드 열기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-r"/></svg></button>
+          </li>
+        </ol>
+
+        <!-- 목적별 큐레이션 오디오 코스 4종 -->
+        <div class="courses-block">
+          <div class="courses-head">
+            <h3>관심사로 골라 듣는 오디오 가이드 코스</h3>
+            <p>56편을 한 번에 다 듣지 않아도 됩니다. 머무는 시간과 관심사에 맞는 코스를 누르면 바로 시작됩니다.</p>
+          </div>
+          <div class="course-grid" id="courseGrid">
+            <!-- JS로 4개 테마 코스 카드 주입 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 타임캡슐: 내가 태어난 해의 기록 찾기 -->
+    <section class="sec capsule" id="capsule" aria-labelledby="capsuleTitle">
+      <div class="wrap">
+        <div class="capsule-panel">
+          <div class="capsule-head">
+            <div>
+              <h2 id="capsuleTitle" class="sec-title">내가 태어난 해의 기록 찾기</h2>
+              <p class="sec-lead">소장 아카이브 1,870점 가운데 그해 실제로 인쇄되거나 만들어진 지도·책·판화를 찾아보세요.</p>
+            </div>
+            <div class="year-picker">
+              <label for="yearInput" class="year-label mono">SELECT YEAR</label>
+              <div class="year-controls">
+                <button type="button" class="step-btn" data-year-step="-1" aria-label="한 해 전">−</button>
+                <input id="yearInput" class="year-input mono" type="number" inputmode="numeric" min="1920" max="2010" value="1988">
+                <button type="button" class="step-btn" data-year-step="1" aria-label="한 해 뒤">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-box">
+            <div class="histo" id="yearHisto" aria-hidden="true"></div>
+            <input id="yearRange" class="year-range" type="range" min="1920" max="2010" step="1" value="1988" aria-label="연도 선택 슬라이더">
+            <div class="slider-ticks mono"><span>1920</span><span>1950</span><span>1980</span><span>2010</span></div>
+          </div>
+
+          <p class="capsule-status" id="capsuleStatus" aria-live="polite"></p>
+          <div class="capsule-grid" id="capsuleGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 수집가의 시선 + 방문 안내 · 예약 · FAQ -->
+    <section class="sec visit" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap">
+        <!-- 대표 철학 (간결한 에디토리얼 띠) -->
+        <article class="collector-band" aria-labelledby="collectorTitle">
+          <figure class="collector-photo">
+            <img src="../038/resources/real/대표사진/편집/R-01_a.jpg" width="540" height="675" alt="연희동 아카이브 책장 앞의 김태진 대표" loading="lazy">
+          </figure>
+          <div class="collector-copy">
+            <p class="eyebrow mono">COLLECTOR'S NOTE</p>
+            <h2 id="collectorTitle" class="collector-title">낡은 코트 안의 다이아를 찾는 일</h2>
+            <blockquote class="collector-quote">
+              <p>“같은 물건을 보고도 누구는 낡은 코트를 보고, 누구는 그 안의 다이아를 봅니다. 한 해 60번 가까이 비행기를 타며 모은 자료가 지금 박물관과 이 방에 함께 있습니다.”</p>
+              <footer>김태진 대표 · TJKIM COLLECTION · 계간 『고지도』 창간</footer>
+            </blockquote>
+            <p class="collector-sub">화려하게 꾸며진 화랑은 아니지만, 책장 하나 서랍 하나를 열 때마다 우리 역사와 세계 문화의 원형을 만나는 지식 창고로 열려 있습니다.</p>
+          </div>
+        </article>
+
+        <!-- 방문 안내 + 예약 폼 + 자주 묻는 질문 -->
+        <div class="visit-layout">
+          <div class="visit-info">
+            <h2 id="visitTitle" class="sec-title">오시는 길과 방문 안내</h2>
+            <p class="sec-lead">홍대입구역과 연남동에서 이어지는 연희동 증가로, 연희우체국 건물 2층입니다. 이어폰을 챙겨 오시면 입구에서 바로 오디오 가이드를 들으실 수 있습니다.</p>
+
+            <dl class="info-list">
+              <div><dt>주소</dt><dd>서울특별시 서대문구 증가로 12 연희우체국 2층</dd></div>
+              <div><dt>전화</dt><dd><a class="mono" href="tel:025819962">02-581-9962</a></dd></div>
+              <div><dt>이메일</dt><dd><a class="mono" href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a></dd></div>
+              <div><dt>운영 안내</dt><dd>방문 전 예약 또는 전화로 열람 가능 시간을 확인해 주세요.</dd></div>
+              <div><dt>운영사</dt><dd>(주)티메카코리아 · TJKIM COLLECTION</dd></div>
+            </dl>
+
+            <figure class="visit-map" aria-labelledby="visitMapCaption">
+              <div class="visit-map__head"><span>YEONHUI FIELD NOTES</span><span>서울 · 연희동</span></div>
+              <img src="assets/yeonhui-map.svg" alt="연희동우체국과 TJKIM ARCHIVE 위치 약도. 증가로 12, 우체국 건물 2층에 있습니다." loading="lazy" width="1000" height="750">
+              <figcaption id="visitMapCaption"><span><b>연희동우체국 2층</b><br>서울 서대문구 증가로 12</span><span class="visit-map__note">방문 안내를 위한 약도입니다.<br>자세한 길은 지도에서 확인해 주세요.</span></figcaption>
+              <p class="visit-map__credit">지도 자료 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a></p>
+            </figure>
+
+            <div class="map-btns">
+              <a class="btn btn--outline btn--sm" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%A6%9D%EA%B0%80%EB%A1%9C%2012" target="_blank" rel="noopener">네이버 지도</a>
+              <a class="btn btn--outline btn--sm" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%A6%9D%EA%B0%80%EB%A1%9C%2012" target="_blank" rel="noopener">카카오맵</a>
+              <a class="btn btn--outline btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=12+Jeungga-ro+Seodaemun-gu+Seoul" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+
+            <div class="faq-box">
+              <h3>자주 묻는 질문</h3>
+              <details>
+                <summary>사지 않고 구경이나 자료 열람만 해도 되나요?</summary>
+                <p>물론입니다. 박물관이나 서점에 들르듯 천천히 둘러보시고 오디오 가이드를 들으며 한국 문화와 세계 사료를 감상하실 수 있습니다.</p>
+              </details>
+              <details>
+                <summary>오디오 가이드는 매장에서 어떻게 이용하나요?</summary>
+                <p>별도 앱 설치 없이 이 웹사이트의 [오디오 가이드] 버튼이나 매장 내 안내 번호판을 이용해 휴대폰으로 바로 들으실 수 있습니다. 개인 이어폰을 지참하시면 더욱 쾌적합니다.</p>
+              </details>
+              <details>
+                <summary>고서나 고지도를 직접 만져 보거나 입체경을 써 볼 수 있나요?</summary>
+                <p>1904년 서울 스테레오 사진은 매장 입체경으로 직접 감상하실 수 있습니다. 원본 고서와 고지도는 보존을 위해 현장 안내와 장갑 착용 후 열람을 도와드립니다.</p>
+              </details>
+              <details>
+                <summary>외국인 친구와 함께 가도 괜찮을까요?</summary>
+                <p>오디오 가이드에서 영어, 일본어, 중국어, 프랑스어, 독일어 등 14개 언어로 번역된 해설과 음성을 지원합니다.</p>
+              </details>
+            </div>
+          </div>
+
+          <div class="visit-form-card">
+            <h3>방문 예약 요청</h3>
+            <p class="form-intro">아담한 아카이브 공간이라 쾌적한 관람과 체험 안내를 위해 방문 전 일정을 남겨 주시면 준비해 둡니다.</p>
+            <form id="bookForm" class="book-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fDate">방문 날짜</label>
+                  <input id="fDate" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="fTime">희망 시간</label>
+                  <select id="fTime" name="time" required>
+                    <option value="">시간 선택</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:30">14:30</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:30">17:30</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="fName">성함 또는 별명</label>
+                  <input id="fName" name="name" type="text" maxlength="24" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="fPeople">인원</label>
+                  <select id="fPeople" name="people">
+                    <option value="1">1명</option>
+                    <option value="2" selected>2명</option>
+                    <option value="3">3명</option>
+                    <option value="4">4명</option>
+                    <option value="5">5명 이상 (단체 문의)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fInterest">관심 분야 <span class="opt">(선택)</span></label>
+                <select id="fInterest" name="interest">
+                  <option value="전체 관람">전체 관람 · 오디오 가이드</option>
+                  <option value="한국 고지도·고서">한국 고지도 · 조선 관련 고서</option>
+                  <option value="근현대 사료·화폐">대한제국 · 한국 근현대 사료</option>
+                  <option value="세계 판화·아트북">세계 올림픽 포스터 · 판화 · 아트북</option>
+                  <option value="연구·전시·교육 문의">학술 연구 · 전시 대여 · 교육 문의</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fMemo">보고 싶은 자료나 궁금한 점 <span class="opt">(선택)</span></label>
+                <textarea id="fMemo" name="memo" rows="3" maxlength="240" placeholder="예: 1735년 조선왕국전도와 1904년 서울 입체 사진을 보고 싶습니다."></textarea>
+              </div>
+
+              <p class="form-err" id="fErr" role="alert" hidden></p>
+              <button type="submit" class="btn btn--primary btn--full">방문 일정 남기기</button>
+              <p class="form-note">현재 시안 버전으로 입력 내용은 외부 전송 없이 이 브라우저에만 보관됩니다.</p>
+              <p class="form-done" id="fDone" role="status" hidden></p>
+            </form>
+
+            <div class="saved-bookings" id="savedBookings" hidden>
+              <h4>내 예약 메모</h4>
+              <ul id="savedBookingList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /#exploreView -->
+
+
+  <!-- =========================================================
+       VIEW B: 통합 현장 오디오 가이드 모드 (044 전면 개편)
+       ========================================================= -->
+  <section id="guideView" class="view-guide" aria-labelledby="guideTitle" hidden>
+    <div class="wrap">
+      <div class="guide-hero">
+        <div class="guide-hero-top">
+          <button type="button" class="back-explore-btn" id="backToExploreBtn">
+            <svg class="ic" aria-hidden="true"><use href="#ic-chev-l"/></svg>
+            <span>매장 소개로 돌아가기</span>
+          </button>
+          <div class="guide-tools-inline">
+            <button type="button" class="btn btn--outline btn--sm" id="guideKeypadBtn">
+              <svg class="ic" aria-hidden="true"><use href="#ic-keypad"/></svg>
+              <span>번호 누르기</span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm" id="guideLangBtn">
+              <svg class="ic" aria-hidden="true"><use href="#ic-globe"/></svg>
+              <span id="guideLangLabel">한국어</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="guide-title-row">
+          <div>
+            <h1 id="guideTitle" class="guide-title">연희 2층 오디오 가이드</h1>
+            <p class="guide-sub" id="guideSubtitle">매장 물건 옆 번호(1~56)를 입력하거나, 주제별 코스로 56편의 문화·역사 해설을 들어 보세요.</p>
+          </div>
+          <div class="guide-progress-card">
+            <div class="gp-top">
+              <span class="gp-label">나의 탐험 기록</span>
+              <strong class="mono" id="heardSummary">0 / 56</strong>
+            </div>
+            <div class="gp-bar" aria-hidden="true"><span id="heardBarFill"></span></div>
+            <p class="gp-note" id="guideLangNotice">한국어 음성 56편 지원 · 14개 언어 번역 제공</p>
+          </div>
+        </div>
+
+        <!-- 코스 필터 + 구역 필터 + 검색 -->
+        <div class="guide-controls">
+          <div class="course-pills scroller" id="guideCoursePills" role="group" aria-label="추천 코스 선택">
+            <!-- JS 생성 -->
+          </div>
+          <div class="guide-search-row">
+            <div class="search-field">
+              <svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>
+              <label class="sr-only" for="guideSearchInput">작품 제목, 번호, 역사 키워드 검색</label>
+              <input id="guideSearchInput" type="search" placeholder="작품명, 안내 번호(예: 31), 조선·독도·지도 검색">
+            </div>
+            <select id="guideZoneSelect" class="zone-select" aria-label="매장 구역 필터">
+              <option value="">전체 구역 (10곳)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 작품 갤러리 그리드 -->
+      <div class="guide-result-bar">
+        <span id="guideCountLabel" class="mono">56 ITEMS</span>
+        <button type="button" class="text-link" id="guideResetFilter" hidden>필터 초기화</button>
+      </div>
+      <div class="guide-grid" id="guideGrid">
+        <!-- JS로 비주얼 아카이브 카드 주입 -->
+      </div>
+      <div class="guide-empty" id="guideEmpty" hidden>
+        <p>조건에 맞는 해설 자료를 찾지 못했습니다.</p>
+        <button type="button" class="btn btn--outline btn--sm" id="guideEmptyReset">전체 56편 다시 보기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>TJKIM ARCHIVE · YEONHUI 2F</strong>
+      <span>서울특별시 서대문구 증가로 12 연희우체국 2층 · (주)티메카코리아</span>
+    </div>
+    <div class="footer-meta">
+      <span class="mono">AUDIO VOICE: TYPECAST PRACTICE · ARCHIVE V2 (047)</span>
+      <a href="../index.html">기획안 목록</a>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     상시 플로팅 미니 오디오 플레이어 (모드 전환해도 끊기지 않음)
+     ========================================================= -->
+<aside class="mini-player" id="miniPlayer" aria-label="오디오 가이드 재생기" hidden>
+  <div class="mp-progress" aria-hidden="true"><span id="mpProgressFill"></span></div>
+  <div class="wrap mp-inner">
+    <button type="button" class="mp-info" id="mpOpenDossier" aria-label="재생 중인 작품 해설 자세히 보기">
+      <img id="mpThumb" class="mp-thumb" alt="" width="44" height="44">
+      <div class="mp-text">
+        <span class="mp-kicker mono"><span id="mpNo">NO. 31</span> · <span id="mpZone">고서 책장</span></span>
+        <strong class="mp-title" id="mpTitle">작품 제목</strong>
+      </div>
+    </button>
+
+    <div class="mp-controls">
+      <button type="button" class="mp-btn" id="mpBack15" aria-label="15초 뒤로">
+        <svg class="ic" aria-hidden="true"><use href="#ic-back15"/></svg>
+      </button>
+      <button type="button" class="mp-play" id="mpPlayBtn" aria-label="재생 또는 일시정지">
+        <svg class="ic" aria-hidden="true"><use id="mpPlayIcon" href="#ic-play"/></svg>
+      </button>
+      <button type="button" class="mp-btn" id="mpFwd15" aria-label="15초 앞으로">
+        <svg class="ic" aria-hidden="true"><use href="#ic-fwd15"/></svg>
+      </button>
+      <div class="mp-seek-wrap">
+        <span class="mono mp-time" id="mpCur">0:00</span>
+        <input id="mpSeek" class="mp-seek" type="range" min="0" max="100" step="1" value="0" aria-label="재생 위치 조절">
+        <span class="mono mp-time" id="mpDur">0:00</span>
+      </div>
+      <button type="button" class="mp-speed mono" id="mpSpeedBtn" aria-label="재생 속도 변경">1×</button>
+      <button type="button" class="mp-btn" id="mpNextBtn" aria-label="다음 이야기 듣기" title="다음 이야기">
+        <svg class="ic" aria-hidden="true"><use href="#ic-chev-r"/></svg>
+      </button>
+      <button type="button" class="mp-btn mp-close" id="mpCloseBtn" aria-label="재생기 닫기">
+        <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- =========================================================
+     DIALOG 1: 학예사 감정 노트 & 작품 오디오 상세 (Dossier)
+     ========================================================= -->
+<dialog class="dlg dlg--dossier" id="dossierDlg" closedby="any" aria-labelledby="dossierTitle">
+  <div class="dlg-head">
+    <div class="dlg-head-meta mono">
+      <span class="badge-no" id="dosNo">NO. 31</span>
+      <span id="dosZone">고서 책장</span>
+      <span id="dosItemNo" class="dim"></span>
+    </div>
+    <div class="dlg-head-actions">
+      <button type="button" class="icon-pill icon-pill--sm" id="dosLangBtn" aria-label="언어 바꾸기">
+        <svg class="ic" aria-hidden="true"><use href="#ic-globe"/></svg>
+        <span id="dosLangTxt" class="mono">KO</span>
+      </button>
+      <button type="button" class="dlg-close" data-close aria-label="닫기">
+        <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="dossier-body">
+    <!-- 좌측: 고화질 원본 ↔ 매장 위치 사진 비교 뷰어 -->
+    <div class="dossier-media">
+      <div class="dos-stage">
+        <img id="dosMainImg" src="" alt="" class="dos-img">
+        <button type="button" class="dos-zoom-btn" id="dosZoomBtn" aria-label="사진 크게 확대하기">
+          <svg class="ic" aria-hidden="true"><use href="#ic-zoom"/></svg>
+          <span>확대</span>
+        </button>
+      </div>
+      <p class="dos-photo-note" id="dosPhotoNote"></p>
+      <div class="dos-thumbs" id="dosThumbs" role="group" aria-label="사진 선택"></div>
+
+      <!-- 매장 내 위치 힌트 박스 -->
+      <div class="dos-where-box">
+        <svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg>
+        <div>
+          <strong class="dos-where-label">매장 안에서 찾는 위치</strong>
+          <p id="dosWhere"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측: 제목 + 오디오 컨트롤 + 전체 해설 대본 + 학술 출처 -->
+    <div class="dossier-content">
+      <p class="dos-label" id="dosLabel"></p>
+      <h2 id="dossierTitle" class="dos-title"></h2>
+
+      <!-- 인라인 오디오 제어 패널 -->
+      <div class="dos-audio-card" id="dosAudioCard">
+        <div class="dos-audio-top">
+          <button type="button" class="btn btn--primary btn--sm" id="dosPlayBtn">
+            <svg class="ic" aria-hidden="true"><use id="dosPlayIcon" href="#ic-play"/></svg>
+            <span id="dosPlayTxt">해설 듣기</span>
+          </button>
+          <span class="mono dos-audio-dur" id="dosAudioDur">01:30</span>
+          <span class="dos-audio-lang" id="dosAudioLangNote"></span>
+        </div>
+        <p class="dos-no-audio" id="dosNoAudio" hidden>선택한 언어의 음성은 준비 중입니다. 아래 번역된 해설 글을 읽으실 수 있습니다.</p>
+      </div>
+
+      <p class="dos-draft-notice" id="dosDraftNotice" hidden>AI 번역 초안입니다. 고유명사와 역사 용어는 검수 진행 중입니다.</p>
+
+      <!-- 해설 본문 -->
+      <div class="dos-script" id="dosScript"></div>
+
+      <!-- 이어지는 질문 -->
+      <div class="dos-after" id="dosAfterBox" hidden>
+        <span class="mono">CURATOR'S QUESTION</span>
+        <p id="dosAfter"></p>
+      </div>
+
+      <!-- 학술 출처 및 참고 자료 -->
+      <div class="dos-sources" id="dosSourcesBox" hidden>
+        <h3>학술 출처 및 검증 기관</h3>
+        <ul id="dosSourcesList"></ul>
+      </div>
+
+      <!-- 다음 작품으로 이동 -->
+      <div class="dos-nav">
+        <button type="button" class="btn btn--outline btn--sm" id="dosPrevBtn">
+          <svg class="ic" aria-hidden="true"><use href="#ic-chev-l"/></svg>
+          <span>이전 사료</span>
+        </button>
+        <button type="button" class="btn btn--outline btn--sm" id="dosNextBtn">
+          <span>다음 사료</span>
+          <svg class="ic" aria-hidden="true"><use href="#ic-chev-r"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG 2: 현장 안내 번호 키패드 + 매장 구역 약도
+     ========================================================= -->
+<dialog class="dlg dlg--keypad" id="keypadDlg" closedby="any" aria-labelledby="keypadTitle">
+  <div class="dlg-head">
+    <h2 id="keypadTitle" class="dlg-title">매장 안내 번호 입력</h2>
+    <button type="button" class="dlg-close" data-close aria-label="닫기">
+      <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <div class="keypad-body">
+    <div class="pad-col">
+      <div class="pad-display mono" id="padDisplay" aria-live="polite"><span class="pad-ph">번호 입력</span></div>
+      <p class="pad-msg" id="padMsg" aria-live="polite">매장 물건 옆 번호(1~56)를 누르면 위치와 해설이 열립니다.</p>
+      <div class="pad-grid" id="padGrid">
+        <button type="button" data-d="1">1</button>
+        <button type="button" data-d="2">2</button>
+        <button type="button" data-d="3">3</button>
+        <button type="button" data-d="4">4</button>
+        <button type="button" data-d="5">5</button>
+        <button type="button" data-d="6">6</button>
+        <button type="button" data-d="7">7</button>
+        <button type="button" data-d="8">8</button>
+        <button type="button" data-d="9">9</button>
+        <button type="button" id="padDel" aria-label="지우기"><svg class="ic" aria-hidden="true"><use href="#ic-del"/></svg></button>
+        <button type="button" data-d="0">0</button>
+        <button type="button" class="pad-go" id="padGo">열기</button>
+      </div>
+    </div>
+    <div class="map-col">
+      <h3>연희 2층 매장 구역 약도</h3>
+      <p class="map-note">구역을 눌러도 해당 구역의 오디오 가이드로 바로 이동합니다.</p>
+      <div class="floor-map" id="floorMap"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG 3: 14개 언어 선택
+     ========================================================= -->
+<dialog class="dlg dlg--lang" id="langDlg" closedby="any" aria-labelledby="langDlgTitle">
+  <div class="dlg-head">
+    <h2 id="langDlgTitle" class="dlg-title">해설 언어 선택 (14 Languages)</h2>
+    <button type="button" class="dlg-close" data-close aria-label="닫기">
+      <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <div class="lang-body">
+    <p class="lang-note">한국어·영어·일본어·중국어(일부)는 음성과 글을 함께 제공하며, 그 외 10개 언어는 번역 해설 글을 제공합니다.</p>
+    <div class="lang-grid" id="langGrid"></div>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG 4: 1분 매장 영상 투어
+     ========================================================= -->
+<dialog class="dlg dlg--video" id="tourDlg" closedby="any" aria-labelledby="tourDlgTitle">
+  <div class="dlg-head">
+    <h2 id="tourDlgTitle" class="dlg-title">1분 매장 둘러보기 <span class="mono dim">9 SCENES · MUTE</span></h2>
+    <button type="button" class="dlg-close" data-close aria-label="닫기">
+      <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <div class="tour-video-wrap">
+    <video id="tourVideo" controls playsinline preload="none" width="1280" height="720" poster="../021/media/posters/tour.jpg" data-src="../021/media/tour-1min.mp4"></video>
+    <p class="tour-video-cap">입구 포스터 벽 → 창가 진열대 → 매장 중앙 → 유리 진열장 → 1904 입체 사진 → 고지도·지구본 → 고서 서가 → 아트북 서가 → 안쪽 수장실</p>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG 5: 타임캡슐 소장품 상세
+     ========================================================= -->
+<dialog class="dlg dlg--capsule" id="capsuleDlg" closedby="any" aria-labelledby="capDlgTitle">
+  <div class="dlg-head">
+    <span class="mono dim" id="capDlgNo">ITEM</span>
+    <button type="button" class="dlg-close" data-close aria-label="닫기">
+      <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <div class="capsule-dlg-body" id="capDlgBody"></div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG 6: 고화질 사진 확대 (Lightbox)
+     ========================================================= -->
+<dialog class="dlg dlg--lightbox" id="lightboxDlg" closedby="any" aria-label="사진 크게 보기">
+  <button type="button" class="lb-close" data-close aria-label="닫기">
+    <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</dialog>
+
+<!-- 단일 글로벌 오디오 엘리먼트 -->
+<audio id="globalAudio" preload="none"></audio>
+
+<script src="../assets/items-photo.js"></script>
+<script src="../assets/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

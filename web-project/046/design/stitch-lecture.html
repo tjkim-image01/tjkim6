@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>01-1 수집 본능과 인간의 본능 | 수집인문학 아카데미</title>
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#2b3137",
+            "primary-container": "#13294b",
+            "surface-variant": "#dde3eb",
+            "tertiary": "#231000",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#33476a",
+            "surface-container": "#e8eef6",
+            "surface-container-high": "#e3e9f1",
+            "on-surface": "#161c22",
+            "on-tertiary-fixed-variant": "#633f18",
+            "secondary-fixed": "#d6e3ff",
+            "outline-variant": "#c4c6cf",
+            "on-tertiary-container": "#b6875a",
+            "background": "#f6f9ff",
+            "surface-container-highest": "#dde3eb",
+            "inverse-on-surface": "#ebf1f9",
+            "tertiary-container": "#402200",
+            "secondary-fixed-dim": "#a9c7ff",
+            "surface-tint": "#4b5f84",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#8fb7fd",
+            "on-secondary-fixed-variant": "#144685",
+            "on-primary-fixed": "#021b3d",
+            "surface-bright": "#f6f9ff",
+            "surface-container-low": "#eef4fc",
+            "secondary": "#335e9e",
+            "surface-dim": "#d4dbe2",
+            "tertiary-fixed-dim": "#f1bc8b",
+            "on-secondary-container": "#154785",
+            "outline": "#74777f",
+            "surface": "#f6f9ff",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "primary-fixed": "#d7e3ff",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#44474e",
+            "inverse-primary": "#b2c7f1",
+            "on-secondary-fixed": "#001b3d",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#7d91b9",
+            "on-tertiary-fixed": "#2d1600",
+            "tertiary-fixed": "#ffdcbe",
+            "primary": "#001432",
+            "primary-fixed-dim": "#b2c7f1",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#161c22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Pretendard"],
+            "label-lg": ["Pretendard"],
+            "display-lg": ["Pretendard"],
+            "body-sm": ["Pretendard"],
+            "label-sm": ["Pretendard"],
+            "headline-md": ["Pretendard"],
+            "label-md": ["Pretendard"],
+            "display-lg-mobile": ["Pretendard"],
+            "headline-sm": ["Pretendard"],
+            "headline-lg": ["Pretendard"],
+            "body-md": ["Pretendard"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "42px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .prose-reading {
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface sticky top-0 w-full z-50 h-16 shadow-sm">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-8 h-full">
+<div class="flex items-center gap-8">
+<a class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">수집인문학 아카데미</a>
+<nav class="hidden md:flex items-center gap-7">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">강의실</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">아카이브</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">인문학 노트</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">수집가 게임</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="검색" class="p-2 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<a class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-secondary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">나의 학습</a>
+</div>
+</div>
+</header>
+<!-- Breadcrumb & Completion Strip -->
+<div class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<nav aria-label="현재 위치" class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<a class="hover:text-secondary transition-colors" href="#">홈</a>
+<span class="text-outline">/</span>
+<a class="hover:text-secondary transition-colors" href="#">1부 인간은 왜 수집하는가</a>
+<span class="text-outline">/</span>
+<span class="text-primary font-semibold">01-1 수집 본능과 인간의 본능</span>
+</nav>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary-container text-label-md font-label-md hover:border-secondary hover:bg-surface-container-low transition-all duration-200 self-start sm:self-auto" id="completeToggleBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="completeIcon">check_circle</span>
+<span id="completeText">학습 완료 표시</span>
+</button>
+</div>
+</div>
+<!-- Main 2-Column Split Studio -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8">
+<div class="flex flex-col lg:flex-row gap-8 items-start">
+<!-- Left Sticky Column (46% width) -->
+<aside class="w-full lg:w-[46%] lg:sticky lg:top-24 flex flex-col gap-5">
+<!-- 16:9 HTML5 Video Player Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<div class="relative aspect-video bg-primary-container group">
+<img class="w-full h-full object-cover opacity-85" data-alt="A serene, museum-grade archival study table illuminated by soft natural gallery light, displaying an open 17th-century Dutch leather-bound book and an antique 18th-century map of Korea. Deep cobalt navy and crisp off-white tones dominate the minimalist, scholarly atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpEl5J9q9nELVvQFZgq3n_2ymn6z9BW643nMImgT0y0j4A-KpSmRuCXRR-XcVdFeeYk6u_VWPUlOwLt8oE6PltHVsO9ccFyPTt1Trr_vLpUqZXDKbMXA4CD7G_c30DxMZCyT0XL3Zz9Oy0WX3E_b-Xf1EwfY3vrAtBsfc3M6IOvzTkZZ_FOH6pHqPEqKsKW7k6V2xErD-SJhvxCwEsKpiOTYoeG-27r-qw2fkRX60bIh-lju8A2vYcsftMeJ2X4g"/>
+<div class="absolute inset-0 bg-primary-container/40 flex flex-col justify-between p-4">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-full bg-primary-container/80 text-on-primary text-label-sm font-label-sm backdrop-blur-sm">EP 01-1 · 하멜 표류기에서 조선 고지도까지</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm" id="subtitleBadge">자막 ON</span>
+</div>
+<div class="flex items-center justify-center">
+<button aria-label="재생 또는 일시정지" class="w-16 h-16 rounded-full bg-surface-container-lowest/95 text-primary-container flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-200" id="playPauseBtn" type="button">
+<span class="material-symbols-outlined text-[36px]" id="playPauseIcon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="text-center px-3 py-1.5 rounded-lg bg-primary/80 text-on-primary text-body-sm font-body-sm mx-auto max-w-[90%]" id="subtitleOverlay">
+                "눈앞에 두고도 몰라본 우리의 첫 번째 기록, 1670년 암스테르담에서 시작됩니다."
+              </div>
+</div>
+</div>
+<!-- Video Controls -->
+<div class="p-4 flex flex-col gap-3">
+<!-- Progress Bar -->
+<div class="flex items-center gap-3">
+<span class="text-label-md font-label-md text-primary-container tabular-nums" id="currentTimeDisplay">05:34</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden cursor-pointer relative" id="progressBarTrack">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" id="progressBarFill" style="width: 50.1%;"></div>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">11:10</span>
+</div>
+<!-- Speed & Subtitle Controls -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+<div class="flex items-center gap-1.5">
+<span class="text-label-sm font-label-sm text-on-surface-variant mr-1">배속</span>
+<button class="speed-pill px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-label-sm font-label-sm hover:border-secondary transition-colors" data-speed="0.75" type="button">0.75x</button>
+<button class="speed-pill px-2.5 py-1 rounded-full border border-primary-container bg-primary-container text-on-primary text-label-sm font-label-sm transition-colors" data-speed="1.0" type="button">1.0x</button>
+<button class="speed-pill px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-label-sm font-label-sm hover:border-secondary transition-colors" data-speed="1.25" type="button">1.25x</button>
+<button class="speed-pill px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-label-sm font-label-sm hover:border-secondary transition-colors" data-speed="1.5" type="button">1.5x</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-secondary bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm transition-colors" id="subtitleToggleBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">subtitles</span>
+<span id="subtitleBtnText">자막 ON</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Chapter Timeline Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-label-lg font-label-lg text-primary">챕터 타임라인 (9)</h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant">클릭하여 이동</span>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant max-h-60 overflow-y-auto pr-1" id="chapterList">
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="0" data-time="00:00" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">00:00</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">눈앞에 두고도 몰라본 우리 책</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="10" data-time="01:05" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">01:05</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">수집은 타고난 본능일까</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="21" data-time="02:18" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">02:18</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">기억을 붙잡는 첫 번째 도구</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="33" data-time="03:40" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">03:40</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">1670년 암스테르담의 기록</span>
+</button>
+<button class="chapter-item active-chapter flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg bg-primary-container text-on-primary transition-colors" data-pct="50" data-time="05:34" type="button">
+<span class="text-label-md font-label-md text-primary-fixed tabular-nums w-11 shrink-0">05:34</span>
+<span class="text-body-sm font-body-sm font-semibold truncate">요동·조선 지도와 한국해</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="65" data-time="07:12" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">07:12</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">경계 너머의 시선</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="79" data-time="08:45" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">08:45</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">아카이브가 되는 순간</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="89" data-time="09:50" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">09:50</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">오늘의 수집가에게</span>
+</button>
+<button class="chapter-item flex items-center gap-3 py-2.5 px-2.5 text-left rounded-lg hover:bg-surface-container-low transition-colors" data-pct="95" data-time="10:35" type="button">
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums w-11 shrink-0">10:35</span>
+<span class="text-body-sm font-body-sm text-on-surface truncate">다음 강의 예고</span>
+</button>
+</div>
+</section>
+<!-- Artifacts Preview Strip -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-label-lg font-label-lg text-primary">이 강의의 소장품 (2)</h2>
+<span class="text-label-sm font-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">zoom_in</span>
+              클릭해서 크게 보기
+            </span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="artifact-trigger group text-left rounded-lg border border-outline-variant overflow-hidden hover:border-secondary transition-colors" data-caption="Hendrik Hamel, Journael van de ongeluckige voyagie van 't jacht de Sperwer (1670)" data-title="1670년 암스테르담판 하멜 표류기" type="button">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close-up archival photograph of a 1670 Amsterdam edition of Hendrik Hamel's journal, showing aged cream-colored rag paper, classic Dutch serif typography, and a worn leather binding under soft, even museum lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4rq6T9Qy4t7lEhLPY63mhhyN5DzR1v4uN5bpbHt8Ku3qo1MAjcdJnGRl_Ro31t8kNpfW4Fn0Tn4jb0nIW9m1BedQinFVm2p7YGUUZF0cx1xeZU_8QFAp9PI7fTQgY5gtl5gyCeKpWadTveOZWP67X6YnH7wkk-IhdlDPD-HWtfiLtPaO6Yq2SNjJ0xaj2793ysUbd1U_yMblTU1QfL41RMvnMANUwcPuY7JtoO2LFnA7jIUlJGMQxzm5uD9uUIw"/>
+<span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/90 text-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]">zoom_in</span>
+</span>
+</div>
+<div class="p-2.5">
+<p class="text-label-md font-label-md text-primary truncate">1670년 하멜 표류기</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">암스테르담 초판본</p>
+</div>
+</button>
+<button class="artifact-trigger group text-left rounded-lg border border-outline-variant overflow-hidden hover:border-secondary transition-colors" data-caption="Carte du Royaume de Kau-li ou Corée, Mer de Corée (1750)" data-title="1750년 요동·조선 지도 (한국해 표기)" type="button">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Detailed archival photograph of a 1750 French copperplate antique map of the Korean peninsula titled Royaume de Kau-li ou Corée, with delicate hand-tinted coastal borders and Mer de Corée lettering on warm ivory paper in a bright gallery setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG_PxLQHiVOHCxb4e3m8oC7shJxYWvaATawcQjhZyFPJL2bok8wzFJRNmQiY4S9NVhxrLjATt1zU6BcqbVVxCdoAFRIibinkjmOJv0-LsKe5W9JdmpAtfnewHq7xKbEVDyHw9VMcrAVxupgQmcdQLDYGl6IVWxklzHlrVgZg4K5dJkiF0xri9h11ppum3PvFJo7aCLbOLFV_8SlkXyGOrfz-z-zJbaolAvE59ct1_O2huhGAZjCNIOMJDmyn1Tvw"/>
+<span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/90 text-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]">zoom_in</span>
+</span>
+</div>
+<div class="p-2.5">
+<p class="text-label-md font-label-md text-primary truncate">1750년 조선 고지도</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">MER DE CORÉE 표기</p>
+</div>
+</button>
+</div>
+</section>
+</aside>
+<!-- Right Reading Column (54% width) -->
+<div class="w-full lg:w-[54%] flex flex-col gap-6">
+<!-- Episode Header Card -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8">
+<div class="flex items-center gap-2.5 mb-3">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary text-label-md font-label-md">01-1</span>
+<span class="text-label-md font-label-md text-secondary">1부 · 인간은 왜 수집하는가</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-primary mb-4">수집 본능과 인간의 본능</h1>
+<p class="text-headline-sm font-headline-sm text-secondary prose-reading">
+            “여러분은 무엇을 수집하고 계십니까?”
+          </p>
+</article>
+<!-- Scene 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-secondary font-semibold">SCENE 01</span>
+<h2 class="text-headline-sm font-headline-sm text-primary">눈앞에 두고도 몰라본 우리 책</h2>
+</div>
+<button class="seek-pill inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pct="0" data-seek="00:00" type="button">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              00:00 부터 재생
+            </button>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            우리는 살면서 무언가를 모으고, 간직하고, 다시 꺼내 보며 마음을 다독입니다. 오래된 사진첩이나 여행지의 입장권처럼 사소한 물건에도 지나온 시간의 온기가 고스란히 배어 있기 때문입니다.
+          </p>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            수집은 특별한 전문가만의 취미가 아니라, 사라져 가는 기억을 붙잡으려는 인간 본연의 아주 오래된 본능입니다.
+          </p>
+</article>
+<!-- Scene 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-secondary font-semibold">SCENE 02</span>
+<h2 class="text-headline-sm font-headline-sm text-primary">1670년 암스테르담의 기록</h2>
+</div>
+<button class="seek-pill inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pct="33" data-seek="03:40" type="button">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              03:40 부터 재생
+            </button>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            1670년 네덜란드 암스테르담에서 출간된 작은 책 한 권이 있습니다. 제주도에 표류했던 선원 헨드릭 하멜이 13년간의 조선 생활을 마치고 돌아가 펴낸 《하멜 표류기》입니다.
+          </p>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            이 책은 유럽 사회에 조선이라는 나라의 존재를 처음으로 생생하게 알린 소중한 기록이자, 타자의 시선으로 우리를 비추어 본 첫 번째 거울이었습니다.
+          </p>
+</article>
+<!-- Scene 3 (with Quote Box & Inline Clickable Artifact) -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 flex flex-col gap-5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-secondary font-semibold">SCENE 03</span>
+<h2 class="text-headline-sm font-headline-sm text-primary">요동·조선 지도와 한국해</h2>
+</div>
+<button class="seek-pill inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm hover:bg-secondary transition-colors" data-pct="50" data-seek="05:34" type="button">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              05:34 부터 재생
+            </button>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            1750년대에 제작된 서양의 조선 지도를 자세히 들여다보면, 한반도와 그 동쪽 바다를 가리키는 또렷한 각인을 발견할 수 있습니다.
+          </p>
+<!-- Clean Inset Quote Box -->
+<blockquote class="bg-surface-container-low border-l-4 border-secondary rounded-r-lg p-5 flex flex-col gap-1.5">
+<p class="text-headline-sm font-headline-sm text-primary tracking-wide">ROYAUME DE KAU-LI ou CORÉE</p>
+<p class="text-body-md font-body-md text-secondary font-semibold">MER DE CORÉE · 한국해</p>
+</blockquote>
+<p class="text-body-lg font-body-lg text-on-surface prose-reading">
+            옛 지도 속 활자와 바다의 이름은 단순한 종이 조각이 아닙니다. 누군가가 정성껏 수집하고 보존해 온 덕분에, 수백 년이 지난 오늘날에도 우리는 역사의 목소리를 직접 마주할 수 있습니다.
+          </p>
+<!-- Inline Clickable Artifact Image -->
+<figure class="artifact-trigger cursor-pointer group rounded-xl border border-outline-variant overflow-hidden bg-surface-container-low" data-caption="1750년 프랑스 동판화 지도 속 'ROYAUME DE KAU-LI ou CORÉE' 및 'MER DE CORÉE' 각인" data-title="1750년 요동·조선 지도 (한국해 표기)">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="High-resolution archival photograph of an 18th-century French copperplate map of Korea, highlighting the engraved text ROYAUME DE KAU-LI ou CORÉE and MER DE CORÉE in crisp dark ink on aged ivory paper, presented in a clean museum gallery style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADe_eodAmazaEjWRhhG8xZyjAWrB2npb9Evr8KybQitmROu0lKqEMBMInIaDn_yxTpFIv-8vYTqlSlhzmA5lG2SeUNZHLtGLJUQn8j4h0n7gXvYZCy7F8j_m4p1xGBeM9SuuAVO1SORjiCUzFFU8hBl4OTKl9t_y6nLcA_CxVVaiaED2YOaunkBbS4ySGOw2XT2kIzzM8yI6sEU31GTUnRibH2N3oWEOL-afiHDeUFDDFaqMJYsMy4nRjfaj46ew"/>
+<span class="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 text-primary-container text-label-sm font-label-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">zoom_in</span>
+                크게 보기
+              </span>
+</div>
+<figcaption class="px-4 py-3 text-body-sm font-body-sm text-on-surface-variant bg-surface-container-lowest border-t border-outline-variant">
+              ▲ 1750년 제작된 조선 고지도. 동쪽 바다에 'MER DE CORÉE(한국해)'가 선명하게 표기되어 있습니다.
+            </figcaption>
+</figure>
+</article>
+<!-- Bottom Reflection & Quiz Block -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-2 text-secondary mb-2">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+<h3 class="text-label-lg font-label-lg">함께 생각해 볼 질문</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface prose-reading">
+                내 책상 서랍이나 집 안 한켠에 오래도록 버리지 못하고 간직해 둔 물건이 있다면, 그것은 나에게 어떤 기억을 건네고 있나요?
+              </p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-2 text-secondary mb-2">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<h3 class="text-label-lg font-label-lg">오늘 해 볼 일</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface prose-reading">
+                가장 아끼는 소장품 한 가지를 꺼내어, 언제 어디서 내 곁에 왔는지 짧은 메모로 남겨 보세요.
+              </p>
+</div>
+</div>
+<!-- Compact 2-Question Review Quiz -->
+<div class="border-t border-outline-variant pt-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-headline-sm font-headline-sm text-primary">강의 복습 퀴즈 (2문항)</h3>
+<span class="hidden px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm" id="quizScoreBadge"></span>
+</div>
+<div class="flex flex-col gap-5">
+<!-- Q1 -->
+<div class="flex flex-col gap-2">
+<p class="text-body-md font-body-md font-semibold text-primary">1. 1670년 암스테르담에서 출간되어 유럽에 조선을 알린 기록은 무엇인가요?</p>
+<div class="flex flex-col sm:flex-row gap-2">
+<label class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-low flex-1">
+<input class="text-primary-container focus:ring-secondary" name="q1" type="radio" value="wrong"/>
+<span class="text-body-sm font-body-sm text-on-surface">동국여지승람</span>
+</label>
+<label class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-low flex-1">
+<input class="text-primary-container focus:ring-secondary" name="q1" type="radio" value="correct"/>
+<span class="text-body-sm font-body-sm text-on-surface">하멜 표류기</span>
+</label>
+</div>
+</div>
+<!-- Q2 -->
+<div class="flex flex-col gap-2">
+<p class="text-body-md font-body-md font-semibold text-primary">2. 1750년 서양 고지도에서 한반도 동쪽 바다를 가리키는 프랑스어 표기는 무엇인가요?</p>
+<div class="flex flex-col sm:flex-row gap-2">
+<label class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-low flex-1">
+<input class="text-primary-container focus:ring-secondary" name="q2" type="radio" value="correct"/>
+<span class="text-body-sm font-body-sm text-on-surface">MER DE CORÉE</span>
+</label>
+<label class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-low flex-1">
+<input class="text-primary-container focus:ring-secondary" name="q2" type="radio" value="wrong"/>
+<span class="text-body-sm font-body-sm text-on-surface">OCEANUS ORIENTALIS</span>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-5 flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-secondary transition-colors" id="checkQuizBtn" type="button">
+                정답 확인하기
+              </button>
+<span class="text-body-sm font-body-sm text-on-surface-variant" id="quizFeedback"></span>
+</div>
+</div>
+</section>
+<!-- Previous / Next Episode Navigation -->
+<div class="flex items-center justify-between gap-4 pt-2">
+<a class="px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-label-lg font-label-lg hover:border-secondary hover:text-primary transition-colors inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>목록으로</span>
+</a>
+<a class="px-5 py-3 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-secondary transition-colors inline-flex items-center gap-2" href="#">
+<span>다음 강의: 01-2 인류의 기억과 기록</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface w-full border-t border-outline-variant dark:border-outline mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<div class="flex flex-col items-center md:items-start gap-1">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">수집인문학 아카데미</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 수집인문학 아카데미 (TJKIM Collection). All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">이용약관</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">개인정보처리방침</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">자주 묻는 질문</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">문의하기</a>
+</div>
+</div>
+</footer>
+<!-- Artifact Zoom Lightbox Modal -->
+<div class="fixed inset-0 z-50 hidden bg-primary/80 backdrop-blur-sm flex items-center justify-center p-4" id="artifactModal">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant max-w-3xl w-full overflow-hidden shadow-xl">
+<div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+<h3 class="text-headline-sm font-headline-sm text-primary" id="modalTitle">소장품 상세 보기</h3>
+<button aria-label="닫기" class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-4 flex items-center justify-center">
+<img class="max-h-[665px] w-auto rounded-lg object-contain" data-alt="Enlarged archival museum view of a 17th-century Dutch book or 18th-century Korean map on crisp off-white gallery mount, illuminated by soft diffused lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwR5y2GppEfhmjQ2x9h9DALqiq7DrJuCHDRScGlEY_aNgPCXjITZFQxpNgLWZGVpjLQZao65zuE7m3cxn9YulzUL_tqM1G0pds-7agQ_6CBqL0AEaG7u0nziWMBAbN0lmnnsukNdCk3Lya4n-0qN3Ms9K7CknGYlLNKySjyKHEahAq4g5RmHzo4IcVAbvv_glMlDaXo5Z5qlms_IURPadQCtqdZZMgJQcjTjv9hg27ZhSrLEZej0D2lz3Zt4fCZQ"/>
+</div>
+<div class="px-5 py-4 border-t border-outline-variant">
+<p class="text-body-md font-body-md text-on-surface-variant" id="modalCaption"></p>
+</div>
+</div>
+</div>
+<script>
+    // Completion toggle
+    const completeToggleBtn = document.getElementById('completeToggleBtn');
+    const completeText = document.getElementById('completeText');
+    let isCompleted = false;
+    completeToggleBtn.addEventListener('click', () => {
+      isCompleted = !isCompleted;
+      if (isCompleted) {
+        completeToggleBtn.classList.remove('bg-surface-container-lowest', 'text-primary-container', 'border-outline-variant');
+        completeToggleBtn.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+        completeText.textContent = '학습 완료됨';
+      } else {
+        completeToggleBtn.classList.add('bg-surface-container-lowest', 'text-primary-container', 'border-outline-variant');
+        completeToggleBtn.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+        completeText.textContent = '학습 완료 표시';
+      }
+    });
+
+    // Video Play/Pause
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    let isPlaying = false;
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    });
+
+    // Playback Speed Pills
+    const speedPills = document.querySelectorAll('.speed-pill');
+    speedPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        speedPills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+          p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        pill.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+        pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+      });
+    });
+
+    // Subtitle Toggle
+    const subtitleToggleBtn = document.getElementById('subtitleToggleBtn');
+    const subtitleBtnText = document.getElementById('subtitleBtnText');
+    const subtitleBadge = document.getElementById('subtitleBadge');
+    const subtitleOverlay = document.getElementById('subtitleOverlay');
+    let subtitlesOn = true;
+    subtitleToggleBtn.addEventListener('click', () => {
+      subtitlesOn = !subtitlesOn;
+      subtitleBtnText.textContent = subtitlesOn ? '자막 ON' : '자막 OFF';
+      subtitleBadge.textContent = subtitlesOn ? '자막 ON' : '자막 OFF';
+      subtitleOverlay.classList.toggle('hidden', !subtitlesOn);
+    });
+
+    // Chapter Timeline & Seek Pills
+    const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const chapterItems = document.querySelectorAll('.chapter-item');
+    const seekPills = document.querySelectorAll('.seek-pill');
+
+    function setActiveChapter(time, pct) {
+      currentTimeDisplay.textContent = time;
+      progressBarFill.style.width = pct + '%';
+      chapterItems.forEach(item => {
+        const isMatch = item.dataset.time === time;
+        const timeSpan = item.querySelector('span:first-child');
+        const titleSpan = item.querySelector('span:last-child');
+        if (isMatch) {
+          item.classList.add('bg-primary-container', 'text-on-primary');
+          item.classList.remove('hover:bg-surface-container-low');
+          timeSpan.classList.remove('text-on-surface-variant');
+          timeSpan.classList.add('text-primary-fixed');
+          titleSpan.classList.remove('text-on-surface');
+          titleSpan.classList.add('font-semibold');
+        } else {
+          item.classList.remove('bg-primary-container', 'text-on-primary');
+          item.classList.add('hover:bg-surface-container-low');
+          timeSpan.classList.add('text-on-surface-variant');
+          timeSpan.classList.remove('text-primary-fixed');
+          titleSpan.classList.add('text-on-surface');
+          titleSpan.classList.remove('font-semibold');
+        }
+      });
+    }
+
+    chapterItems.forEach(item => {
+      item.addEventListener('click', () => setActiveChapter(item.dataset.time, item.dataset.pct));
+    });
+    seekPills.forEach(pill => {
+      pill.addEventListener('click', () => setActiveChapter(pill.dataset.seek, pill.dataset.pct));
+    });
+
+    // Artifact Modal
+    const artifactModal = document.getElementById('artifactModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    document.querySelectorAll('.artifact-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        modalTitle.textContent = trigger.dataset.title;
+        modalCaption.textContent = trigger.dataset.caption;
+        artifactModal.classList.remove('hidden');
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => artifactModal.classList.add('hidden'));
+    artifactModal.addEventListener('click', (e) => {
+      if (e.target === artifactModal) artifactModal.classList.add('hidden');
+    });
+
+    // Quiz Check
+    const checkQuizBtn = document.getElementById('checkQuizBtn');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+
+    checkQuizBtn.addEventListener('click', () => {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      if (!q1 || !q2) {
+        quizFeedback.textContent = '두 문항 모두 선택해 주세요.';
+        return;
+      }
+      let score = 0;
+      if (q1.value === 'correct') score++;
+      if (q2.value === 'correct') score++;
+      quizScoreBadge.textContent = `${score} / 2 정답`;
+      quizScoreBadge.classList.remove('hidden');
+      quizFeedback.textContent = score === 2 ? '훌륭합니다! 오늘의 핵심 내용을 모두 정확히 이해하셨습니다.' : '아쉽습니다. 본문에서 1670년과 1750년 기록을 다시 확인해 보세요.';
+    });
+  </script>
+</body></html>

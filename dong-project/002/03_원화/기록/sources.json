@@ -1,0 +1,94 @@
+{
+  "hamel": {
+    "file": "hamel.jpg",
+    "source": "web-project/025/data/items/ABKC210620087/title.jpg"
+  },
+  "errata": {
+    "file": "errata.jpg",
+    "source": "web-project/025/data/items/ABKC210620087/errata.jpg"
+  },
+  "voyage": {
+    "file": "voyage.jpg",
+    "source": "web-project/025/data/items/AMAC231105138/title.jpg"
+  },
+  "isles": {
+    "file": "isles.jpg",
+    "source": "web-project/025/data/items/AM20130628194/map.jpg"
+  },
+  "korea": {
+    "file": "korea.jpg",
+    "source": "web-project/025/data/items/AMAC230720127/map.jpg"
+  },
+  "asia": {
+    "file": "asia.jpg",
+    "source": "web-project/025/data/items/AM1503020035U/map.jpg"
+  },
+  "seoul": {
+    "file": "seoul.jpg",
+    "source": "web-project/025/data/items/APKC250501062B/front.jpg"
+  },
+  "pottery": {
+    "file": "pottery.jpg",
+    "source": "web-project/025/data/items/APAC190216024/front.jpg"
+  },
+  "mountain": {
+    "file": "mountain.jpg",
+    "source": "web-project/025/data/items/APAC220824120A/no13.jpg"
+  },
+  "cards": {
+    "file": "cards.jpg",
+    "source": "web-project/025/data/items/APKC260209026/fronts.jpg"
+  },
+  "city": {
+    "file": "city.jpg",
+    "source": "web-project/025/data/items/APKC230615122EE/picture.jpg"
+  },
+  "post": {
+    "file": "post.jpg",
+    "source": "web-project/025/data/items/APKC230615122EE/address.jpg"
+  },
+  "flood": {
+    "file": "flood.jpg",
+    "source": "web-project/025/data/items/APKC230615122I/fronts.jpg"
+  },
+  "journal-carte": {
+    "file": "journal-carte.webp",
+    "source": "web-project/040/resources/art/journal-carte.webp"
+  },
+  "duhalde-1735": {
+    "file": "duhalde-1735.webp",
+    "source": "web-project/040/resources/art/duhalde-1735.webp"
+  },
+  "map-in-book": {
+    "file": "map-in-book.webp",
+    "source": "web-project/040/resources/art/map-in-book.webp"
+  },
+  "store-shelf": {
+    "file": "store-shelf.webp",
+    "source": "web-project/040/resources/art/store-shelf.webp"
+  },
+  "store-maps": {
+    "file": "store-maps.webp",
+    "source": "web-project/040/resources/art/store-maps.webp"
+  },
+  "store-cabinet": {
+    "file": "store-cabinet.webp",
+    "source": "web-project/040/resources/art/store-cabinet.webp"
+  },
+  "laperouse-1797": {
+    "file": "laperouse-1797.webp",
+    "source": "web-project/040/resources/art/laperouse-1797.webp"
+  },
+  "vaugondy-1778": {
+    "file": "vaugondy-1778.webp",
+    "source": "web-project/040/resources/art/vaugondy-1778.webp"
+  },
+  "london": {
+    "file": "london.png",
+    "source": "web-project/040/resources/academic/imcos-london-2010.png"
+  },
+  "conference": {
+    "file": "conference.png",
+    "source": "web-project/040/resources/academic/imcos-kim.png"
+  }
+}

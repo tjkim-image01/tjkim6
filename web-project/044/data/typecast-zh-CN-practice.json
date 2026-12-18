@@ -1,0 +1,58 @@
+{
+  "munich-otmar-alt": {
+    "text_sha256": "9e58ca3f559bc0f6e1923d467dc692234faf2875ed9a791754105a07d97774b9",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 71.1,
+    "practice_only": true
+  },
+  "munich-hockney": {
+    "text_sha256": "1976feacbb513bcfaf90806226585841a65a7ec24b589b1e5d0adef9d31f15c5",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 66.45,
+    "practice_only": true
+  },
+  "munich-jacob-lawrence": {
+    "text_sha256": "90bb048fe33b7d3e266f9992076935ce6545a717ad04b6d2dc0974f3e674fbc6",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 72.35,
+    "practice_only": true
+  },
+  "munich-soulages": {
+    "text_sha256": "b2e7d9e3bf7e350a4fc4865bc0fd1b082f99f04fd4ad3e7430392285cd62582e",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 61.65,
+    "practice_only": true
+  },
+  "seoul-olympic-yvaral": {
+    "text_sha256": "def5b7fc6d143ad59d519bcc0515ee84e5f615e7ac9158fb23a60dc937124ed0",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 63.9,
+    "practice_only": true
+  },
+  "mucha-zodiac": {
+    "text_sha256": "6893b7bb2d0df5fbbd3454f8c0bd303620c91fb079be043c0eb1954542483e7a",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 54.85,
+    "practice_only": true
+  },
+  "warhol-4-dollars": {
+    "text_sha256": "9c9d10ad07719efdbe6a09991afc49bcf81fd1d36f3afa7d362399f2b14629c7",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 56.5,
+    "practice_only": true
+  },
+  "little-prince-editions": {
+    "text_sha256": "5e33efc9f44450aae10b217b088fcb54b974e6a5032de2cd0dfee6307b4b0503",
+    "actor": "은솔",
+    "source": "typecast-preview",
+    "seconds": 58.05,
+    "practice_only": true
+  }
+}

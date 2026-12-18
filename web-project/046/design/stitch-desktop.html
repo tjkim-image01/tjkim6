@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>수집인문학 아카데미 (TJKIM Collection)</title>
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#ffdcbe",
+            "error-container": "#ffdad6",
+            "outline": "#74777f",
+            "secondary": "#335e9e",
+            "surface-variant": "#dde3eb",
+            "surface-bright": "#f6f9ff",
+            "tertiary-container": "#402200",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d7e3ff",
+            "secondary-fixed-dim": "#a9c7ff",
+            "secondary-container": "#8fb7fd",
+            "on-tertiary-fixed-variant": "#633f18",
+            "background": "#f6f9ff",
+            "surface-container-low": "#eef4fc",
+            "on-tertiary-container": "#b6875a",
+            "primary": "#001432",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#44474e",
+            "primary-container": "#13294b",
+            "inverse-on-surface": "#ebf1f9",
+            "surface-dim": "#d4dbe2",
+            "on-tertiary-fixed": "#2d1600",
+            "outline-variant": "#c4c6cf",
+            "inverse-primary": "#b2c7f1",
+            "primary-fixed-dim": "#b2c7f1",
+            "on-primary-container": "#7d91b9",
+            "on-background": "#161c22",
+            "on-surface": "#161c22",
+            "surface-container-highest": "#dde3eb",
+            "on-primary-fixed": "#021b3d",
+            "surface-container-high": "#e3e9f1",
+            "tertiary-fixed-dim": "#f1bc8b",
+            "tertiary": "#231000",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#33476a",
+            "inverse-surface": "#2b3137",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container": "#e8eef6",
+            "on-secondary-fixed-variant": "#144685",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#001b3d",
+            "on-secondary-container": "#154785",
+            "surface": "#f6f9ff",
+            "surface-tint": "#4b5f84"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Pretendard"],
+            "label-md": ["Pretendard"],
+            "body-sm": ["Pretendard"],
+            "label-sm": ["Pretendard"],
+            "headline-md": ["Pretendard"],
+            "display-lg-mobile": ["Pretendard"],
+            "headline-lg": ["Pretendard"],
+            "display-lg": ["Pretendard"],
+            "body-lg": ["Pretendard"],
+            "headline-sm": ["Pretendard"],
+            "label-lg": ["Pretendard"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "42px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 h-16 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-8 h-full gap-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">수집인문학 아카데미</span>
+</a>
+<!-- Center Navigation Links (Desktop) -->
+<nav aria-label="주 메뉴" class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#lectures">강의실</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#archive">아카이브</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#notes">인문학 노트</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#collector-game">수집가 게임</a>
+</nav>
+<!-- Right Actions: Search + Progress Pill -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="hidden lg:flex items-center relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input aria-label="강의·소장품 검색" class="h-10 w-48 xl:w-56 pl-9 pr-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary focus:bg-surface-container-lowest transition-all" placeholder="강의·소장품 검색" type="text"/>
+</div>
+<button aria-label="검색" class="lg:hidden w-10 h-10 rounded-lg border border-outline-variant bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<a class="inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary hover:border-secondary transition-colors active:scale-95 transition-transform duration-150" href="#my-learning">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>나의 학습</span>
+<span class="text-on-surface-variant font-normal">1/31</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Asymmetric Split Hero Section (55 / 45) -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-10 lg:pt-12 lg:pb-14">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+<!-- Left Column (55% -> 7 cols on 12-col grid) -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-secondary">
+<span>TJKIM Collection</span>
+<span class="text-outline-variant">·</span>
+<span>31강 인문학 아카이브</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight">
+            영상으로 만나고,<br/>글로 깊이 읽는 수집인문학
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            고지도, 고서, 역사적 편지 등 TJKIM 컬렉션의 실제 소장품을 바탕으로 인간과 문명의 이야기를 탐구하는 31편의 영상·텍스트 인문학 강의입니다.
+          </p>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-colors active:scale-95 transition-transform duration-150" href="#episode-01-1">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+<span>01-1 첫 강의 시작하기</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-label-lg text-label-lg hover:border-secondary hover:text-secondary transition-colors active:scale-95 transition-transform duration-150" href="#collector-game">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+<span>수집가 게임 해보기</span>
+</a>
+</div>
+</div>
+<!-- Right Column (45% -> 5 cols on 12-col grid): Featured 16:9 Video Preview Card -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)]">
+<div class="relative aspect-video bg-surface-container-low overflow-hidden group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An overhead museum gallery photograph of an authentic antique Korean woodblock map and bound traditional book resting on a crisp off-white archival table. Soft, diffused natural daylight illuminates the fine paper texture and delicate ink calligraphy, creating a serene, scholarly atmosphere. The color palette features cool slate whites, deep charcoal ink, and subtle cobalt navy accents, matching a minimalist luminous gallery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfICM5I-EIeC18Il2R_Ze9KIzXln3E8swONqgZ1Pllxf2YUXSDl0f2XXEvu5mHe-yA2Z46R8x1N_7vakOZt49rmaNKBIDvWyJiAR2cZDC9e9Z5LaCnVnmzZEc0LfJfCkV8Mw63A-ZeapCbi-BmNxg0D-x90_owFHfM_HCSwPJzOBIM3iwcoNRPOBpp2ETkhA-_1wszd2unxQ1X8B1yq1PMuOhR9cGJ99_ine57A-t49rxhpVmx-1pHEI5aDvOs6g"/>
+<div class="absolute inset-0 bg-primary/15 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest/95 text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px] ml-0.5" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-label-sm text-label-sm">
+                EP 01-1
+              </div>
+<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-primary-container/90 text-on-primary font-label-sm text-label-sm">
+                11:10 · 영상 공개
+              </div>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-secondary mb-1">1부 수집의 마음 · 대표 강의</p>
+<h2 class="font-headline-sm text-headline-sm text-primary">수집 본능과 인간의 본능</h2>
+</div>
+<span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">menu_book</span>
+<span>9개 챕터 연동</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter Bar (haobang.live level-pill style) -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pb-6" id="lectures">
+<div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4">
+<div aria-label="강의 파트 필터" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" role="tablist">
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-colors" data-filter="all" type="button">
+            전체 31
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="part1" type="button">
+            1부 수집의 마음
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="part2" type="button">
+            2부 문명의 흔적
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="part3" type="button">
+            3부 가치의 탄생
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="part4" type="button">
+            4부 자료를 읽는 눈
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="part5" type="button">
+            5부 실천과 미래
+          </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-primary font-label-md text-label-md transition-colors" data-filter="appendix" type="button">
+            부록
+          </button>
+</div>
+<button class="filter-pill shrink-0 hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest border border-secondary text-secondary hover:bg-primary-container hover:text-on-primary hover:border-primary-container font-label-md text-label-md transition-colors" data-filter="video" type="button">
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+<span>영상 공개</span>
+</button>
+</div>
+</section>
+<!-- Episode Card Grid (3 columns on desktop, 24px gap) -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pb-14">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="episode-grid">
+<!-- Card 01-1 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part1" data-video="true" id="episode-01-1">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A crisp, high-key gallery photograph of an antique Korean woodblock map and brass compass resting on a pure white archival surface. Soft museum lighting highlights the intricate ink lines and aged paper fibers without harsh shadows. The aesthetic is minimalist and scholarly, dominated by cool off-whites, slate grays, and deep cobalt navy accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCraLPi2btXdDA_7gnNtce7SMHqlO--s_6XvXV_WOzLPs8t0FLa-3nba37tut5LEcShxdWXjY9WxB-axGDRLlQcSgn__e8IoCBdKtm18b45_6TH4O7eGZ7hs4ar7JVJpx4TEf4qB9DwyeGtKDKQfrwiMG9syZM89I-BnQ_EfQKtNmQkT2uuVv3Dr53fRlIRKHoFYeJuk1ec7BuxsAST1MjA3Z4twi255KK1Wx1zEjD3gSx0RPYgZQzknycEDB9BZw"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">01-1</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">영상+본문</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">수집 본능과 인간의 본능</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">인간은 왜 물건을 모으고 그 안에 기억을 담으려 할까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>11:10 영상 · 9개 챕터</span>
+<span>소장품 4점</span>
+</div>
+</div>
+</article>
+<!-- Card 01-2 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part1" data-video="false">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serene, minimalist museum flat-lay of a handwritten historical Korean letter and traditional inkstone on a cool white archival desk. Bright, even gallery lighting emphasizes the delicate brushstrokes and fine hanji paper texture. The color palette is strictly cool off-white, charcoal ink, and subtle slate gray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHZr3M0tsqNNWkXkfTvkYGv3LdH2LvFXZ7tfKYTCzg9IvcIuc1uA2kP81MvzzMD_lR5GYiwypI4EF7kJmeF0lofUk_OlvSNYPD9lXPu2Jh7_t-RLqwEAuMrbGbDted79Rc9Q4I4XeoJ9x9tJdw0dE7sTNjzja92CoEJM_HgyUBLPedetGKsoiFPJ_BvZdE7rPWKoVZ-bwfrgJFyQSvAywFhYgXMFvXRM_03epQm2Ul_c_Dg7On9E4Y5za7SawzKQ"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">01-2</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">읽기 강의</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">소유에서 기록으로: 수집가의 시선</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">단순한 소유욕이 어떻게 시대를 증언하는 아카이브가 될까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>읽기 12분 · 7개 챕터</span>
+<span>소장품 3점</span>
+</div>
+</div>
+</article>
+<!-- Card 01-3 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part1" data-video="false">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, architectural photograph of an open antique East Asian woodblock-printed book displaying vertical classical characters on a pure white museum plinth. Soft, cool-toned studio lighting creates a calm, contemplative reading-room mood with crisp contrast and slate-gray borders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkbmKskttgxdMyL4NXo8QtUN_0bueQOGgk0EbFCUmggT1HSjE-QMx-h1JQRPRt6FSDshKiQ9ypX-Hi8f3tmasMs-8tKmhHH46CVFjD7l_sHyV1pR4XqNU46P-7FQ_wFMu__BBEl_7jEEESAThoYM8GCWsyWDMnG2sjMB1oq81C9tpWHCadd13Iaje2HCkFdX_y7bmv77Gw5th3Jz-6l9ewzaPM5lwdB-M8HoVlVD76OuwKk9U5eSQ_ABI6t6TybQ"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">01-3</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">읽기 강의</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">시간을 붙잡는 기술, 고서의 탄생</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">수백 년을 견딘 종이와 먹에는 어떤 사람들의 손길이 남아 있을까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>읽기 15분 · 8개 챕터</span>
+<span>소장품 5점</span>
+</div>
+</div>
+</article>
+<!-- Card 01-4 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part1" data-video="false">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up gallery photograph of a magnifying glass resting beside an archival stamp and historical postal envelope on a cool off-white surface. High-key natural lighting reveals crisp paper edges and fine engraved details, evoking a focused, luminous museum study." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3eB8cdh2C_ofsp4g1BumyzgAiAkogsU7z3ISAwfXjg3rnej0UpOjfPP8FOb9a4Fqk6nJct7wZFmy2hvGYsmoBJsYBMKmUnBgeTaxlTyd4Go_jn0N9_NJzer9KeWxqaWyhA6FkItfjT4WOikkBWuR0qyqqKUVw958SyuIpHgbJW7sglHDvam2YlZgo7hLtg1wqIzhkygBijFBTSRtMAUwQ5X0fEtqdNIM5nIkOu_GJludClCf1Ou8PlCQXqNeKQA"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">01-4</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">읽기 강의</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">작은 단서에서 읽는 거대한 역사</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">여백의 메모와 낙관 하나가 어떻게 시대의 비밀을 풀어줄까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>읽기 10분 · 6개 챕터</span>
+<span>소장품 3점</span>
+</div>
+</div>
+</article>
+<!-- Card 01-5 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part1" data-video="false">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist contemporary museum exhibition room featuring neatly framed historical documents and maps hung on a crisp white wall. Bright, diffused gallery lighting creates clean lines and a calm, unhurried atmosphere with cool slate and deep navy tonal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAND6HLY9SCgdb7y-VOZNdrF-lWHGhyLQscWNu_b1wfLpkH87A5vui8FEHaSC5Fwmz8yFsA4jnGUJmvKNvyGvCui5yVPYHRCMPtvxzA3rwMdNvazxZXByGo-q_hrmWr6C1hXWAxMIn8Z8BYFtuSwkWNum6xdJB_YyRo4PsPn648Pn44t81SOiSyNN9wQrRLlQPMObd4ngS3Zb95mC0spagXuuiVBHMRS-PDslx-0QeFSQ8SrMvy_mHI-EXVTj7Fug"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">01-5</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">읽기 강의</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">개인의 서재에서 공공의 박물관으로</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">한 사람의 수집품이 모두의 문화유산으로 거듭나는 순간은 언제일까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>읽기 14분 · 8개 챕터</span>
+<span>소장품 6점</span>
+</div>
+</div>
+</article>
+<!-- Card 02-1 -->
+<article class="episode-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all duration-200 hover:border-secondary hover:shadow-[0_4px_16px_rgba(19,41,75,0.06)] cursor-pointer" data-part="part2" data-video="false">
+<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An archival photograph of a detailed 19th-century Korean peninsula map printed on pale mulberry paper, laid flat on a cool white museum table. Crisp overhead lighting highlights the mountain ridges and coastal lines in deep charcoal ink, conveying scholarly precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUDP9khpqHdb1XoJtC-zIi73j3WHj8NmAAzmBjbhqEO-qhy5fDGmF9872zd4I-gkkjUOj7qkuFdZu78aWJENUTkykv5IgiY2lApIyeJ_NfacgDwRs-jkuElSXXwUVK4-2LH0MS9u9VziQznpsrMR8AHzwP06vb6ZIyG5Rkts1RLUohBocop7eYPgCq6JHeoDa_ti0Hm_phFmKFlOA38Ejtf0Vi0i4iO-6NOnUAcPqoifCJcOL6sgqfJtV8koj2qg"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/95 border border-outline-variant font-label-sm text-label-sm text-primary">02-1</span>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">읽기 강의</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">지도 위에 그려진 세계관의 변화</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">옛사람들은 자신이 발 디딘 땅과 바다를 어떤 모습으로 상상했을까요?</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>읽기 16분 · 10개 챕터</span>
+<span>소장품 7점</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Compact Collector Game Callout Strip -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pb-16" id="collector-game">
+<div class="bg-primary-container rounded-xl p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 font-label-sm text-label-sm text-inverse-primary">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>인터랙티브 아카이브 체험</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary">수집가 게임 · 수집가의 눈</h2>
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="px-3 py-1 rounded-full bg-on-primary/10 text-on-primary font-label-sm text-label-sm">단서 읽기</span>
+<span class="px-3 py-1 rounded-full bg-on-primary/10 text-on-primary font-label-sm text-label-sm">시대 감별</span>
+<span class="px-3 py-1 rounded-full bg-on-primary/10 text-on-primary font-label-sm text-label-sm">시선 가리기</span>
+</div>
+</div>
+<a class="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors active:scale-95 transition-transform duration-150" href="#start-game">
+<span>지금 도전하기</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">수집인문학 아카데미</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 수집인문학 아카데미 (TJKIM Collection). All rights reserved.</span>
+</div>
+<nav aria-label="푸터 메뉴" class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#terms">이용약관</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#privacy">개인정보처리방침</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#faq">자주 묻는 질문</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#contact">문의하기</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('.episode-card');
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-filter');
+
+          pills.forEach((p) => {
+            p.classList.remove('bg-primary-container', 'text-on-primary');
+            if (p.getAttribute('data-filter') === 'video') {
+              p.classList.add('bg-surface-container-lowest', 'border', 'border-secondary', 'text-secondary');
+            } else {
+              p.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+            }
+          });
+
+          pill.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface-variant', 'text-secondary');
+          pill.classList.add('bg-primary-container', 'text-on-primary');
+
+          cards.forEach((card) => {
+            const part = card.getAttribute('data-part');
+            const isVideo = card.getAttribute('data-video') === 'true';
+
+            if (filter === 'all') {
+              card.classList.remove('hidden');
+            } else if (filter === 'video') {
+              card.classList.toggle('hidden', !isVideo);
+            } else {
+              card.classList.toggle('hidden', part !== filter);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body></html>

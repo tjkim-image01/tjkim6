@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T14:25:39.219Z",
+ "saved": "2026-12-17T16:03:30.000Z",
  "source": "db",
  "guides": {
   "default": {
@@ -15,11 +15,14 @@
     "little-prince-editions",
     "hope-indiana",
     "gutenberg-bust-press",
+    "regency-book-presses",
     "typewriters-1904",
     "haring-montreux-1983",
     "japanese-ancestry-order-1942",
     "flags-british-empire-chart",
     "seoul88-culture-posters",
+    "jenny-biplane",
+    "hojo-taehwangwon-50yang",
     "daiichi-bank-5-won",
     "note-sejong-1960",
     "note-25day-100hwan",
@@ -27,27 +30,39 @@
     "banksy-morons",
     "banksy-difaced-tenner",
     "kusama-pumpkins",
+    "bearbrick-basquiat",
+    "lady-godiva",
     "pira-notebook",
     "churchill-voyages-1704",
     "du-halde-two-maps",
     "spain-senate-korea-map",
     "lowell-choson",
+    "griffis-corea-hermit-nation",
     "ross-corea-history",
+    "opisanie-korei",
     "hulbert-passing-of-korea",
     "culin-korean-games",
+    "crane-flowers-folklore",
+    "eckardt-korean-art",
+    "keith-old-korea",
+    "segalen-steles",
     "petit-journal-first-automobile",
     "petit-journal-pavillon-coree",
     "stereoview-seoul-1904",
+    "stereoview-hwangudan",
     "stereoview-independence-arch",
     "asia-map-1784-mer-de-coree",
     "worldcup-2002-poster",
     "one-red-dot-popup",
     "hockney-220-for-2020",
+    "barock-cigarette-album",
+    "iaponia-korea-island",
     "titanic-sailing-notice",
     "korean-war-switchboard",
-    "montreal-1976-official-report"
+    "montreal-1976-official-report",
+    "east-of-eden"
    ],
-   "updated_at": "2026-12-15T14:25:38.919Z"
+   "updated_at": "2026-12-17T16:03:30.000Z"
   }
  }
 }
