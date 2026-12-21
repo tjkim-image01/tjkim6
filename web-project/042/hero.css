@@ -20,3 +20,18 @@
 .monthly small{display:block;font-size:12px;margin-top:18px;color:#bcbab9}
 @media(max-width:760px){.monthly__in{grid-template-columns:1fr}.monthly__link{margin-left:8px}.monthly .btn{padding-inline:14px}}
 @media(min-width:861px) and (max-width:1140px){.hd__nav{gap:1.3vw;font-size:13px;white-space:nowrap}.hd__in{gap:14px}.hd__logo{font-size:16px}.hd__logo span{font-size:9px;letter-spacing:.14em}}
+/* 펼침 메뉴는 머리 부분과 같은 바탕색을 쓴다 (어두울 때는 어둡게, 스크롤해서 밝아지면 밝게) */
+.hd__sub{background:var(--night);color:var(--ivory)}
+.hd--solid .hd__sub{background:var(--ivory);color:var(--ink)}
+@media(min-width:861px){
+  .hd__sub{box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 0 1px rgba(244,239,230,.14)}
+  .hd__nav .hd__sub a:hover{background:rgba(244,239,230,.08)}
+  .hd--solid .hd__sub{box-shadow:0 18px 40px rgba(0,0,0,.18),0 0 0 1px var(--line)}
+  .hd--solid .hd__nav .hd__sub a:hover{background:rgba(19,41,75,.07)}
+}
+@media(max-width:860px){
+  .hd__nav{background:var(--night);color:var(--ivory)}
+  .hd__nav a,.hd__nav .hd__sub a{border-bottom-color:rgba(244,239,230,.14)}
+  .hd--solid .hd__nav{background:var(--ivory);color:var(--ink)}
+  .hd--solid .hd__nav a,.hd--solid .hd__nav .hd__sub a{border-bottom-color:var(--line)}
+}

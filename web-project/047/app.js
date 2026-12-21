@@ -395,7 +395,7 @@
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: loc.title,
-        artist: 'TJKIM ARCHIVE 연희',
+        artist: 'Kim’s Old Prints 연희',
         album: loc.zone,
       });
     }

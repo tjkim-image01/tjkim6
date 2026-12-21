@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TJKIM SHOP — 기획안 032 샘플 (그림 쇼핑몰형)</title>
+<title>Kim’s Old Prints · SHOP — 기획안 032 샘플 (그림 쇼핑몰형)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=navy1">
-<link rel="stylesheet" href="../assets/site-menu.css">
+<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/site-menu.css?v=3">
 <link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1219px)">
 </head>
 <body>
@@ -22,13 +23,10 @@
 <header class="hd" id="hd">
   <div class="hd-row wrap">
     <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
-    <a class="logo" href="#/" aria-label="TJKIM SHOP 홈">TJKIM<span>SHOP</span></a>
+    <a class="logo kop" href="#/" aria-label="Kim’s Old Prints 샵 홈"><i>Kim’s</i> Old Prints <small>Shop</small></a>
 
     <nav class="tjm tjm--032" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
-      <a href="../042/index.html">회사 소개</a>
-      <a href="../021/index.html">매장가기</a>
-      <a href="../008/index.html">이미지 찾기</a>
       <div class="tjm-grp is-here">
         <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">샵</a>
         <ul class="tjm-sub" aria-label="샵">
@@ -42,16 +40,18 @@
           <li class="tjm-narrow"><a href="#" data-open-menu>전체 분류</a></li>
         </ul>
       </div>
-      <a href="../038/index.html">월간 작품 대여</a>
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../047/index.html">연희동 작은 박물관</a>
       <div class="tjm-grp">
-        <a class="tjm-top" href="https://tjkim-image01.github.io/tjsites/site001-bira/#/" aria-haspopup="true">작은 상점</a>
-        <ul class="tjm-sub" aria-label="작은 상점">
+        <a class="tjm-top" href="#/" aria-haspopup="true">사업 소개</a>
+        <ul class="tjm-sub" aria-label="사업 소개">
+          <li><a href="#/">샵</a></li>
+          <li><a href="../038/index.html">월간 작품 대여</a></li>
+          <li><a href="../008/index.html">이미지 찾기</a></li>
           <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
         </ul>
       </div>
       <a href="../006/index.html">옛 지도</a>
-      <a href="../007/index.html">교육</a>
-      <a href="../025/index.html">도서</a>
       <!-- site-menu:end -->
     </nav>
 
@@ -85,7 +85,7 @@
 <div class="scrim" id="scrim" hidden></div>
 <aside class="side side-left" id="navDrawer" aria-label="전체 메뉴" aria-hidden="true">
   <div class="side-head">
-    <span class="logo">TJKIM<span>SHOP</span></span>
+    <span class="logo kop"><i>Kim’s</i> Old Prints <small>Shop</small></span>
     <button class="icon-btn" data-close-side aria-label="메뉴 닫기">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -113,7 +113,7 @@
 <footer class="ft">
   <div class="wrap ft-grid">
     <div class="ft-brand">
-      <div class="logo">TJKIM<span>SHOP</span></div>
+      <div class="logo kop"><i>Kim’s</i> Old Prints <small>Shop</small></div>
       <p>옛 지도 · 판화 · 고서 원본과 복제 프린트를 공간별 · 주제별 · 가격대별로 고르는 그림 쇼핑몰 (기획안 032 시안).</p>
       <p class="ft-note">작품 정보는 소장 목록 샘플(공개 열)에서 가져왔습니다. 가격은 가격대 등급(A~D)으로만 표시한 <b>예시</b>이고, 순위·판매 상태·후기도 예시입니다. 실제 결제·전송은 되지 않습니다.</p>
     </div>
@@ -139,7 +139,7 @@
   </div>
   <div class="wrap ft-biz">
     <dl>
-      <div><dt>상호</dt><dd>TJKIM COLLECTION</dd></div>
+      <div><dt>상호</dt><dd>Kim’s Old Prints</dd></div>
       <div><dt>대표</dt><dd class="tbd">정할 것</dd></div>
       <div><dt>사업자등록번호</dt><dd class="tbd">정할 것</dd></div>
       <div><dt>통신판매업 신고</dt><dd class="tbd">정할 것</dd></div>
@@ -147,7 +147,7 @@
       <div><dt>고객센터</dt><dd class="tbd">정할 것</dd></div>
       <div><dt>개인정보 관리 책임자</dt><dd class="tbd">정할 것</dd></div>
     </dl>
-    <p>© TJKIM COLLECTION · 기획안 032 시안</p>
+    <p>© Kim’s Old Prints · 기획안 032 시안</p>
   </div>
 </footer>
 

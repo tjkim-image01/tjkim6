@@ -56,7 +56,7 @@ export function App() {
       {site?.preview && <p className="preview-note no-print" role="note"><strong>검토용으로 공개한 초안입니다.</strong> AI 가 쓴 글이며 아직 사람이 검수하지 않았습니다. 사실로 인용하거나 옮겨 싣지 말아 주세요.</p>}
       <header className="top no-print">
         <div className="wrap">
-          <Link to="/" className="brand"><strong>수집인문학</strong><span>TJ KIM COLLECTION</span></Link>
+          <Link to="/" className="brand"><strong>수집인문학</strong><span className="kop" style={{ ['--kop-size' as string]: '16px' }}><i>Kim’s</i> Old Prints</span></Link>
           {/* 서브 사이트 공통 상단 메뉴. 차례와 글자는 042 를 따르고 site-menu.json 은 tools/site-menu/apply.mjs 가 만든다. */}
           <nav className="tjm tjm--025" id="siteMenu" aria-label="주 메뉴">
             {siteMenu.items.map((it) => !it.sub.length
@@ -87,7 +87,7 @@ export function App() {
         <div className="wrap">
           <div>
             <p className="foot-brand">인간을 이해하고, 역사를 발견하다.</p>
-            <p>수집인문학자, TJ KIM COLLECTION</p>
+            <p>수집인문학자, Kim’s Old Prints</p>
             <p className="foot-note">{site?.mode === 'public' ? '검증을 마친 강의만 공개합니다.' : site?.preview ? '검토용으로 공개한 초안입니다. 검증을 마치면 이 안내를 내립니다.' : '지금 보시는 것은 검수 전 초안입니다. 검증을 마친 강의만 공개합니다.'}</p>
             <p className="foot-note">유튜브 채널과 오류 제보 창구는 공개 전에 정합니다.</p>
           </div>

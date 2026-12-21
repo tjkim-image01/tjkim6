@@ -67,7 +67,7 @@ export function About() {
         <div className="wrap split">
           <div>
             <h1>소개</h1>
-            <p className="lead">수집인문학자, TJ KIM COLLECTION. 실제 소장품을 교재로 삼는 인문학 강의를 준비합니다.</p>
+            <p className="lead">수집인문학자, Kim’s Old Prints. 실제 소장품을 교재로 삼는 인문학 강의를 준비합니다.</p>
           </div>
           <Art n="part5" alt="" />
         </div>

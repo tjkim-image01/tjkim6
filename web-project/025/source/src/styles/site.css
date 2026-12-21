@@ -202,7 +202,7 @@ body.dark .blank { border-color: #efe8da55; color: var(--ivory-2); }
 @media (max-width: 760px) {
   .wrap { padding: 0 18px; }
   .top .wrap { flex-wrap: wrap; height: auto; gap: 4px 12px; padding-top: 10px; }
-  .brand span { display: none; }
+  .brand span, .brand .kop.kop { display: none; }
   .big-toggle { margin-left: auto; }
   .band { padding: 56px 0; }
   .route { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--red); }

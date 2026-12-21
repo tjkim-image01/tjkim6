@@ -186,7 +186,7 @@ function renderHome(root) {
     <div class="container">
       <section class="hero-grid" aria-label="대표 강의 소개">
         <div>
-          <div class="hero-badge">TJKIM Collection · 31강 인문학 아카이브</div>
+          <div class="hero-badge">Kim’s Old Prints · 31강 인문학 아카이브</div>
           <h1 class="hero-title">영상으로 만나고,<br />글로 깊이 읽는 수집인문학</h1>
           <p class="hero-sub">고지도, 고서, 역사적 편지 등 실제 소장품을 눈앞에 펼쳐 두고 인간과 문명의 이야기를 탐구하는 31편의 영상·텍스트 강의입니다.</p>
           <div class="hero-ctas">

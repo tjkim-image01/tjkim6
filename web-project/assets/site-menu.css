@@ -4,7 +4,7 @@
    사이트마다 다른 것은 아래 변수(글자 크기, 간격, 펼침 판 색)뿐이다.
    좁은 화면 모양은 site-menu-compact.css 에 있고, 사이트마다 link 의 media 로 너비를 정한다. */
 .tjm {
-  --tjm-panel: #F4EFE6; --tjm-panel-ink: #16202E; --tjm-line: rgba(22, 32, 46, .14);
+  --tjm-panel: #F4EFE6; --tjm-panel-ink: #16202E; --tjm-line: rgba(22, 32, 46, .14); --tjm-hover: rgba(19, 41, 75, .07);
   display: flex; align-items: center; align-self: stretch; gap: var(--tjm-gap, 24px);
   margin-left: auto; font-size: var(--tjm-size, 14.5px); font-weight: var(--tjm-weight, 400); white-space: nowrap;
 }
@@ -26,7 +26,7 @@
 .tjm-grp.is-shut .tjm-sub { opacity: 0; visibility: hidden; }
 .tjm .tjm-sub li { margin: 0; padding: 0; }
 .tjm .tjm-sub a { display: block; padding: 11px 20px; border: 0; opacity: 1; white-space: nowrap; }
-.tjm .tjm-sub a:hover, .tjm .tjm-sub a.on { background: rgba(19, 41, 75, .07); }
+.tjm .tjm-sub a:hover, .tjm .tjm-sub a.on { background: var(--tjm-hover); }
 .tjm-btn { display: none; }
 .tjm-narrow { display: none; }
 
@@ -37,6 +37,16 @@
 .tjm--032 { --tjm-size: 14.5px; --tjm-gap: 22px; }
 .tjm--032 .is-here .tjm-sub { display: none; } /* 넓은 화면에서는 샵의 큰 분류표(#mega)가 대신 열린다 */
 .tjm--025 { --tjm-size: 16px; --tjm-gap: 22px; }
+
+/* 펼침 판은 그 사이트 머리 부분과 같은 바탕색을 쓴다 (007 · 008 은 흰 머리라 위에서 이미 흰색).
+   머리가 살짝 비치는 사이트는 판도 같은 만큼 비치게 하고 뒤를 흐린다. */
+.tjm-sub { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tjm--032 { --tjm-panel: rgba(14, 22, 38, .97); --tjm-panel-ink: #F4EFE6; --tjm-line: rgba(244, 239, 230, .14); --tjm-hover: rgba(244, 239, 230, .08); }
+.tjm--021 { --tjm-panel: rgba(14, 22, 38, .94); --tjm-panel-ink: #F4EFE6; --tjm-line: rgba(244, 239, 230, .14); --tjm-hover: rgba(244, 239, 230, .08); }
+.tjm--038 { --tjm-panel: #0E1626; --tjm-panel-ink: #F4EFE6; --tjm-line: rgba(244, 239, 230, .14); --tjm-hover: rgba(244, 239, 230, .08); }
+.hd--solid .tjm--038 { --tjm-panel: rgba(244, 239, 230, .96); --tjm-panel-ink: #141414; --tjm-line: rgba(22, 32, 46, .14); --tjm-hover: rgba(19, 41, 75, .07); } /* 038 은 스크롤하면 머리가 밝아진다 */
+.tjm--006 { --tjm-panel: rgba(11, 16, 24, .9); --tjm-panel-ink: #ECE7DC; --tjm-line: rgba(236, 231, 220, .14); --tjm-hover: rgba(236, 231, 220, .08); }
+.tjm--025 { --tjm-panel: #141517; --tjm-panel-ink: #EFE8DA; --tjm-line: rgba(239, 232, 218, .14); --tjm-hover: rgba(239, 232, 218, .08); }
 
 @media (prefers-reduced-motion: reduce) {
   .tjm-sub, .tjm-top::after { transition: none; }

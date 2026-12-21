@@ -1,0 +1,11 @@
+/* 회사 이름 로고 "Kim’s Old Prints" — 모든 사이트가 같은 모양을 쓴다.
+   쓰는 법:  <span class="kop"><i>Kim’s</i> Old Prints</span>
+            사이트 이름을 붙일 때:  <span class="kop"><i>Kim’s</i> Old Prints <small>Shop</small></span>
+   색은 둘러싼 글자색을 따른다. 크기는 --kop-size (좁은 화면은 --kop-size-s) 로 바꾼다.
+   사이트마다 로고에 걸어 둔 옛 규칙보다 앞서도록 .kop.kop 으로 적는다. 글꼴은 Libre Caslon Text (SIL OFL). */
+@font-face { font-family: "KOP Caslon"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/libre-caslon-text-400.woff2) format("woff2"); }
+@font-face { font-family: "KOP Caslon"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/libre-caslon-text-400i.woff2) format("woff2"); }
+.kop.kop { display: inline-flex; align-items: baseline; gap: .26em; font: 400 var(--kop-size, 22px)/1 "KOP Caslon", "Libre Caslon Text", Georgia, "Times New Roman", serif; letter-spacing: .005em; text-transform: none; text-decoration: none; white-space: nowrap; }
+.kop.kop i { font: italic 400 1.06em/1 "KOP Caslon", "Libre Caslon Text", Georgia, serif; letter-spacing: 0; margin-right: -.03em; }
+.kop.kop small { align-self: center; margin: 0 0 0 .5em; padding: 0 0 0 .85em; border-left: 1px solid currentColor; font: 600 .46em/1.5 Pretendard, Inter, system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: inherit; opacity: .72; }
+@media (max-width: 560px) { .kop.kop { font-size: var(--kop-size-s, 18px); } }
