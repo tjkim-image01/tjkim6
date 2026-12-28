@@ -109,7 +109,7 @@
       '<text x="' + (8 + iw + 10 * k + 6) + '" y="' + (H - 6) + '" class="sc-t sc-t2">A4</text></svg>';
   }
 
-  /* ---------- 취급 메모 (시안 기본값) ---------- */
+  /* ---------- 취급 메모 (기본값) ---------- */
   function handling(x, d) {
     var n = [];
     if (x.cat === 'MAP') n.push('접힌 선을 따라서만 펼치기 — 반대로 접지 않기', '펼쳐 둘 때는 천으로 싼 문진 사용 (테이프 금지)');
@@ -319,7 +319,7 @@
             '<div><dt>가격대 등급</dt><dd class="mono">' + esc(x.tier || '—') + ' <span class="muted">· 원본 인서트 배수에 씀 (예시)</span></dd></div>' +
           '</dl>' +
           '<div class="sh-scale"><p class="mono">크기 비교</p>' + scaleSVG(d) + '</div>' +
-          '<div class="sh-handle"><p class="mono">취급 메모 <span class="muted">— 시안 기본값, 원본 점검 뒤 확정</span></p><ul>' +
+          '<div class="sh-handle"><p class="mono">취급 메모 <span class="muted">— 기본값, 원본 점검 뒤 확정</span></p><ul>' +
             handling(x, d).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
           (desc ? '<details class="sh-desc"><summary>소장품 설명 (데이터 원문)</summary><p>' + esc(desc) + '</p></details>' : '') +
           '<div class="sh-actions">' +
@@ -514,7 +514,7 @@
     var box = $('#saved');
     box.hidden = false;
     box.innerHTML = '<p class="mono saved-k">REQUEST SAVED · 로컬 저장</p>' +
-      '<h3>시안이라 전송되지 않았어요</h3>' +
+      '<h3>전송되지 않았어요</h3>' +
       '<p>이 브라우저에만 저장했습니다. 실제 서비스라면 담당자가 영업일 1일 안에 연락하는 흐름이에요 (예시).</p>' +
       '<dl class="saved-dl">' +
         '<div><dt>작품</dt><dd>' + esc(data.title) + ' · ' + esc(data.kind) + '</dd></div>' +

@@ -3,23 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kim’s Old Prints · IMAGES — Image Licensing · 기획안 008 샘플</title>
-<meta name="description" content="Kim’s Old Prints · IMAGES — usage licences for photographs of old maps, opening-era prints, war leaflets and modern printed matter about Korea. Proposal sample 008.">
+<title>Kim’s Old Prints · IMAGES — Image Licensing</title>
+<meta name="description" content="Kim’s Old Prints · IMAGES — usage licences for photographs of old maps, opening-era prints, war leaflets and modern printed matter about Korea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=menu1">
+<link rel="stylesheet" href="style.css?v=20261228-member1">
 <link rel="stylesheet" href="../assets/brand.css">
-<link rel="stylesheet" href="../assets/site-menu.css?v=3">
-<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1279px)">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1279px)">
+<link rel="stylesheet" href="../assets/account.css?v=1">
 </head>
 <body>
-
-<div class="banner" role="note">
-  <span>기획안 008 샘플 — 데이터·사진·요금은 시안용</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
 
 <header class="top" id="top">
   <div class="top-in">
@@ -32,27 +28,20 @@
     </form>
     <nav class="tjm tjm--008" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
       <div class="tjm-grp is-here">
-        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">이미지 찾기</a>
-        <ul class="tjm-sub" aria-label="이미지 찾기">
+        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">학술 이미지숍</a>
+        <ul class="tjm-sub" aria-label="학술 이미지숍">
           <li><a href="#/search" data-nav="search">검색</a></li>
           <li><a href="#/lightbox" data-nav="lightbox">라이트박스</a></li>
           <li><a href="#/membership" data-nav="membership">구독</a></li>
           <li><a href="#/guide" data-nav="guide">이용 안내</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="#/">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
       <!-- site-menu:end -->
     </nav>
     <div class="top-tools">
@@ -70,8 +59,8 @@
 
 <footer class="foot">
   <div class="foot-in">
-    <div><b>Kim’s Old Prints · IMAGES</b><br><span class="mute">Licences for photographs of the TJKIM COLLECTION — 9,136 items, 6,245 photographed (20,888 photos).</span></div>
-    <div class="mute">Every use credits <code>© TJKIM COLLECTION (Item No.)</code> · <a href="#/guide">Licensing guide 안내</a> · Sample 008 — no data leaves this page.</div>
+    <div><b>Kim’s Old Prints · IMAGES</b><br><span class="mute" id="collectionStats"></span></div>
+    <div class="mute">Every use credits <code>© TJKIM COLLECTION (Item No.)</code> · <a href="#/guide">Licensing guide 안내</a></div>
   </div>
 </footer>
 
@@ -93,11 +82,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/items-photo.js"></script>
+<script src="catalog.js?v=20261227"></script>
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
-<script src="app.js?v=membership1"></script>
-<script src="../assets/site-menu.js"></script>
-<script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
+<script src="../assets/account.js?v=1"></script>
+<script src="app.js?v=20261228-member1"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
+<script src="../assets/inquiry.js?v=1" defer data-tj-inquiry="008"></script>
 </body>
 </html>

@@ -281,7 +281,7 @@
 
   /* ═════════ 채널 지도 ═════════ */
   function chCard(c) {
-    var link = c.own && c.href ? '<a class="ch-link" href="' + c.href + '">기획안 ' + c.code + ' 보기 →</a>' :
+    var link = c.own && c.href ? '<a class="ch-link" href="' + c.href + '">채널 ' + c.code + ' 보기 →</a>' :
       (c.own ? '<span class="ch-link muted">대행 팀이 직접</span>' : '<span class="ch-link muted">실제로 쓸 곳은 정할 것</span>');
     return '<article class="ch-card' + (c.own ? '' : ' is-ext') + '">' +
       '<div class="ch-top"><span class="ch-code mono">' + esc(c.code) + '</span>' + (c.own ? '' : '<span class="tag tag--ext">예시 · 제휴 아님</span>') +
@@ -504,7 +504,7 @@
           '<td class="no-print"><div class="dec-row"><button type="button" class="btn btn--sm btn--ghost" data-dec="un:' + i + ':승인">승인</button><button type="button" class="btn btn--sm btn--ghost" data-dec="un:' + i + ':그대로">그대로</button><button type="button" class="btn btn--sm btn--ghost" data-dec="un:' + i + ':돌려받기">돌려받기</button></div><span class="dec" id="dec-un-' + i + '"></span>' +
           '<a class="small" href="#simulator/' + encodeURIComponent(u.r.no) + '">시뮬레이터로 →</a></td></tr>';
       }).join('') + '</tbody></table></div></section>';
-    html += '<p class="rep-foot small muted">이 리포트는 기획안 023 샘플의 예시입니다. 수수료 · 가격 · 성과 숫자는 실제가 아니며, 외부 채널은 예시로 특정 회사와의 제휴를 뜻하지 않습니다. 원가 · 구입가 · 구매처 · 실제 판매 내역은 쓰지 않습니다.</p>';
+    html += '<p class="rep-foot small muted">이 리포트는의 예시입니다. 수수료 · 가격 · 성과 숫자는 실제가 아니며, 외부 채널은 예시로 특정 회사와의 제휴를 뜻하지 않습니다. 원가 · 구입가 · 구매처 · 실제 판매 내역은 쓰지 않습니다.</p>';
     $('#report').innerHTML = html;
   }
   document.addEventListener('click', function (e) {
@@ -512,7 +512,7 @@
     var p = b.getAttribute('data-dec').split(':'), key = p[0] + '-' + p[1];
     DECISIONS[key] = p[2];
     var out = document.getElementById('dec-' + key);
-    if (out) out.textContent = '결정: ' + p[2] + ' (시안 · 저장 안 함)';
+    if (out) out.textContent = '결정: ' + p[2] + ' (저장 안 함)';
     $$('[data-dec^="' + p[0] + ':' + p[1] + ':"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
   });
   $('#printBtn').addEventListener('click', function () { window.print(); });
@@ -701,7 +701,7 @@
       var p = parseList(), nPhotos = $$('#photoPreviews img').length;
       var s = $('#consignSummary');
       s.hidden = false; $('#consignNote').hidden = true;
-      s.innerHTML = '<p class="notice">시안이라 전송되지 않아요</p><h2 class="sub-h">신청 내용 확인</h2>' +
+      s.innerHTML = '<p class="notice">전송되지 않아요</p><h2 class="sub-h">신청 내용 확인</h2>' +
         '<dl class="sum"><dt>소장자</dt><dd>' + esc(form.elements.ownerType.value) + ' · 이름 · 연락처 입력됨 <small class="muted">(저장 안 함)</small></dd>' +
         '<dt>물건 목록</dt><dd><b class="mono">' + p.lines.length + '</b>점' + (p.lines.length ? ' (' + Object.keys(p.by).map(function (k) { return k + ' ' + p.by[k]; }).join(' · ') + ')' : ' — 상담 때 받기') + '</dd>' +
         '<dt>사진</dt><dd><b class="mono">' + nPhotos + '</b>장 미리 봄 <small class="muted">(올라가지 않음)</small></dd>' +
@@ -799,7 +799,7 @@
       if (view === 'report') renderReport();
     }
     if (view === 'simulator') pickSim(parts[1] || (SIM.it ? SIM.it.no : ''));
-    document.title = (view === 'home' ? '' : $('[data-view="' + view + '"] h1').textContent + ' · ') + 'TJKIM 판매 대행 — 기획안 023 샘플';
+    document.title = (view === 'home' ? '' : $('[data-view="' + view + '"] h1').textContent + ' · ') + 'TJKIM 판매 대행';
     if (changed) {
       current = view;
       window.scrollTo(0, 0);

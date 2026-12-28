@@ -429,7 +429,7 @@
     update(1594, true);
   }
 
-  // 코레아 둘레 상자 (비교·확대용)
+  // 코레아 둘레 상자 (확대용)
   function kbox(id, pad) {
     var g = GEO[id] || {};
     if (g.kbox) return g.kbox;
@@ -514,60 +514,7 @@
   }
 
   /* ------------------------------------------------------------------
-     4. 전/후 비교
-     ------------------------------------------------------------------ */
-  function initCompare() {
-    var ids = [6, 13, 10, 11, 9, 3, 2, 1, 4, 5, 8, 7, 12];
-    var view = $('#cmpView'), selA = $('#cmpA'), selB = $('#cmpB'), range = $('#cmpRange');
-    var la = $('#cmpLayerA'), lb = $('#cmpLayerB'), ia = $('#cmpImgA'), ib = $('#cmpImgB');
-    var opts = ids.map(function (id) { var m = byId[id]; return '<option value="' + id + '">' + esc(yLabel(m) + ' · ' + m.maker + ' — ' + m.ko) + '</option>'; }).join('');
-    selA.innerHTML = opts; selB.innerHTML = opts;
-    var PRE = [[13, 10, '섬 → 반도 (1595 ↔ 1655)'], [10, 3, '반도 → 실측 (1655 ↔ 1735)'], [11, 7, '길쭉한 반도 → 팔도 (1682 ↔ 1794)'], [7, 12, '바다 이름 (1794 ↔ 1797)']];
-    $('#cmpPresets').innerHTML = PRE.map(function (p, i) { return '<button class="chip" type="button" data-p="' + i + '" aria-pressed="false">' + p[2] + '</button>'; }).join('');
-
-    function label(m) { return '<span class="yr">' + esc(yLabel(m)) + '</span>' + esc(m.ko) + '<br><span style="color:var(--muted)">' + esc(m.maker) + '</span>'; }
-    function draw() {
-      var a = byId[+selA.value], b = byId[+selB.value];
-      if (ia.dataset.id !== String(a.id)) { ia.src = IMG + a.file; ia.dataset.id = a.id; ia.alt = a.ko + ' ' + yLabel(a) + '년 (영인본)'; }
-      if (ib.dataset.id !== String(b.id)) { ib.src = IMG + b.file; ib.dataset.id = b.id; ib.alt = b.ko + ' ' + yLabel(b) + '년 (영인본)'; }
-      fit(la, ia, aspect(a), kbox(a.id, 1.25), { free: true });
-      fit(lb, ib, aspect(b), kbox(b.id, 1.25), { free: true });
-      $('#cmpLabA').innerHTML = label(a); $('#cmpLabB').innerHTML = label(b);
-      $('#cmpCap').innerHTML = '왼쪽 <em>' + esc(a.makerEn) + '</em> <b class="yr">' + esc(yLabel(a)) + '</b> · 오른쪽 <em>' + esc(b.makerEn) + '</em> <b class="yr">' + esc(yLabel(b)) + '</b> — 둘 다 영인본, 설명 출처 tmecca.com';
-      $$('#cmpPresets .chip').forEach(function (c) { var p = PRE[+c.dataset.p]; c.setAttribute('aria-pressed', String(p[0] === a.id && p[1] === b.id)); });
-    }
-    function setCut(v) {
-      v = clamp(v, 0, 100);
-      range.value = Math.round(v);
-      view.style.setProperty('--cut', v + '%');
-      range.setAttribute('aria-valuetext', '왼쪽 지도 ' + Math.round(v) + '%');
-    }
-    selA.value = 13; selB.value = 10;
-    selA.addEventListener('change', draw); selB.addEventListener('change', draw);
-    $('#cmpPresets').addEventListener('click', function (e) {
-      var c = e.target.closest('[data-p]'); if (!c) return;
-      var p = PRE[+c.dataset.p]; selA.value = p[0]; selB.value = p[1]; draw(); setCut(50);
-    });
-    range.addEventListener('input', function () { setCut(+range.value); });
-    var drag = false;
-    function at(e) { var r = view.getBoundingClientRect(); setCut((e.clientX - r.left) / r.width * 100); }
-    view.addEventListener('pointerdown', function (e) {
-      drag = true; at(e);
-      try { view.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
-      range.focus({ preventScroll: true });
-    });
-    view.addEventListener('pointermove', function (e) { if (drag) at(e); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { view.addEventListener(t, function () { drag = false; }); });
-    view.tabIndex = -1;
-    setCut(50);
-    draw();
-    onResize(draw);
-    // 처음 보일 때 다시 맞춘다 (글꼴·스크롤바로 폭이 바뀌는 경우)
-    new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { draw(); ob.disconnect(); } }).observe(view);
-  }
-
-  /* ------------------------------------------------------------------
-     5. 지도 서랍
+     4. 지도 서랍
      ------------------------------------------------------------------ */
   var DR = { era: 'all', c: 'all', ko: false, shown: 0, list: [] };
   var PAGE = 24;
@@ -648,7 +595,7 @@
       (it.size ? '<dt>크기</dt><dd>' + esc(it.size) + '</dd>' : '') + (it.cond ? '<dt>상태</dt><dd>' + esc(it.cond) + '</dd>' : '') +
       '<dt>사진</dt><dd>' + (it.nimg || 0) + '장</dd></dl>' +
       (it.desc ? '<p class="dlg__desc">' + esc(it.desc) + '</p><p class="src">설명 출처: 소장 목록(엑셀) 작품설명</p>' : '<p class="dlg__desc dlg__desc--empty">목록에 아직 설명이 없습니다.</p>') +
-      '<p class="src">보러 가기·대여 문의는 <a href="../001/index.html">001 방문 예약</a> · <a href="../004/index.html">004 전시 패키지</a></p></div>');
+      '<p class="src">보러 가기·대여 문의는 <a href="../049/index.html#visit">방문 안내</a> · <a href="../038/index.html">월간 작품 대여</a></p></div>');
     var tb = $('#dlgThumbs');
     if (tb) tb.addEventListener('click', function (e) {
       var b = e.target.closest('[data-k]'); if (!b) return;
@@ -661,6 +608,5 @@
   initHero();
   initTimeline();
   initScenes();
-  initCompare();
   initDrawer();
 })();

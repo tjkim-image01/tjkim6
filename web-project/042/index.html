@@ -3,29 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kim’s Old Prints — 종이 속에서 한국을 찾습니다 (기획안 042 샘플)</title>
+  <title>Kim’s Old Prints — 종이 속에서 한국을 찾습니다</title>
   <meta name="description" content="세계에 흩어진 책 · 지도 · 판화 · 전단 속에서 한국을 찾아, 필요한 곳에 잇습니다. 1998년부터. 서울 연희동.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../040/style.css">
-  <link rel="stylesheet" href="hero.css?v=menu2">
+  <link rel="stylesheet" href="hero.css?v=inquiry">
   <link rel="stylesheet" href="../assets/brand.css">
+  <link rel="stylesheet" href="../assets/offices.css">
+<link rel="stylesheet" href="../assets/account.css?v=1">
+<script src="../assets/account.js?v=1" defer></script>
 </head>
 <body id="top">
-
-<div class="note-bar">
-  기획안 042 샘플 — 040 과 본문은 같고 <b>첫 화면만 B안</b>: ChatGPT 로 만든 그림을 Flow 로 움직인 <b>AI 연출 영상</b>
-  <a href="../../luncher/">← 기획안 목록</a>
-</div>
 
 <header class="hd" id="hd">
   <div class="wrap hd__in">
     <a class="hd__logo kop" href="#top"><i>Kim’s</i> Old Prints</a>
     <nav class="hd__nav" id="nav" aria-label="주 메뉴">
       <div class="hd__grp">
-        <a class="hd__top" href="#top" aria-haspopup="true">수집가 이야기</a>
+        <a class="hd__top" href="#top" aria-haspopup="true" aria-current="page">수집가 이야기</a>
         <ul class="hd__sub" aria-label="수집가 이야기">
           <li><a href="#work">수집가의 일</a></li>
           <li><a href="#path">걸어온 길</a></li>
@@ -34,17 +32,11 @@
           <li><a href="#collection">모아 온 것들</a></li>
         </ul>
       </div>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="hd__grp">
-        <a class="hd__top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="hd__sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
     </nav>
     <a class="btn btn--sm btn--light hd__cta" href="#ask">문의</a>
     <button type="button" class="hd__menu" id="navBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -443,7 +435,7 @@
       <h2 id="akT" class="h2">무엇을 찾고 계십니까</h2>
       <p>찾는 자료가 있을 때도, 가지고 있는 자료를 보여 주고 싶을 때도 편하게 적어 주세요.</p>
     </header>
-    <form class="ask__form rv" id="askForm" novalidate>
+    <form class="ask__form rv" id="askForm" method="post" data-customer-form>
       <fieldset>
         <legend>어떤 일인가요</legend>
         <label><input type="radio" name="kind" value="find" checked><span>자료를 찾습니다</span></label>
@@ -452,12 +444,13 @@
         <label><input type="radio" name="kind" value="show"><span>전시 · 대여</span></label>
       </fieldset>
       <div class="ask__row">
-        <label>이름 · 소속<input type="text" name="name" autocomplete="name" required></label>
-        <label>연락처 (이메일 또는 전화)<input type="text" name="contact" required></label>
+        <label>이름 · 소속<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+        <label>연락처 (이메일 또는 전화)<input type="text" name="contact" maxlength="254" required></label>
       </div>
-      <label>내용<textarea name="msg" rows="4" placeholder="예: 18세기 프랑스에서 나온 한국 지도를 찾고 있습니다"></textarea></label>
-      <button type="submit" class="btn btn--light">보내기</button>
-      <p class="ask__done" id="askDone" role="status" hidden>시안이라 실제로 보내지지는 않습니다. 실제 사이트에서는 담당자에게 전달됩니다.</p>
+      <label>내용<textarea name="msg" rows="4" required maxlength="3000" placeholder="예: 18세기 프랑스에서 나온 한국 지도를 찾고 있습니다"></textarea></label>
+      <label class="ask-agree"><input type="checkbox" name="agree" required>답변을 위해 이름, 연락처와 문의 내용을 매장에 저장하고 담당자에게 이메일로 전달하는 데 동의합니다.</label>
+      <button type="submit" class="btn btn--light">문의 보내기</button>
+      <p class="ask__done" id="askDone" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -468,22 +461,51 @@
   <div class="wrap ft__in">
     <div>
       <p class="ft__logo kop"><i>Kim’s</i> Old Prints</p>
-      <p class="ft__info">㈜티메카코리아 · 대표 김태진<br>서울 서대문구 증가로 12 연희우체국 2층</p>
+      <p class="ft__info">㈜티메카코리아 · 대표 김태진</p>
     </div>
     <nav class="ft__nav" aria-label="가족 사이트">
-      <a href="../032/index.html">샵</a>
-      <a href="../008/index.html">이미지 대여샵</a>
-      <a href="../038/index.html">월간 작품 대여</a>
-      <a href="../006/index.html">옛 지도 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
+      <a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 기획전</a>
     </nav>
   </div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
 </footer>
 
 <script src="../040/vendor/gsap.min.js"></script>
 <script src="../040/vendor/ScrollTrigger.min.js"></script>
-<script src="../040/app.js"></script>
+<script src="../040/app.js?v=inquiry"></script>
 <script src="../040/motion.js"></script>
 <script src="hero.js"></script>
-<script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
+<script src="../assets/inquiry.js?v=1" defer data-tj-inquiry="042"></script>
 </body>
 </html>

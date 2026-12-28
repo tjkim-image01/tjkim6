@@ -454,7 +454,7 @@
   cab.innerHTML = '<div class="cab-top mono">지도 서랍 · 세기별 · 사진 있는 지도 ' + maps.length + '점 기준</div>' + DRAWERS.map(function (d, i) {
     return '<div class="drawer" data-i="' + i + '"><button type="button" class="drawer-front" aria-expanded="false" aria-controls="dr-' + i + '">' +
       '<span class="dr-label"><b>' + esc(d.k) + '</b><span class="mono">' + d.items.length + '점</span></span><span class="dr-pull" aria-hidden="true"></span></button>' +
-      '<div class="drawer-in" id="dr-' + i + '" hidden><ul class="dr-items"></ul><p class="dr-note mono">장갑을 끼고 앉는 책상으로 · 시안용 사진</p></div></div>';
+      '<div class="drawer-in" id="dr-' + i + '" hidden><ul class="dr-items"></ul><p class="dr-note mono">장갑을 끼고 앉는 책상으로 · 예시 사진</p></div></div>';
   }).join('');
   $$('.drawer', cab).forEach(function (el) {
     var btn = $('.drawer-front', el), inn = $('.drawer-in', el), d = DRAWERS[+el.dataset.i];

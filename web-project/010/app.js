@@ -523,7 +523,7 @@
     '<section class="past" id="sec-past" aria-labelledby="pastTitle">' +
       '<div class="wrap">' +
         '<div class="sec-head"><div><p class="eyebrow gold">지난 경매 결과</p><h2 id="pastTitle" class="sec-title">낙찰가를 공개합니다</h2>' +
-        '<p class="sec-lead">지난 결과는 시세 자료가 됩니다. <span class="demo-note">예시 — 아래 경매와 낙찰가는 샘플용으로 만든 숫자이며 실제 기록이 아닙니다.</span></p></div></div>' +
+        '<p class="sec-lead">지난 결과는 시세 자료가 됩니다. <span class="demo-note">예시 — 아래 경매와 낙찰가는 예시로 만든 숫자이며 실제 기록이 아닙니다.</span></p></div></div>' +
         '<div class="past-list">' + past.map(function (p) {
           return '<article class="past-sale">' +
             '<header class="ps-head"><h3>' + p.s.label + '</h3><p class="mono">' + fmtDay(p.s.ts) + ' 21:00 마감</p>' +
@@ -828,7 +828,7 @@
           row('주기', '매달 1회, 30점 안팎 · 공개 후 10일간 응찰') +
           row('마감', '마지막 일요일 <b class="mono">21:00</b> (KST)부터 <b>1분 간격으로 한 점씩</b> (연속 마감)') +
           row('막판 연장', '마감 2분 전 안에 응찰이 들어오면 그때부터 <b>2분 연장</b> — 막판 기습 응찰 방지') +
-          row('시작가', '엑셀 판매가 열을 참고해 사람이 정함 · 1만 원부터 (이 샘플은 가격대 A–D로 정한 예시)') +
+          row('시작가', '엑셀 판매가 열을 참고해 사람이 정함 · 1만 원부터 (이 페이지는 가격대 A–D로 정한 예시)') +
           row('최저 낙찰가', '물건별로 비공개 최저가를 둘 수 있음 → 못 미치면 "최저가 미달", 마감 시 유찰') +
           row('자동 응찰', '낼 수 있는 최고가를 미리 넣으면 다른 응찰이 들어올 때 호가 단위만큼 자동으로 올림') +
         '</dl></section>' +
@@ -851,7 +851,7 @@
         '</dl></section>' +
       '</div>' +
       '<section class="legal"><h2>법 · 운영 확인 <span class="tag-check">확인 필요</span></h2>' +
-        '<p class="sec-lead">만들기 전에 전문가 확인이 필요한 항목입니다 (기획서 7장). 이 샘플은 아래를 하나도 구현하지 않았습니다.</p>' +
+        '<p class="sec-lead">만들기 전에 전문가 확인이 필요한 항목입니다 (기획서 7장). 이 페이지는 아래를 하나도 구현하지 않았습니다.</p>' +
         '<ol class="legal-list">' +
           '<li><span class="tag-check">확인 필요</span><b>통신판매업 신고 · 전자상거래법</b><p>온라인 경매는 통신판매업 신고가 필요한지, 전자상거래법상 청약 철회 예외를 어떻게 고지할지 확인.</p></li>' +
           '<li><span class="tag-check">확인 필요</span><b>문화재보호법 — 일반동산문화재 해외 반출 제한</b><p>50년 이상 된 한국 자료를 해외 낙찰자에게 보낼 때 확인 절차 필요. 기본값 제안: 1950년 이후 자료만 해외 응찰 허용 (D3).</p></li>' +

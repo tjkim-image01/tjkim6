@@ -174,7 +174,7 @@
         '<div class="fund-main">' +
           '<p class="eyebrow">CROWDFUNDING · 첫 책</p>' +
           '<h2 id="funding-h">『' + esc(b.title) + '』 사전 예약</h2>' +
-          '<p class="fund-lead">목표 부수가 모이면 인쇄를 시작해요. 아래 숫자는 모두 화면 시안용 <span class="ex">예시</span>예요.</p>' +
+          '<p class="fund-lead">목표 부수가 모이면 인쇄를 시작해요. 아래 숫자는 모두 <span class="ex">예시</span>예요.</p>' +
           '<div class="fund-bar" role="progressbar" aria-label="사전 예약 진행률 (예시)" aria-valuemin="0" aria-valuemax="' + FUND.goal + '" aria-valuenow="' + total + '" aria-valuetext="' + total + '권 / 목표 ' + FUND.goal + '권 (예시)">' +
             '<span class="fund-fill" style="width:' + Math.min(100, pct) + '%"></span>' +
             (pct > 100 ? '<span class="fund-over" style="width:' + Math.min(100, pct - 100) + '%"></span>' : '') +
@@ -207,7 +207,7 @@
       var list = myPledges(); list.push({ id: r.id, books: r.books, at: Date.now() });
       localStorage.setItem(LS_FUND, JSON.stringify(list));
       renderFunding();
-      $('#fundMsg').textContent = '「' + r.name + '」 예약을 이 브라우저에 저장했어요 (시안 — 결제되지 않아요).';
+      $('#fundMsg').textContent = '「' + r.name + '」 예약을 이 브라우저에 저장했어요 (결제되지 않아요).';
       $('#rewardForm button[type=submit]').focus();
     });
     var reset = $('#fundReset');
@@ -287,7 +287,7 @@
     var list = savedOrders();
     var box = $('#savedOrders');
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = (justSaved ? '<p class="saved-ok" role="status">저장했어요. 시안이라 전송되지 않아요 — 실제로는 담당자가 견적서를 메일로 보내요.</p>' : '') +
+    box.innerHTML = (justSaved ? '<p class="saved-ok" role="status">저장했어요. 전송되지 않아요 — 실제로는 담당자가 견적서를 메일로 보내요.</p>' : '') +
       '<h3 class="saved-h">이 브라우저에 저장된 견적 요청</h3><ul>' + list.map(function (o, i) {
         return '<li><div><b>' + esc(o.orgName) + '</b> <span class="muted">' + esc(o.orgType) + ' · ' + esc(o.person) + '</span><br>' +
           o.qty.map(function (q) { return esc(q.title) + ' ' + q.n + '권'; }).join(' · ') + ' <span class="muted">(모두 ' + o.total + '권' + (o.docs.length ? ' · ' + esc(o.docs.join(', ')) : '') + ')</span></div>' +
@@ -333,9 +333,9 @@
       cap = '<p class="cap-kid">' + ref.kid + '</p>';
     } else if (b.mode === 'color') {
       left = '<div class="pg pg-photo pg-orig">' + photo(ref, 800, { alt: '원본 판화 사진', eager: idx < 2 }) + '<span class="pg-badge">원본</span></div>';
-      right = '<div class="pg pg-photo pg-line">' + photo(ref, 800, { alt: '색칠용 선 그림 시안', cls: 'line-art', eager: idx < 2 }) + '<span class="pg-badge">색칠해요</span>' +
+      right = '<div class="pg pg-photo pg-line">' + photo(ref, 800, { alt: '색칠용 선 그림', cls: 'line-art', eager: idx < 2 }) + '<span class="pg-badge">색칠해요</span>' +
         '<p class="pg-cap pg-cap-float">' + esc(yearOf(x)) + ' · ' + tag + '</p></div>';
-      cap = '<p class="muted">오른쪽 “색칠해요” 쪽은 화면 필터로 흉내 낸 시안이에요. 실제 책은 그림 작가가 원본을 보고 선을 다시 그려요.</p>';
+      cap = '<p class="muted">오른쪽 “색칠해요” 쪽은 화면 필터로 표현한 예시예요. 실제 책은 그림 작가가 원본을 보고 선을 다시 그려요.</p>';
     } else if (b.mode === 'postcard') {
       left = '<div class="pg pg-photo pg-pc">' + photo(ref, 800, { alt: '엽서 · 사진첩 사진', eager: idx < 2 }) + '</div>';
       right = '<div class="pg pg-pcback"><span class="pc-stamp" aria-hidden="true"></span><span class="pc-label">POST CARD · 우편엽서</span>' +
@@ -449,7 +449,7 @@
       var k = 'tj015-notify'; var l = []; try { l = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { }
       if (l.indexOf(b.id) < 0) l.push(b.id);
       localStorage.setItem(k, JSON.stringify(l));
-      $('#notifyMsg').textContent = '출간 알림을 이 브라우저에 저장했어요 (시안 — 메일은 가지 않아요).';
+      $('#notifyMsg').textContent = '출간 알림을 이 브라우저에 저장했어요 (메일은 가지 않아요).';
     });
     flip = makeFlip($('#flip'), spreads);
   }
@@ -520,13 +520,13 @@
     if (m) {
       home.hidden = true; book.hidden = false;
       renderBook(m[1]);
-      document.title = (bookById[m[1]] ? '『' + bookById[m[1]].title + '』 — ' : '') + 'TJKIM PRESS — 기획안 015 샘플';
+      document.title = (bookById[m[1]] ? '『' + bookById[m[1]].title + '』 — ' : '') + 'TJKIM PRESS';
       window.scrollTo(0, 0);
       var h = $('.detail-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     } else {
       var wasBook = !book.hidden;
       book.hidden = true; home.hidden = false; book.innerHTML = '';
-      document.title = 'TJKIM PRESS — 기획안 015 샘플 (도록 · 그림책 출판)';
+      document.title = 'TJKIM PRESS (도록 · 그림책 출판)';
       var id = location.hash.replace(/^#\/?/, '');
       var target = id && document.getElementById(id);
       if (target) target.scrollIntoView();

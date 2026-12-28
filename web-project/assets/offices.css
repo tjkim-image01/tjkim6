@@ -1,0 +1,47 @@
+/* Business contact details shared by the shop, company pages and museum. */
+footer .kop-offices {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 28px 5%;
+  text-align: left;
+  font: 400 14px/1.75 Pretendard, Arial, sans-serif;
+  letter-spacing: normal;
+  color: inherit;
+  margin: 32px auto 0;
+  padding-block: 30px 86px;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-transform: none;
+}
+footer .kop-offices address, footer .kop-offices .kop-members {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+footer .kop-offices strong {
+  display: block;
+  margin: 0 0 10px;
+  font: 700 12px/1.5 Pretendard, Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: inherit;
+}
+footer .kop-offices a {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+footer .kop-offices a:hover, footer .kop-offices a:focus-visible { text-decoration-color: currentColor; }
+@media (max-width: 850px) {
+  footer .kop-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer .kop-offices .kop-members { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  footer .kop-offices { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

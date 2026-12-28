@@ -294,7 +294,7 @@
   function renderCount() {
     const html = `Showing <b class="num">${fmt(list.length)}</b> of <span class="num">${fmt(TOTAL)}</span> entries`;
     $('#showing').innerHTML = html;
-    $('#mShowing').innerHTML = html + ` <span class="ko">· sample of ${fmt(STATS.total)}</span>` +
+    $('#mShowing').innerHTML = html + ` <span class="ko">· selected from ${fmt(STATS.total)}</span>` +
       (PSTATS ? `<br><span class="ko">${fmt(PSTATS.withPhoto)} items photographed · ${fmt(PSTATS.photos)} photos</span>` : '');
   }
 
@@ -415,7 +415,7 @@
         <h3>Related items <span class="ko">관련 자료 · same type &amp; era</span></h3>
         ${rel.length ? `<div class="rel">${rel.map(r => `<button type="button" data-open="${esc(r.id)}" title="${esc(r.title)}">
           <span class="rg">${glyph(r.cat, 16)}</span><span class="rt">${esc(r.title)}</span><span class="ry">${esc(r.year || 'n.d.')}</span>${thumbHTML(r, 200)}
-        </button>`).join('')}</div>` : '<div class="rel-empty">No related items in the sample.</div>'}
+        </button>`).join('')}</div>` : '<div class="rel-empty">No related items in the archive.</div>'}
       </div>
       <div class="p-keys">Keys: ← → browse · I add to list · Esc close</div>`;
     app.classList.add('panel-open');
@@ -494,7 +494,7 @@
     }
     const side = $('#inqSide');
     if (sentRef) {
-      side.innerHTML = `<div class="confirm"><b>Inquiry prepared · 문의 접수 (시안)</b>
+      side.innerHTML = `<div class="confirm"><b>Inquiry prepared · 문의 접수</b>
         <p>Reference <span class="num">${sentRef.ref}</span> — ${sentRef.n} item${sentRef.n === 1 ? '' : 's'} for ${esc(sentRef.name)}${sentRef.org ? ', ' + esc(sentRef.org) : ''}.</p>
         <p class="ko" style="font-size:12px">This is a mock-up: nothing was sent. 실제 서비스에서는 담당자가 이메일(${esc(sentRef.email)})로 회신합니다.</p>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" type="button" data-new-inq>New inquiry</button><button class="btn" type="button" data-clear-inq>Clear list</button></div></div>`;
@@ -508,7 +508,7 @@
         <label>Email 이메일 *<input name="email" type="email" required autocomplete="email"></label>
         <label>Message 메모<textarea name="msg" rows="3" placeholder="Price, condition report, loan or exhibition terms…"></textarea></label>
         <button class="btn gold" type="submit">Send inquiry <span style="font-weight:400;opacity:.75" id="inqN"></span></button>
-        <p class="note" id="inqErr" aria-live="polite">Sample only — no data leaves this page. 시안이므로 실제 전송되지 않습니다.</p>
+        <p class="note" id="inqErr" aria-live="polite">No data leaves this page. 실제 전송되지 않습니다.</p>
       </form>`;
     }
     $('#inqN').textContent = `· ${inquiry.length} item${inquiry.length === 1 ? '' : 's'}`;
@@ -577,7 +577,7 @@
   function renderCollections() {
     $('#collGrid').innerHTML = COLLS.map((c, i) => `<button class="coll" type="button" data-coll="${i}">
       <span class="k">${esc(c.k)}</span><span class="h">${esc(c.h)}</span><span class="ko">${esc(c.ko)}</span>
-      <span class="q"><b class="num">${fmt(collCount(c.set))}</b> entries in sample${c.set.q ? ` · <code>${esc(c.set.q)}</code>` : ''}</span></button>`).join('');
+      <span class="q"><b class="num">${fmt(collCount(c.set))}</b> entries${c.set.q ? ` · <code>${esc(c.set.q)}</code>` : ''}</span></button>`).join('');
   }
   function applyColl(i) {
     const s = COLLS[i].set;
@@ -702,7 +702,7 @@
 
   // ---------- init ----------
   $('#brandCount').textContent = fmt(STATS.total);
-  $('#sampleNote').textContent = `Sample loaded: ${fmt(TOTAL)} entries`;
+  $('#sampleNote').textContent = `Archive · ${fmt(TOTAL)} entries`;
   if (PSTATS) $('#photoStats').innerHTML = `<b>${fmt(PSTATS.withPhoto)}</b> items photographed · <b>${fmt(PSTATS.photos)}</b> photos`;
   if (TJP && TJP.demo) document.body.classList.add('photo-demo');
   document.querySelector('#q').placeholder = `Search ${fmt(TOTAL)} entries — try 'Corea 1700s', 'Jacoulet', '삐라', 'Hamel'`;

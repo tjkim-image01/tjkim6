@@ -56,15 +56,10 @@ a { color: inherit; }
 .btn--line-dark:hover { background: var(--ink); color: var(--ivory); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
-/* AI · 영인본 표기 */
+/* 사진 출처 */
 .tag { font: 500 11px/1.4 var(--sans); letter-spacing: .02em; color: rgba(244, 239, 230, .6); padding: 10px 0 0; }
 .tag--dark { color: var(--muted); }
-.tag--inline { padding: 0; color: var(--muted); }
 
-/* 샘플 알림 줄 */
-.note-bar { background: var(--ink); color: rgba(244, 239, 230, .78); font-size: 12.5px; text-align: center; padding: 8px 16px; }
-.note-bar b { color: var(--ivory); font-weight: 600; }
-.note-bar a { color: var(--brass-2); margin-left: 10px; }
 
 /* 머리글 */
 .hd { position: sticky; top: 0; z-index: 50; height: var(--hd); color: var(--ivory); background: var(--night); transition: background .3s, color .3s, box-shadow .3s; }
@@ -86,7 +81,7 @@ a { color: inherit; }
 .scene__slot img { max-width: 92%; max-height: 92%; mix-blend-mode: multiply; filter: saturate(.94) contrast(1.02); box-shadow: 0 0 0 1px rgba(0, 0, 0, .04); }
 
 /* S1 첫 화면 */
-.hero { position: relative; background: var(--night); color: var(--ivory); display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: calc(100svh - var(--hd) - 34px); overflow: hidden; }
+.hero { position: relative; background: var(--night); color: var(--ivory); display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: calc(100svh - var(--hd)); overflow: hidden; }
 .hero__copy { align-self: center; padding: clamp(48px, 7vw, 110px) 0 clamp(48px, 6vw, 90px) clamp(20px, 6vw, 96px); position: relative; z-index: 2; }
 .hero__t { font: 700 clamp(64px, 10.4vw, 184px)/.86 var(--en); letter-spacing: -.045em; margin: 0; }
 .hero__t span { display: block; }
@@ -99,9 +94,8 @@ a { color: inherit; }
 .downloads a{text-decoration:none;border-bottom:1px solid #cdae7b80;padding-bottom:3px}
 .downloads a:hover{color:white}
 .hero__btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.hero__fig { margin: 0; height: calc(100svh - var(--hd) - 34px); min-height: 560px; max-height: 1060px; position: relative; }
+.hero__fig { margin: 0; height: calc(100svh - var(--hd)); min-height: 560px; max-height: 1060px; position: relative; }
 .hero__fig .scene { height: 100%; width: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%); mask-image: linear-gradient(90deg, transparent 0, #000 13%); }
-.hero__fig .tag { position: absolute; right: 18px; bottom: 14px; padding: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__t span { animation: rise 1s cubic-bezier(.2, .7, .1, 1) both; }
   .hero__t span + span { animation-delay: .12s; }
@@ -146,7 +140,6 @@ a { color: inherit; }
 .work__meta{font:500 13px var(--en);color:#b2b1af}
 .vitrine { margin: clamp(48px, 7vw, 96px) 0 0; }
 .vitrine figcaption { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 14px; font-size: 14px; color: rgba(244, 239, 230, .75); }
-.vitrine .tag--inline { color: rgba(244, 239, 230, .5); }
 
 /* S5 공간 */
 .spaces { padding: clamp(80px, 10vw, 150px) 0; }
@@ -191,9 +184,8 @@ a { color: inherit; }
 .story__fig { margin: 0; }
 .story__fig img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; }
 
-.story blockquote { margin: 36px 0 0; padding: 0 0 0 26px; border-left: 2px solid var(--brass); font: 500 clamp(17px, 1.5vw, 20px)/1.8 var(--serif); color: #2b2824; }
-.story blockquote p { margin: 0 0 14px; }
-.story blockquote footer { font: 600 14px var(--sans); color: var(--muted); }
+.story .story__text { margin: 36px 0 0; padding: 0 0 0 26px; border-left: 2px solid var(--brass); font: 500 clamp(17px, 1.5vw, 20px)/1.8 var(--serif); color: #2b2824; }
+.story .story__text p { margin: 0 0 14px; }
 .story__mag { margin: 28px 0 0; font-size: 15px; }
 
 /* S10 진행 순서 */
@@ -308,7 +300,7 @@ a { color: inherit; }
 @media (max-width: 420px) {
   .sig__grid { grid-template-columns: 1fr; }
   .hd__cta { display: none; }
-  .hd__menu, .hd__cta + .hd__menu { margin-left: auto; }
+  .hd__menu, .hd__cta + .hd__menu, .hd__cta + .tjm-btn { margin-left: auto; }
 }
 
 
@@ -330,7 +322,6 @@ a { color: inherit; }
 @media(max-width:560px){
   .picks{grid-template-columns:1fr}
   .sig__grid{grid-template-columns:1fr}
-  .hero__fig .tag{font-size:10px;right:10px}
   .hero__btns{gap:8px}
   .hero__btns .btn{font-size:14px;padding-inline:14px;height:46px}
   .hero__ko{margin-top:18px}

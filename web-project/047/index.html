@@ -13,10 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=fixed6">
 <link rel="stylesheet" href="../assets/brand.css">
+  <link rel="stylesheet" href="../assets/offices.css">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1239px)">
+<script defer src="../assets/site-menu.js?v=fixed6"></script>
 </head>
-<body>
+<body id="top">
 
 <!-- 공통 아이콘 스프라이트 (stroke-width 1.75 통일) -->
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -46,8 +50,8 @@
 
 <a class="skip-link" href="#mainContent">본문으로 바로가기</a>
 
-<!-- 독립 헤더 (단일 줄, 68px 고정 높이) -->
-<header class="site-header" id="top">
+<!-- 공통 메뉴와 박물관 도구 -->
+<header class="site-header">
   <div class="wrap header-bar">
     <a class="brand" href="../042/index.html" id="brandHome" title="Kim’s Old Prints 회사 홈페이지로">
       <span class="brand-text">
@@ -56,12 +60,25 @@
       </span>
     </a>
 
-    <nav class="main-nav" aria-label="주요 메뉴">
-      <a href="#highlights" data-nav="explore">학술 사료</a>
-      <a href="#spaces" data-nav="explore">영상 탐험</a>
-      <a href="#experience" data-nav="explore">체험·코스</a>
-      <a href="#capsule" data-nav="explore">타임캡슐</a>
-      <a href="#visit" data-nav="explore">방문 안내</a>
+    <nav class="tjm tjm--047" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="../049/index.html" aria-haspopup="true" aria-current="location">연희동 작은 박물관</a>
+        <ul class="tjm-sub" aria-label="연희동 작은 박물관">
+          <li><a href="#highlights">학술 사료</a></li>
+          <li><a href="#spaces">영상 탐험</a></li>
+          <li><a href="#experience">체험·코스</a></li>
+          <li><a href="#capsule">타임캡슐</a></li>
+          <li><a href="#visit">방문 안내</a></li>
+          <li><a href="#guide">전체 오디오 가이드</a></li>
+        </ul>
+      </div>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
+      <!-- site-menu:end -->
     </nav>
 
     <div class="header-actions">
@@ -102,25 +119,8 @@
           <!-- JS로 세련된 펜글씨 및 현대 서체 목록 주입 -->
         </div>
       </div>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
-        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
-      </button>
+      <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
     </div>
-  </div>
-
-  <!-- 모바일 내비게이션 드로어 -->
-  <div class="mobile-drawer" id="mobileDrawer" hidden>
-    <nav class="mobile-drawer-nav" aria-label="모바일 메뉴">
-      <a href="#highlights" data-nav="explore">학술 사료</a>
-      <a href="#spaces" data-nav="explore">영상으로 걷는 창고</a>
-      <a href="#experience" data-nav="explore">몸으로 체험하기 · 코스</a>
-      <a href="#capsule" data-nav="explore">태어난 해 타임캡슐</a>
-      <a href="#visit" data-nav="explore">방문 안내 · 예약</a>
-      <button type="button" class="mobile-drawer-guide" id="mobileGuideBtn">
-        <svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg>
-        <span>전체 오디오 가이드 (56편)</span>
-      </button>
-    </nav>
   </div>
 </header>
 
@@ -469,7 +469,7 @@
 
               <p class="form-err" id="fErr" role="alert" hidden></p>
               <button type="submit" class="btn btn--primary btn--full">방문 일정 남기기</button>
-              <p class="form-note">현재 시안 버전으로 입력 내용은 외부 전송 없이 이 브라우저에만 보관됩니다.</p>
+              <p class="form-note">입력한 내용은 이 브라우저에만 저장되며 외부로 전송되지 않습니다.</p>
               <p class="form-done" id="fDone" role="status" hidden></p>
             </form>
 
@@ -562,13 +562,39 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <strong>Kim’s Old Prints · YEONHUI 2F</strong>
-      <span>서울특별시 서대문구 증가로 12 연희우체국 2층 · (주)티메카코리아</span>
+      <span>㈜티메카코리아</span>
     </div>
     <div class="footer-meta">
       <span class="mono">AUDIO VOICE: TYPECAST PRACTICE · ARCHIVE V2 (047)</span>
-      <a href="../index.html">기획안 목록</a>
     </div>
   </div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
 </footer>
 
 <!-- =========================================================
@@ -805,6 +831,6 @@
 
 <script src="../assets/items-photo.js"></script>
 <script src="../assets/photo.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=fixed6"></script>
 </body>
 </html>

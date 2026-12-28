@@ -2,7 +2,7 @@
    데이터: ../assets/maps.js (window.TMECCA_MAPS · 영인본 16점), ../assets/items-sample.js (window.TJ_ITEMS · 글만),
            ../assets/items-photo.js (window.TJ_PHOTO_ITEMS · 드라이브 사진 있는 원본), ../assets/photo.js (window.TJPhoto)
    드라이브 사진은 권한 있는 브라우저에서만 보인다 → 실패하면 종이 카드 · 영인본으로 대신한다.
-   네트워크 요청 없음. 요금·일정·사례는 모두 시안용 예시. */
+   네트워크 요청 없음. 요금·일정·사례는 모두 예시. */
 (function () {
   "use strict";
 
@@ -56,7 +56,7 @@
   MAPS.forEach((m) => { m.key = "r" + m.id; m.kind = "replica"; });
   const byId = (id) => MAPS.find((m) => m.id === +id);
 
-  /* 1-b. 드라이브 사진이 있는 원본 (지도 · 판화) 큐레이션 — 대여 후보 (시안) */
+  /* 1-b. 드라이브 사진이 있는 원본 (지도 · 판화) 큐레이션 — 대여 후보 */
   const KOR = /cor[eé]a|coree|korea|조선|한국|seoul|서울|kau-li/i;
   const JPN = /japon|japan|iapon|giapon|일본|nippon|japonia/i;
   const ASIA = /chin|asie|asia|tartar|중국|아시아|inde\b|india|indes/i;
@@ -369,8 +369,8 @@
           </table>
           ${m.desc ? `<p class="md-desc">${esc(m.desc)}</p>` : ""}
           <p class="fine" style="margin-top:0">${orig
-            ? "원본 종이 자료 — 직사광선 · 습기 없는 곳에만 설치합니다. 설명은 소장 목록 표기 그대로이며, 사진은 소장자 드라이브 사진입니다. 요금은 시안용 예시입니다."
-            : "해설 출처: tmecca.com 게시 자료. 요금은 시안용 예시입니다."}</p>
+            ? "원본 종이 자료 — 직사광선 · 습기 없는 곳에만 설치합니다. 설명은 소장 목록 표기 그대로이며, 사진은 소장자 드라이브 사진입니다. 요금은 예시입니다."
+            : "해설 출처: tmecca.com 게시 자료. 요금은 예시입니다."}</p>
           <div class="md-actions">
             <button type="button" class="btn btn-outline" data-md-try="${m.key}">벽에 걸어 보기</button>
             <button type="button" class="btn btn-green" data-md-add="${m.key}">${inB ? "바구니에 있음 ✓" : "견적 바구니에 담기"}</button>
@@ -575,11 +575,11 @@
       const m = MAPS.find((x) => x.file === c.file);
       return `<div class="cover-img">${frameHTML(m, "frame-walnut")}<span class="cover-note">대표 이미지 · 영인본</span></div>`;
     }
-    if (c.type === "triptych") return `<div class="cover-triptych"><i></i><i></i><i></i><span class="cover-note">시안용 그래픽</span></div>`;
-    if (c.type === "rings") return `<div class="cover-rings"><div class="poster"><span class="lines"></span></div><span class="cover-note">시안용 그래픽</span></div>`;
-    if (c.type === "leaflets") return `<div class="cover-leaflets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="cover-note">시안용 그래픽</span></div>`;
+    if (c.type === "triptych") return `<div class="cover-triptych"><i></i><i></i><i></i><span class="cover-note">그래픽</span></div>`;
+    if (c.type === "rings") return `<div class="cover-rings"><div class="poster"><span class="lines"></span></div><span class="cover-note">그래픽</span></div>`;
+    if (c.type === "leaflets") return `<div class="cover-leaflets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="cover-note">그래픽</span></div>`;
     const stars = [[12, 18], [28, 8], [80, 12], [88, 40], [64, 22], [8, 52], [40, 30], [72, 60]].map(([x, y]) => `<span class="star" style="left:${x}%;top:${y}%"></span>`).join("");
-    return `<div class="cover-prince">${stars}<span class="planet"></span><span class="figure"></span><span class="cover-note">시안용 그래픽</span></div>`;
+    return `<div class="cover-prince">${stars}<span class="planet"></span><span class="figure"></span><span class="cover-note">그래픽</span></div>`;
   }
   function wallOf(p) {
     if (!p.rows.length) {
@@ -642,8 +642,8 @@
           ${grid.length ? `<div class="md-photos">${grid.map((i) => `<figure class="mp-tile" data-ph="grid" data-title="${esc(cleanTitle(i.title))}" data-year="${esc(i.year)}"><div class="mp-img">${FAILED.has(i.img[0]) ? `<div class="mp-paper">${esc(cleanTitle(i.title))}</div>` : TJP.tag(i.img[0], { w: 360, alt: cleanTitle(i.title) })}</div><figcaption>${esc(cleanTitle(i.title).replace(/^1988 서울올림픽 아트포스터 · /, ""))} <small>${esc(i.year)}</small></figcaption></figure>`).join("")}</div>
             <p class="art-sub">사진이 있는 소장품 ${PHOTO.length.toLocaleString()}점에서 찾은 ${p.photos.length}점 중 ${grid.length}점 (목록 표기 그대로)</p>` : ""}
           ${found.length ? `<ul class="md-items">${found.map((i) => `<li>${esc(i.title)} <small>${esc(i.year)}</small></li>`).join("")}</ul>
-            <p class="art-sub">사진 없는 목록 샘플에서 찾은 ${p.found.length}점 중 일부</p>` : ""}
-          ${!grid.length && !found.length ? `<p class="art-sub">샘플 목록에는 아직 없음 — 전체 9,136점 목록에서 선별합니다.</p>` : ""}
+            <p class="art-sub">사진 없는 목록에서 찾은 ${p.found.length}점 중 일부</p>` : ""}
+          ${!grid.length && !found.length ? `<p class="art-sub">목록에는 아직 없음 — 전체 9,136점 목록에서 선별합니다.</p>` : ""}
           <p class="md-sub">대상</p>
           <p class="md-desc" style="margin:0">도서관 · 지자체 · 학교 · 기업 로비 · 축제 · 패키지별 견적 (운송 거리와 기간에 따라 달라짐)</p>
           <div class="md-actions">
@@ -657,7 +657,7 @@
   }
 
   /* ---------------------------------------------------------
-     8. 전시 공간 달력 (기준일 2026-12-12, 시안)
+     8. 전시 공간 달력 (기준일 2026-12-12)
      --------------------------------------------------------- */
   const TODAY = new Date(2026, 11, 12);
   const CAL_MONTHS = [[2026, 11], [2027, 0]];
@@ -707,7 +707,7 @@
   const fmtDate = (d) => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})`;
   function renderBooking() {
     const box = $("#bookingForm");
-    if (!cal.date) { box.innerHTML = `<p class="hint">달력에서 빈 날짜를 골라 주세요<br><small>기준일 2026년 12월 12일 · 시안용 일정</small></p>`; return; }
+    if (!cal.date) { box.innerHTML = `<p class="hint">달력에서 빈 날짜를 골라 주세요<br><small>기준일 2026년 12월 12일 · 예시 일정</small></p>`; return; }
     const use = SPACE_USE.find((u) => u.key === cal.use);
     const hours = cal.slots.length * 3;
     const sum = hours * use.rate;
@@ -840,7 +840,7 @@
           ${arts.length ? `<div class="line"><span>작품 ${arts.length}점 ${monthly ? "월" : "일"} 합계 (예시)</span><b>${man(monthly || daily)}~</b></div>` : ""}
           ${pk ? `<div class="line"><span>전시 패키지 ${pk}건</span><b>패키지별 견적</b></div>` : ""}
           ${sp ? `<div class="line"><span>공간 대관 (예시)</span><b>${man(sp)}</b></div>` : ""}
-          <p class="art-sub" style="margin-top:6px">모든 금액은 시안용 예시 요금입니다. 액자 · 설치 · 운송 포함 여부는 견적서에서 확정됩니다.</p>
+          <p class="art-sub" style="margin-top:6px">모든 금액은 예시 요금입니다. 액자 · 설치 · 운송 포함 여부는 견적서에서 확정됩니다.</p>
         </div>
         <div class="drawer-foot">
           <button type="button" class="btn btn-outline" data-close-drawer2>계속 고르기</button>
@@ -867,7 +867,7 @@
             <button type="button" class="btn btn-outline" data-prev>← 이전</button>
             <button type="submit" class="btn btn-green">견적 요청 보내기</button>
           </div>
-          <p class="art-sub">시안 페이지 — 입력한 내용은 어디에도 전송되지 않습니다.</p>
+          <p class="art-sub">입력한 내용은 어디에도 전송되지 않습니다.</p>
         </form>`;
       const f = $("#quoteForm");
       f.addEventListener("input", () => readForm(f));
@@ -888,10 +888,10 @@
       body.innerHTML = `
         <div class="done">
           <div class="tick">✓</div>
-          <h3>견적 요청이 접수되었습니다</h3>
+          <h3>견적 요청 내용 확인</h3>
           <span class="ticket">${no}</span>
-          <p>${esc(form.name)}님, 담아 주신 ${basket.items.length}건을 살펴보고<br>영업일 2일 안에 ${esc(form.email)}로 추천 시안과 견적을 보내 드립니다.</p>
-          <p class="art-sub">※ 시안 페이지라 실제로 전송되지 않았습니다.</p>
+          <p>${esc(form.name)}님, 담아 주신 ${basket.items.length}건을 살펴보고<br>영업일 2일 안에 ${esc(form.email)}로 추천 배치도와 견적을 보내 드립니다.</p>
+          <p class="art-sub">※ 실제로 전송되지 않았습니다.</p>
         </div>
         <div class="drawer-foot"><button type="button" class="btn btn-green" data-finish>바구니 비우고 닫기</button></div>`;
     }

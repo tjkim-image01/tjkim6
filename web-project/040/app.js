@@ -73,6 +73,7 @@
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
     });
     var f = $('#askForm');
+    if (f.hasAttribute('data-customer-form')) return;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.name.value.trim()) { f.name.focus(); return; }

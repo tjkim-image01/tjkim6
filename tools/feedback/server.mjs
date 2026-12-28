@@ -1,6 +1,6 @@
 // tjkim6 로컬 서버 (5600). `python3 -m http.server` 를 대신한다.
 //   1) 폴더의 파일을 그대로 보여 준다 (폴더 주소는 index.html, 영상은 구간 요청 지원)
-//   2) 모든 HTML 끝에 "고칠 것 적기" 대화창(widget.js)을 붙인다. 파일은 고치지 않는다
+//   2) 고객 문의창과 관리자 화면을 제외한 HTML 끝에 "고칠 것 적기" 대화창(widget.js)을 붙인다. 파일은 고치지 않는다
 //   3) /__feedback/*: 대화창 글을 Firestore web_feedback 에 쓰고 읽는다
 // 켜기: node tools/feedback/server.mjs   (luncher/start.command 가 이것을 쓴다)
 import http from 'node:http'
@@ -36,7 +36,7 @@ const json = (res, status, data) => send(res, status, { 'Content-Type': 'applica
 const text = (res, status, msg, head) => send(res, status, { 'Content-Type': 'text/plain; charset=utf-8' }, msg, head)
 
 function inject(html) {
-  if (html.includes('data-tj-feedback')) return html
+  if (html.includes('data-tj-feedback') || html.includes('data-tj-inquiry')) return html
   const i = html.toLowerCase().lastIndexOf('</body>')
   return i < 0 ? html + TAG : html.slice(0, i) + TAG + html.slice(i)
 }
@@ -67,7 +67,7 @@ function serveFile(req, res, url) {
   }
   const type = typeOf(target)
   if (type.startsWith('text/html')) {
-    const plain = url.searchParams.has('nofb') || req.headers['x-no-feedback']
+    const plain = rel === '/web-project/032/admin.html' || url.searchParams.has('nofb') || req.headers['x-no-feedback']
     const html = fs.readFileSync(target, 'utf8')
     return send(res, 200, { 'Content-Type': type, 'Cache-Control': 'no-cache' }, plain ? html : inject(html), head)
   }
@@ -134,11 +134,42 @@ async function api(req, res, url) {
   return json(res, 404, { error: '없는 주소입니다' })
 }
 
+async function shopApi(req, res, url) {
+  const base = 'http://' + req.headers.host
+  if (!ORIGINS.includes(base) || (req.headers.origin && req.headers.origin !== base) ||
+      (req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))) {
+    return json(res, 403, {error:'매장 사이트에서 이용해 주세요.'})
+  }
+  let body = {}
+  if (req.method === 'POST') {
+    if (req.headers.origin !== base || !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return json(res, 403, {error:'요청 형식이 올바르지 않습니다.'})
+    try {
+      body = JSON.parse(await readBody(req))
+      if (!body || typeof body !== 'object' || Array.isArray(body)) throw Error()
+    } catch { return json(res, 400, {error:'입력 형식을 확인해 주세요.'}) }
+  }
+  try {
+    return json(res, 200, await (await shop).handle(req,res,url,body))
+  } catch (e) {
+    if (!e.status) console.error('032 주문 서비스 오류',e.code || e.name)
+    return json(res, e.status || 500, {error:e.status ? e.message : '주문 서비스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'})
+  }
+}
+
+// 서버를 다시 켜면 대기 중인 주문 메일도 다시 처리한다.
+const shop = import('../shop/shop.mjs').then(m => m.createShop())
+shop.catch(e => console.error('032 주문 서비스 초기화 실패', e.code || e.name))
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`)
+  if (url.pathname.startsWith('/__shop/')) return shopApi(req, res, url)
+  if (url.pathname === '/web-project/032/admin.html') {
+    res.setHeader('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
+    res.setHeader('Referrer-Policy','no-referrer')
+  }
   if (url.pathname.startsWith('/__feedback/') || url.pathname.startsWith('/__tour/')) return api(req, res, url).catch((e) => json(res, 500, { error: e.message }))
   if (req.method !== 'GET' && req.method !== 'HEAD') return text(res, 405, '읽기만 됩니다')
   try { serveFile(req, res, url) } catch (e) { if (!res.headersSent) text(res, 500, e.message); else res.destroy() }
 })
 server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `${PORT} 포트를 이미 쓰고 있습니다` : e.message); process.exit(1) })
-server.listen(PORT, HOST, () => console.log(`tjkim6 · http://${HOST}:${PORT}/luncher/  (모든 화면 왼쪽 아래에 "고칠 것 적기")`))
+server.listen(PORT, HOST, () => console.log(`tjkim6 · http://${HOST}:${PORT}/luncher/`))

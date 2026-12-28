@@ -324,7 +324,7 @@
     };
     items.unshift(x); save(items); renderDash();
     form.reset();
-    toast('접수했어요 (시안 · 전송 안 됨). "내 위탁"에서 진행을 볼 수 있어요.');
+    toast('접수했어요 (전송 안 됨). "내 위탁"에서 진행을 볼 수 있어요.');
     document.getElementById('dash').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -360,7 +360,7 @@
               (it.maker ? '<div><dt>제작</dt><dd>' + esc(cleanMaker(it.maker)) + '</dd></div>' : '') +
               '<div><dt>연대</dt><dd>' + esc(yearOf(it)) + '</dd></div>' +
               (it.size ? '<div><dt>크기</dt><dd>' + esc(it.size) + '</dd></div>' : '') +
-              '<div><dt>상태</dt><dd>' + (cond ? esc(cond) : '<span class="muted">입고 검수 때 기록 (시안)</span>') + '</dd></div>' +
+              '<div><dt>상태</dt><dd>' + (cond ? esc(cond) : '<span class="muted">입고 검수 때 기록</span>') + '</dd></div>' +
               '<div><dt>번호</dt><dd class="mono">' + esc(it.no) + '</dd></div>' +
             '</dl>' +
             '<div class="buy">' +
@@ -372,7 +372,7 @@
               '<p class="fine">' + (m.con ? '위탁품은 판매가 확정되면 수수료를 뺀 금액이 위탁자에게 정산됩니다.' : '소장품은 TJ Kim 이 직접 판매합니다.') + ' 월간 경매(010)로 나올 수도 있어요.</p>' +
             '</div>' +
             '<section class="inspect" aria-labelledby="inspT">' +
-              '<h2 id="inspT">' + SEAL + ' TJKIM 검수 노트 <span class="ex-chip">양식 시안</span></h2>' +
+              '<h2 id="inspT">' + SEAL + ' TJKIM 검수 노트 <span class="ex-chip">양식</span></h2>' +
               '<ul class="checks">' +
                 '<li><b>연대·제작</b> 이름표 기준 ' + esc(yearOf(it)) + (it.maker ? ' · 제작 정보 기록' : '') + '</li>' +
                 '<li><b>크기</b> ' + (it.size ? esc(it.size) : '<span class="muted">입고 때 실측</span>') + '</li>' +
@@ -399,7 +399,7 @@
         }
       });
     });
-    $('#askBtn').addEventListener('click', function () { toast('시안이라 전송되지 않아요. 실제로는 문의 양식이 열립니다.'); });
+    $('#askBtn').addEventListener('click', function () { toast('전송되지 않아요. 실제로는 문의 양식이 열립니다.'); });
     $('#favBtn').addEventListener('click', function () {
       var f = favs(), i = f.indexOf(it.no), on = i < 0;
       if (on) f.push(it.no); else f.splice(i, 1);
@@ -422,11 +422,11 @@
       renderItem(decodeURIComponent(m[1]));
       window.scrollTo(0, 0);
       var t = $('.item-title', item); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
-      document.title = (t ? shortTitle(t.textContent, 40) + ' — ' : '') + 'TJKIM 위탁 판매 장터 (기획안 018 샘플)';
+      document.title = (t ? shortTitle(t.textContent, 40) + ' — ' : '') + 'TJKIM 위탁 판매 장터';
     } else {
       var wasItem = home.hidden;
       item.hidden = true; item.innerHTML = ''; home.hidden = false;
-      document.title = 'TJKIM 위탁 판매 장터 — 기획안 018 샘플';
+      document.title = 'TJKIM 위탁 판매 장터';
       var target = h.length > 1 ? document.getElementById(h.slice(1)) : null;
       if (target) target.scrollIntoView({ block: 'start' });
       else if (wasItem) window.scrollTo(0, lastHomeY);

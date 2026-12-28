@@ -9,26 +9,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=rental3">
+  <link rel="stylesheet" href="style.css?v=fixed6">
   <link rel="stylesheet" href="../assets/brand.css">
-  <link rel="stylesheet" href="../assets/site-menu.css?v=3">
-  <link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
+  <link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+  <link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1080px)">
+  <link rel="stylesheet" href="../assets/offices.css">
+<link rel="stylesheet" href="../assets/account.css?v=1">
+<script src="../assets/account.js?v=1" defer></script>
 </head>
 <body id="top">
-
-<div class="note-bar">
-  038 시안 · 구독료와 정책은 제안 기준입니다. 공간은 AI 연출, 액자 속 지도는 영인본 이미지입니다.
-  <a href="../../luncher/">← 기획안 목록</a>
-</div>
 
 <header class="hd">
   <div class="hd__in">
     <a class="logo kop" href="../042/index.html" aria-label="Kim’s Old Prints 회사 홈페이지로"><i>Kim’s</i> Old Prints</a>
     <nav class="tjm tjm--038" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
       <div class="tjm-grp is-here">
-        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">월간 작품 대여</a>
-        <ul class="tjm-sub" aria-label="월간 작품 대여">
+        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">작품 대여</a>
+        <ul class="tjm-sub" aria-label="작품 대여">
           <li><a href="#collection">대여 작품</a></li>
           <li><a href="#spaces">공간별 제안</a></li>
           <li><a href="#business">기업·기관</a></li>
@@ -36,18 +39,6 @@
           <li><a href="#policy">렌탈 정책</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="#top">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
       <!-- site-menu:end -->
     </nav>
     <a class="btn btn--sm hd__cta" href="#ask">대여 상담</a>
@@ -62,7 +53,7 @@
   <div class="hero__copy">
     <p class="eyebrow eyebrow--light">Antique Maps · Rare Books · Prints — Seoul, since 1998</p>
     <h1 id="heroT" class="hero__t"><span>ORIGINALS</span><span>ONLY.</span></h1>
-    <p class="hero__ko">월간 작품 대여 <span>·</span> 한 점 월 15만 원부터 <small>예시</small></p>
+    <p class="hero__ko">월간 작품 대여 <span>·</span> 한 점 월 15만 원부터 <small>예상 견적</small></p>
     <p class="hero__sub">이번 달엔 거실에 세계지도를, 다음 달엔 한 폭의 판화를. <br>집과 사무실에 매달 새로운 원본을 걸어 드립니다.</p>
     <div class="hero__btns">
       <a class="btn btn--light" href="#collection">대여 작품 보기</a>
@@ -75,7 +66,6 @@
   </div>
   <figure class="hero__fig">
     <div class="scene" data-scene="H-01_c" data-art="6" data-eager="1" data-alt="남색 벽의 스포트라이트 아래 금색 액자에 걸린 세계지도를 바라보는 모델"></div>
-    <figcaption class="tag">연출 이미지 · AI 생성 / 지도: 플란시오 1594 (영인본 이미지)</figcaption>
   </figure>
 </section>
 
@@ -102,7 +92,6 @@
   </div>
   <figure class="craft__fig rv">
     <div class="scene" data-scene="C-01" data-alt="흰 장갑을 낀 손이 황동 루페로 수제 종이를 살피는 모습"></div>
-    <figcaption class="tag tag--dark">연출 이미지 · AI 생성</figcaption>
   </figure>
 </section>
 
@@ -126,7 +115,6 @@
       <div class="scene" data-scene="P-02" data-art="5,13" data-alt="유리 진열장 안 석재 받침 위에 세워 둔 흑단 액자 두 점"></div>
       <figcaption>
         <span>두 점을 함께 걸 때는 액자의 색을 맞춰 보세요.</span>
-        <span class="tag tag--inline">연출 이미지 · AI 생성 / 지도: 영인본 이미지</span>
       </figcaption>
     </figure>
   </div>
@@ -146,17 +134,17 @@
     </div>
     <div class="panel" role="tabpanel" id="p-living" aria-labelledby="t-living">
       <div class="scene" data-scene="L-01" data-art="6" data-alt="아이보리 거실 소파 위에 걸린 금색 액자의 세계지도, 소파 끝에 기대앉은 모델"></div>
-      <p class="panel__cap"><span>거실 · 소파 위 큰 벽 — 1594 플란시오 세계지도</span><span class="tag tag--inline">연출 이미지 · AI 생성</span></p>
+      <p class="panel__cap"><span>거실 · 소파 위 큰 벽 — 1594 플란시오 세계지도</span></p>
     </div>
     <div class="panel" role="tabpanel" id="p-study" aria-labelledby="t-study" hidden>
       <div class="scene" data-scene="L-02" data-art="10" data-alt="서재의 남색 벽에 걸린 금박 액자의 일본왕국도와 옆에서 바라보는 모델"></div>
-      <p class="panel__cap"><span>서재 · 책장 옆 — 1655 블라우 일본왕국도</span><span class="tag tag--inline">연출 이미지 · AI 생성</span></p>
+      <p class="panel__cap"><span>서재 · 책장 옆 — 1655 블라우 일본왕국도</span></p>
     </div>
     <div class="panel" role="tabpanel" id="p-gallery" aria-labelledby="t-gallery" hidden>
       <div class="scene" data-scene="H-02" data-art="9" data-alt="어두운 남색 벽의 원형 조명 아래 걸린 지도와 그 옆의 모델"></div>
-      <p class="panel__cap"><span>갤러리 벽 · 스포트라이트 — 1690 코로넬리</span><span class="tag tag--inline">연출 이미지 · AI 생성</span></p>
+      <p class="panel__cap"><span>갤러리 벽 · 스포트라이트 — 1690 코로넬리</span></p>
     </div>
-    <p class="spaces__next">공간 사진은 설치 예시입니다. 대여를 제안하는 소장품의 사진은 위 카탈로그에서 확인할 수 있습니다.</p>
+    <p class="spaces__next">대여할 작품의 실물 사진은 <a href="#collection">작품 목록</a>에서 확인하세요.</p>
   </div>
 </section>
 
@@ -192,20 +180,21 @@
 
 <section class="story" id="story" aria-labelledby="stT">
   <div class="wrap story__in">
+    <!-- 공개 전 whythisjob 사진 사용 허락 확인 -->
     <figure class="story__fig rv">
       <img src="resources/real/대표사진/편집/R-01_a.jpg" width="540" height="675" alt="연희동 매장 책장 앞에서 이야기하는 김태진 대표" loading="lazy">
-      <figcaption class="tag tag--dark">whythisjob 인터뷰 사진(2023) · 배경 편집 · 공개 전 사용 허락 필요</figcaption>
+      <figcaption class="tag tag--dark">whythisjob 인터뷰 사진(2023) · 배경 편집</figcaption>
     </figure>
     <div class="story__copy rv">
       <p class="eyebrow">작품을 고르는 사람 · 김태진</p>
       <h2 id="stT" class="h2">낡은 코트 안의 다이아를<br>찾는 일</h2>
-      <blockquote>
-        <p>같은 물건을 보고도 누구는 낡은 코트를 보고, 누구는 그 안의 다이아를 봅니다. 저는 그 다이아를 찾는 일을 해 왔습니다.</p>
-        <p>그 뒤 한 해 60번 가까이 비행기를 타며 찾은 자료들이 지금 박물관과 도서관에 있습니다.</p>
-        <footer>대표 김태진 · TJ Kim</footer>
-      </blockquote>
+      <!-- 대표 인터뷰 재구성 문안은 공개 전 대표 확인 -->
+      <div class="story__text">
+        <p>같은 물건을 보고도 누군가는 낡은 코트를, 누군가는 그 안에 숨은 다이아를 봅니다. 김태진 대표는 오래된 종이 속에서 그런 다이아를 찾아왔습니다.</p>
+        <p>한 해에 60번 가까이 비행기를 타며 찾아낸 자료들이 지금은 박물관과 도서관에 있습니다.</p>
+      </div>
       <p class="story__mag">2014년 가을 계간 『고지도』를 창간해 옛 지도 이야기를 나눠 왔습니다.</p>
-      <p class="fine">인사말은 대표 인터뷰(고대투데이 2025, The Korea Times 2026)를 바탕으로 쓴 초안 — 대표 확인 후 게재</p>
+      <p class="fine">고대투데이(2025)와 The Korea Times(2026)의 인터뷰를 바탕으로 재구성했습니다.</p>
     </div>
   </div>
 </section>
@@ -220,7 +209,7 @@
     </header>
     <div class="business__files rv">
       <p>견적을 검토하실 때</p>
-      <a href="output/pdf/tjkim-brochure.pdf?v=2" download><span>기업·기관 브로슈어<small>공간별 제안 · 예산 예시 · 운영 절차</small></span><b>PDF ↓</b></a>
+      <a href="output/pdf/tjkim-brochure.pdf?v=2" download><span>기업·기관 브로슈어<small>공간별 제안 · 예산 안내 · 운영 절차</small></span><b>PDF ↓</b></a>
       <a href="output/pdf/tjkim-catalog.pdf?v=2" download><span>작품 카탈로그 12점<small>소장품 사진 · 작품 번호 · 크기 · 추천 공간</small></span><b>PDF ↓</b></a>
     </div>
   </div>
@@ -288,10 +277,10 @@
     <header class="sec-h">
       <p class="eyebrow">Rental Policy</p>
       <h2 id="policyT" class="h2">월간 작품 렌탈 정책</h2>
-      <p>제안 기준이며 실제 적용할 금액과 조건은 계약 전에 서면으로 확인합니다.</p>
+      <p>작품과 설치 환경에 따른 최종 견적과 대여 조건은 계약 전에 서면으로 안내합니다.</p>
     </header>
     <dl>
-      <div><dt>구독료</dt><dd>월 구독료 예시는 한 점에 15만 원부터입니다. 기본 액자, 보호 포장, 최초 설치와 월 1회 방문 교체·회수를 포함합니다. 대형 작품, 특수 시공, 원거리 운송과 부가세 적용 여부는 견적서에 따로 표시합니다.</dd></div>
+      <div><dt>구독료</dt><dd>예상 구독료는 한 점당 월 15만 원부터이며 작품에 따라 달라집니다. 기본 액자, 보호 포장, 최초 설치와 월 1회 방문 교체·회수를 포함합니다. 대형 작품, 특수 시공, 원거리 운송과 부가세 적용 여부는 견적서에 따로 표시합니다.</dd></div>
       <div><dt>대여 기간과 교체</dt><dd>첫 설치일부터 한 달 단위로 이용합니다. 교체일은 담당자와 미리 정합니다. 추가 교체나 일정 변경은 가능 여부와 비용을 먼저 안내합니다.</dd></div>
       <div><dt>보증금과 보험</dt><dd>작품별 보증금, 보험 적용 범위와 자기부담금은 계약 전에 안내합니다. 회수 후 상태를 함께 확인하고 계약에서 정한 기한에 보증금을 정산합니다.</dd></div>
       <div><dt>작품 관리</dt><dd>직사광선과 습기를 피하고 액자를 임의로 열거나 옮기지 말아 주세요. 파손·분실 시 바로 연락해 주세요. 설치 당시 상태 기록과 보험·계약 조건을 바탕으로 처리합니다.</dd></div>
@@ -306,18 +295,37 @@
   <div class="wrap ft__in">
     <div>
       <p class="logo logo--ft kop"><i>Kim’s</i> Old Prints</p>
-      <p>운영 ㈜티메카코리아 · Tmecca Korea, Inc.<br>서울 서대문구 증가로 12 연희우체국 2층</p>
+      <p>운영 ㈜티메카코리아 · Tmecca Korea, Inc.</p>
     </div>
-    <nav aria-label="가족 사이트">
-      <p class="ft__h">가족 사이트</p>
-      <a href="../002/index.html">소장품 아카이브</a>
-      <a href="../006/index.html">oldmap.co.kr <small>(예정) 지도 · 계간 『고지도』</small></a>
-      <a href="../032/index.html">샵</a>
-      <a href="../004/index.html">전시 공간 대여</a>
-      <a href="../025/index.html">수집인문학</a>
-    </nav>
-    <p class="ft__fine">사람 · 공간 사진은 AI로 만든 연출 이미지이며 실제 인물 · 매장이 아닙니다. 공간 연출에는 영인본 이미지를 사용했습니다. 대여 작품 목록에는 소장품 사진을 실었습니다.</p>
+    <p class="ft__fine">대여 작품 목록에는 소장품 사진을 실었습니다. 모델과 설치 공간은 AI로 연출했으며 액자에는 영인본 이미지를 사용했습니다.</p>
   </div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
 </footer>
 
 <dialog class="dlg" id="workDlg" aria-labelledby="dlgT">
@@ -337,8 +345,8 @@
 <script src="../assets/maps.js"></script>
 <script src="resources/scenes.js"></script>
 <script src="rental.js"></script>
-<script src="app.js?v=rental3"></script>
-<script src="../assets/site-menu.js"></script>
-<script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
+<script src="app.js?v=rental4"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
+<script src="../assets/inquiry.js?v=1" defer data-tj-inquiry="038"></script>
 </body>
 </html>

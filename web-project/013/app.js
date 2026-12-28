@@ -524,7 +524,7 @@
       (example ? '<p class="doc-example screen-only">바구니가 비어 있어 <b>준비된 세트 03 · 대표 12점</b>으로 만든 예시 제안서예요. 자료를 담으면 바로 바뀌어요.</p>' : '') +
       // 1쪽 표지
       '<section class="page page-cover">' +
-        '<div class="cv-top"><span class="mono">' + docNo + '</span><span>시안 · 예시 문서</span></div>' +
+        '<div class="cv-top"><span class="mono">' + docNo + '</span><span>예시 문서</span></div>' +
         '<p class="cv-kicker">소장품 일괄 구입 제안서</p>' +
         '<h1 class="cv-title">' + esc(title) + '</h1>' +
         '<p class="cv-sub">' + esc(yearSpan(list)) + ' · ' + list.length + '점 · ' +
@@ -572,7 +572,7 @@
           '<li>기관 자료 수집 심의 · 감정평가위원회 절차 — <b>확인 필요</b></li>' +
           '<li>문화유산 매매업 관련 서류와 일반동산문화유산 해당 여부 — <b>확인 필요</b></li>' +
         '</ul>' +
-        '<div class="pg-sign"><p>TJKIM COLLECTION · ㈜티메카코리아</p><p class="muted">이 문서는 기획안 013 샘플에서 자동으로 만든 시안입니다. 금액 · 일정은 모두 예시입니다.</p></div>' +
+        '<div class="pg-sign"><p>TJKIM COLLECTION · ㈜티메카코리아</p><p class="muted">제안실에서 자동으로 만든 문서입니다. 금액 · 일정은 모두 예시입니다.</p></div>' +
       '</section>';
     $('#doc').innerHTML = html;
   }

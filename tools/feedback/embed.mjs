@@ -31,7 +31,7 @@ for (const file of walk(start)) {
   if (!/<html[\s>]/i.test(before) || /http-equiv=["']?refresh/i.test(before)) { skipped++; continue }
   total++
   let html = before.replace(TAG, '')
-  if (!remove) {
+  if (!remove && !html.includes('data-tj-inquiry') && path.relative(ROOT,file).split(path.sep).join('/') !== 'web-project/032/admin.html') {
     const up = path.relative(path.dirname(file), path.join(ROOT, 'tools/feedback/widget.js')).split(path.sep).join('/')
     const tag = `<script src="${up}" defer data-tj-feedback></script>\n`
     let i = html.toLowerCase().lastIndexOf('</body>')

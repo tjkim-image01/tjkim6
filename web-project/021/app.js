@@ -80,7 +80,7 @@
     { q: '물건을 만져 봐도 되나요?', a: '직원이 꺼내 드린 물건은 장갑을 끼고 만질 수 있게 할 계획입니다. 만지기 규칙과 파손 책임은 <span class="tbd">정할 것</span>' },
     { q: '사진 · 영상을 찍어도 되나요?', a: '포토 스팟 3곳은 환영해요. 다른 손님 얼굴이나 다른 작가의 작품이 크게 나오는 촬영은 피해 주세요. 방송 · 광고 촬영은 따로 문의 (기획 <a href="../017/index.html">017</a> 과 연결).' },
     { q: '건물에 엘리베이터가 있나요?', a: '연희우체국 건물 2층이에요. 계단 · 엘리베이터 이용과 한 번에 들어올 수 있는 인원은 <span class="tbd">확인 필요</span>' },
-    { q: '예약 없이 가도 되나요?', a: '예약제로 할지 <span class="tbd">정할 것</span>. 지금은 아래 예약 폼이 시안이라 실제로 접수되지 않아요.' },
+    { q: '예약 없이 가도 되나요?', a: '예약제로 할지 <span class="tbd">정할 것</span>. 지금은 아래 예약 양식으로는 접수되지 않아요.' },
     { q: 'Do you speak English?', a: '<span lang="en">An English page is planned for a later stage.</span> 영어 안내 페이지는 3단계에서 만들 계획입니다.' }
   ];
 
@@ -413,7 +413,7 @@
             '<dt>크기</dt><dd>' + esc(clean(it.size) || '확인 중') + '</dd><dt>상태</dt><dd>' + esc(clean(it.cond) || '확인 중') + '</dd></dl>' +
           '<div class="story"><h3>이야기 카드</h3><ol>' + st.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' +
             '<p class="auto">소장품 목록을 바탕으로 작성한 예시 해설입니다.</p></div>' +
-          '<div class="m-price"><span class="price"><small>예시 가격</small>' + priceText(it) + '</span><span class="price-note">가격은 시안용 예시입니다</span></div>' +
+          '<div class="m-price"><span class="price"><small>예시 가격</small>' + priceText(it) + '</span><span class="price-note">가격은 예시입니다</span></div>' +
         '</div>';
       bindGallery(it);
       detail.showModal();
@@ -645,7 +645,7 @@
     d.at = new Date().toISOString();
     var list = load(); list.unshift(d); save(list.slice(0, 10));
     renderBookings();
-    fDone.innerHTML = '<b>' + esc(d.name) + '</b> 님, ' + esc(d.date) + ' ' + esc(d.time.split(' ')[0]) + ' · ' + d.people + '명 — 이 브라우저에 저장했어요. <br><small>시안이라 매장으로 전송되지는 않아요.</small>';
+    fDone.innerHTML = '<b>' + esc(d.name) + '</b> 님, ' + esc(d.date) + ' ' + esc(d.time.split(' ')[0]) + ' · ' + d.people + '명 — 이 브라우저에 저장했어요. <br><small>매장으로 전송되지는 않아요.</small>';
     fDone.hidden = false;
     form.reset(); $('#fPeople').value = 2;
   });

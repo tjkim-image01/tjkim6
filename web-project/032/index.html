@@ -3,55 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kim’s Old Prints · SHOP — 기획안 032 샘플 (그림 쇼핑몰형)</title>
+<title>Kim’s Old Prints · SHOP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=navy1">
+<link rel="stylesheet" href="style.css?v=fixed6">
 <link rel="stylesheet" href="../assets/brand.css">
-<link rel="stylesheet" href="../assets/site-menu.css?v=3">
-<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1219px)">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1219px)">
+  <link rel="stylesheet" href="../assets/offices.css">
+<link rel="stylesheet" href="commerce.css?v=1">
 </head>
 <body>
 
-<div class="proto">
-  <span>기획안 032 샘플 — 데이터·사진은 시안용 · 가격·순위·후기·판매 상태는 모두 예시</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
-
 <header class="hd" id="hd">
   <div class="hd-row wrap">
-    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
-    <a class="logo kop" href="#/" aria-label="Kim’s Old Prints 샵 홈"><i>Kim’s</i> Old Prints <small>Shop</small></a>
+    <div class="logo kop"><a href="../042/index.html" aria-label="Kim’s Old Prints 회사 홈페이지"><i>Kim’s</i> Old Prints</a> <small><a href="#/" aria-label="샵 첫 화면">Shop</a></small></div>
 
     <nav class="tjm tjm--032" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
       <div class="tjm-grp is-here">
-        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">샵</a>
-        <ul class="tjm-sub" aria-label="샵">
-          <li><a href="#list?top=1">베스트</a></li>
+        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">소장품 판매</a>
+        <ul class="tjm-sub" aria-label="소장품 판매">
           <li><a href="#list?cat=MAP">옛 지도</a></li>
           <li><a href="#list?cat=PRINT">판화·포스터</a></li>
           <li><a href="#list?cat=BOOK">고서</a></li>
-          <li><a href="#list?cat=REPRO">프린트·액자</a></li>
           <li><a href="#list?cat=OBJECT">오브제</a></li>
-          <li><a href="#home/themes">테마</a></li>
-          <li class="tjm-narrow"><a href="#" data-open-menu>전체 분류</a></li>
+          <li><a href="#list?cat=REPRO">프린트·액자</a></li>
+          <li><a href="#home/spaces">공간별 추천</a></li>
+          <li><a href="#list?top=1">베스트</a></li>
+          <li><a href="#" data-open-menu aria-haspopup="true">전체 분류</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="#/" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="#/">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
+      <a href="../038/index.html">작품 대여</a>
       <!-- site-menu:end -->
     </nav>
 
@@ -64,6 +53,9 @@
     </form>
 
     <div class="hd-actions">
+      <a class="icon-btn" href="#account" aria-label="내 문의와 회원 정보" title="로그인 · 내 문의">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>
+      </a>
       <button class="icon-btn" id="wishOpen" aria-label="찜 목록 열기">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         <span class="cnt" id="wishCount" hidden>0</span>
@@ -73,6 +65,7 @@
         <span class="cnt" id="cartCount" hidden>0</span>
       </button>
     </div>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
   </div>
 
   <!-- 메가메뉴 (데스크톱) — 한 가지 분류표: 종류 × 테마 -->
@@ -114,50 +107,59 @@
   <div class="wrap ft-grid">
     <div class="ft-brand">
       <div class="logo kop"><i>Kim’s</i> Old Prints <small>Shop</small></div>
-      <p>옛 지도 · 판화 · 고서 원본과 복제 프린트를 공간별 · 주제별 · 가격대별로 고르는 그림 쇼핑몰 (기획안 032 시안).</p>
-      <p class="ft-note">작품 정보는 소장 목록 샘플(공개 열)에서 가져왔습니다. 가격은 가격대 등급(A~D)으로만 표시한 <b>예시</b>이고, 순위·판매 상태·후기도 예시입니다. 실제 결제·전송은 되지 않습니다.</p>
+      <p>옛 지도 · 판화 · 고서 원본과 복제 프린트를 공간별 · 주제별 · 가격대별로 고르는 그림 쇼핑몰.</p>
+      <p class="ft-note">표시된 가격대와 판매 상태는 참고용입니다. 사이트에서는 결제하지 않으며, 주문 문의를 남기시면 재고와 최종 금액을 확인해 이메일로 답변드립니다.</p>
     </div>
     <div>
       <h4>고객 안내</h4>
       <ul>
-        <li>진품 반품: 받은 날부터 7일, 상태 그대로일 때 <em>(예시 · 정할 것)</em></li>
+        <li><a href="#account">로그인 · 내 문의</a>　<a href="#signup">회원가입</a></li>
+        <li>반품 조건과 절차는 구매 전 문의해 주세요.</li>
         <li>복제 프린트는 상품명에 ‘복제’를 함께 표시</li>
-        <li>해외 배송: 국외 반출 제한 대상인지 확인 후 안내</li>
-      </ul>
-    </div>
-    <div>
-      <h4>함께 보는 기획안</h4>
-      <ul class="ft-links">
-        <li><a href="../005/">005 · 첫 번째 수집 (입문 상점)</a></li>
-        <li><a href="../009/">009 · 굿즈 숍</a></li>
-        <li><a href="../021/">021 · 매장</a></li>
-        <li><a href="../022/">022 · 선물 포장</a></li>
-        <li><a href="../003/">003 · 회사 사이트</a></li>
-        <li><a href="../index.html">기획안 목록</a></li>
+        <li>해외 배송은 국외 반출 제한 여부를 확인한 뒤 안내합니다.</li>
       </ul>
     </div>
   </div>
   <div class="wrap ft-biz">
-    <dl>
-      <div><dt>상호</dt><dd>Kim’s Old Prints</dd></div>
-      <div><dt>대표</dt><dd class="tbd">정할 것</dd></div>
-      <div><dt>사업자등록번호</dt><dd class="tbd">정할 것</dd></div>
-      <div><dt>통신판매업 신고</dt><dd class="tbd">정할 것</dd></div>
-      <div><dt>주소</dt><dd class="tbd">정할 것</dd></div>
-      <div><dt>고객센터</dt><dd class="tbd">정할 것</dd></div>
-      <div><dt>개인정보 관리 책임자</dt><dd class="tbd">정할 것</dd></div>
-    </dl>
-    <p>© Kim’s Old Prints · 기획안 032 시안</p>
+    <p>© Kim’s Old Prints　<a href="admin.html">매장 관리</a></p>
   </div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/items-photo.js"></script>
+<script src="../008/catalog.js?v=20261227"></script>
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
-<script src="app.js"></script>
-<script src="../assets/site-menu.js"></script>
-<script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
+<script src="commerce.js?v=2"></script>
+<script src="app.js?v=orders2"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
+<script src="../assets/inquiry.js?v=1" defer data-tj-inquiry="032"></script>
 </body>
 </html>

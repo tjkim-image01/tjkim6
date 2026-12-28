@@ -508,8 +508,6 @@
     $('guideView').hidden = !isGuide;
     $('modeSwitchBtn').setAttribute('aria-pressed', String(isGuide));
     $('modeSwitchLabel').textContent = isGuide ? '매장 소개' : '오디오 가이드';
-    $('mobileDrawer').hidden = true;
-    $('mobileMenuBtn').setAttribute('aria-expanded', 'false');
 
     if (updateHash) {
       const target = isGuide ? '#guide' : '#explore';
@@ -983,9 +981,22 @@
 
   /* ── 9. 타임캡슐: 내가 태어난 해의 기록 찾기 ────────────────────── */
   function initTimeCapsule() {
-    const ITEMS = Array.isArray(window.TJKIM_ITEMS_PHOTO) ? window.TJKIM_ITEMS_PHOTO : [];
-    const TP = window.TJKIM_PHOTO || null;
-    if (!ITEMS.length) return;
+    // 자료: ../assets/items-photo.js (TJ_PHOTO_ITEMS), 사진 주소: ../assets/photo.js (TJPhoto)
+    const ITEMS = Array.isArray(window.TJ_PHOTO_ITEMS) ? window.TJ_PHOTO_ITEMS : [];
+    const TP = window.TJPhoto || null;
+    if (!ITEMS.length) {
+      $('capsuleStatus').textContent = '소장품 자료를 불러오지 못했습니다. 화면을 새로고침해 주세요.';
+      return;
+    }
+    // 사진을 못 불러오면 빈칸 대신 분류 이름을 보여 준다
+    if (TP) {
+      TP.onMissing = (img) => {
+        const span = document.createElement('span');
+        span.className = 'cap-art-fallback';
+        span.textContent = img.alt || '사진 준비 중';
+        img.replaceWith(span);
+      };
+    }
 
     const CAT = {
       MAP: '고지도',
@@ -994,8 +1005,10 @@
       OBJECT: '근현대 소품 · 기록물',
     };
     const byYear = new Map();
+    const seenNo = new Set();   // 같은 소장번호가 자료에 두 번 들어 있는 것이 있다
     ITEMS.forEach((it) => {
-      if (!it.yearNum) return;
+      if (!it.yearNum || seenNo.has(it.no)) return;
+      seenNo.add(it.no);
       if (!byYear.has(it.yearNum)) byYear.set(it.yearNum, []);
       byYear.get(it.yearNum).push(it);
     });
@@ -1032,13 +1045,28 @@
           list.push(...(byYear.get(y - d) || []), ...(byYear.get(y + d) || []));
         }
       }
-      // 한국 관련 자료와 다양한 카테고리를 우선 4점 선정
+      // 한국 관련 자료를 앞에 두고, 지도 · 책 · 인쇄물 · 물건이 고루 섞이게 4점을 고른다.
+      // 같은 종류를 더 뽑을 때는 만든 사람이나 제목이 다른 것부터 (1988년 올림픽 포스터만 네 장 나오지 않게)
       list.sort((a, b) => (b.kor ? 1 : 0) - (a.kor ? 1 : 0));
-      const picks = list.slice(0, 4);
+      const picks = [];
+      const take = (keyOf) => {
+        const seen = new Set(picks.map(keyOf));
+        list.forEach((it) => {
+          if (picks.length >= 4 || picks.includes(it) || seen.has(keyOf(it))) return;
+          seen.add(keyOf(it));
+          picks.push(it);
+        });
+      };
+      take((it) => it.cat);
+      take((it) => String(it.title).slice(0, 24));
+      take((it) => it.title);
+      take((it) => it.no);
 
       $('capsuleStatus').textContent = near
         ? `${y}년 자료는 정리 중이어서 가장 가까운 해의 기록 ${picks.length}점을 먼저 보여 드립니다.`
-        : `${y}년에 제작·출판된 소장 기록 ${list.length}점 가운데 대표 ${picks.length}점입니다.`;
+        : list.length > picks.length
+          ? `${y}년에 제작·출판된 소장 기록 ${list.length}점 가운데 대표 ${picks.length}점입니다.`
+          : `${y}년에 제작·출판된 소장 기록 ${picks.length}점입니다.`;
 
       $('capsuleGrid').innerHTML = picks.map((it) => {
         const cat = CAT[it.cat] || '아카이브 자료';
@@ -1072,7 +1100,9 @@
       const hasImg = TP && it.img && it.img.length;
       $('capDlgNo').textContent = `ARCHIVE NO. ${it.no}`;
       $('capDlgBody').innerHTML = `
-        ${hasImg ? TP.tag(it.img[0], { w: 800, alt: it.title, cls: 'cap-dlg-img' }) : ''}
+        ${hasImg ? TP.tag(it.img[0], { w: 800, alt: it.title, cls: 'cap-dlg-img', eager: true }) : ''}
+        ${hasImg && it.img.length > 1 ? `<div class="dos-thumbs cap-dlg-thumbs" role="group" aria-label="사진 선택">${it.img.map((id, i) => `
+          <button type="button" class="dos-thumb ${i === 0 ? 'is-on' : ''}" data-cap-img="${esc(id)}" aria-label="사진 ${i + 1}">${TP.tag(id, { w: 160, alt: '' })}</button>`).join('')}</div>` : ''}
         <h2 id="capDlgTitle" class="cap-dlg-title">${esc(it.title)}</h2>
         <dl class="cap-dlg-dl">
           <div><dt>제작 연도</dt><dd class="mono">${it.yearNum ? `${it.yearNum}년` : '확인 중'}</dd></div>
@@ -1083,6 +1113,16 @@
         </dl>
       `;
       $('capsuleDlg').showModal();
+    });
+
+    // 팝업 안에서 다른 사진 보기
+    $('capDlgBody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cap-img]');
+      const big = $('capDlgBody').querySelector('.cap-dlg-img');
+      if (!btn || !big) return;
+      const alt = big.alt;
+      big.outerHTML = TP.tag(btn.dataset.capImg, { w: 800, alt, cls: 'cap-dlg-img', eager: true });
+      $('capDlgBody').querySelectorAll('.dos-thumb').forEach((b) => b.classList.toggle('is-on', b === btn));
     });
 
     yearRange.addEventListener('input', () => renderYear(yearRange.value));
@@ -1167,30 +1207,16 @@
     });
     $('backToExploreBtn').addEventListener('click', () => setMode('explore'));
     $('heroGuideCta').addEventListener('click', () => setMode('guide'));
-    $('mobileGuideBtn').addEventListener('click', () => setMode('guide'));
-
-    // 모바일 메뉴 토글
-    $('mobileMenuBtn').addEventListener('click', () => {
-      const open = $('mobileDrawer').hidden;
-      $('mobileDrawer').hidden = !open;
-      $('mobileMenuBtn').setAttribute('aria-expanded', String(open));
-    });
-
-    // 내비게이션 앵커 클릭 시 탐험 모드로 전환 후 스크롤
-    document.querySelectorAll('[data-nav="explore"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const hash = link.getAttribute('href');
-        if (state.mode !== 'explore') {
-          e.preventDefault();
-          setMode('explore', { scrollTop: false, updateHash: false });
-          requestAnimationFrame(() => {
-            const target = document.querySelector(hash);
-            if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-          });
-        }
-        $('mobileDrawer').hidden = true;
-        $('mobileMenuBtn').setAttribute('aria-expanded', 'false');
-      });
+    // 현재 페이지의 목차만 모드 전환을 담당한다. 공통 메뉴의 다른 링크는 그대로 이동한다.
+    $('siteMenu').addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (link.hash === '#guide') {
+        e.preventDefault();
+        setMode('guide');
+      } else if (state.mode === 'guide') {
+        setMode('explore', { scrollTop: false, updateHash: false });
+      }
     });
 
     // 1분 매장 영상 모달
@@ -1456,6 +1482,23 @@
     applyFont(currentFont, currentScope);
   }
 
+  // 주소에 #experience 처럼 자리가 적혀 있으면, 카드가 다 채워진 뒤 그 자리로 다시 맞춘다.
+  // (카드가 나중에 들어오면서 화면이 밀려, 엉뚱한 곳에 멈추던 것을 막는다)
+  function scrollToHashSection() {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return;   // 새로고침 · 뒤로 가기는 보던 자리를 그대로 둔다
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target || !$('exploreView').contains(target)) return;
+    let moved = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => (
+      window.addEventListener(ev, () => { moved = true; }, { once: true, passive: true })
+    ));
+    const go = () => { if (!moved) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    go();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
+  }
+
   async function boot() {
     initFontSwitcher();
     attachDialogHelpers();
@@ -1503,6 +1546,8 @@
         if (match && state.byKey.has(match[1])) {
           openDossier(match[1]);
         }
+      } else {
+        scrollToHashSection();
       }
     } catch (err) {
       console.error(err);

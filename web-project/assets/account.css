@@ -1,0 +1,37 @@
+/* 여러 사이트가 함께 쓰는 회원 단추와 로그인 창 (account.js) */
+.tja-btn { position: relative; display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.tja-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; }
+.tja-btn.is-in::after { content: ""; position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #c08a3e; }
+.tja-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.tja { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: #fff; color: #16202e; font: 400 15px/1.6 inherit; font-family: inherit; text-align: left; letter-spacing: -.01em; box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+.tja::backdrop { background: rgba(14, 22, 38, .55); }
+.tja * { box-sizing: border-box; }
+.tja-in { padding: 28px clamp(20px, 6vw, 34px) 32px; }
+.tja-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.tja h2 { margin: 0; font: inherit; font-size: 23px; font-weight: 700; line-height: 1.35; color: #13294b; }
+.tja p { margin: 0; }
+.tja-x { width: 40px; height: 40px; margin-right: -10px; border: 0; background: none; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+.tja form { display: grid; gap: 15px; }
+.tja label { display: block; font-size: 14px; font-weight: 600; color: #13294b; }
+.tja label small { font-weight: 400; font-size: 13px; color: #5d6470; }
+.tja input:not([type=checkbox]) { display: block; width: 100%; height: 46px; margin: 6px 0 0; padding: 0 12px; border: 1px solid #b9bec7; border-radius: 2px; background: #fff; color: #16202e; font: inherit; font-size: 16px; }
+.tja label.tja-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; color: #3a4250; }
+.tja-agree input { width: 18px; height: 18px; flex: none; margin: 2px 0 0; accent-color: #13294b; }
+.tja-go { width: 100%; min-height: 48px; border: 0; border-radius: 2px; background: #13294b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.tja-go:disabled { opacity: .55; }
+.tja-link { padding: 0; border: 0; background: none; color: #13294b; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tja .tja-note { margin-top: 16px; font-size: 14px; color: #5d6470; }
+.tja .tja-err { color: #923717; font-size: 14px; font-weight: 600; }
+.tja-err:empty { display: none; }
+.tja-who { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid #d9dce2; overflow-wrap: anywhere; }
+.tja-who .tja-link { flex: none; }
+.tja-order { padding: 16px 0; border-bottom: 1px solid #d9dce2; font-size: 14px; overflow-wrap: anywhere; }
+.tja-order div { display: flex; justify-content: space-between; gap: 12px; }
+.tja-order div strong { color: #755324; flex: none; }
+.tja-order small { display: block; font-size: 13px; color: #5d6470; }
+.tja-order ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.tja-order li + li { margin-top: 6px; }
+.tja-order a { color: #13294b; text-decoration: underline; text-underline-offset: 3px; }
+/* 042 · 038 은 좁은 화면에서 문의 단추가 숨으므로 회원 단추가 오른쪽으로 밀어 준다 */
+.hd__in > .tja-btn + button { margin-left: 0 !important; }
+@media (max-width: 420px) { .hd__in > .tja-btn { margin: 0 -12px 0 auto; } }

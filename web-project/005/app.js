@@ -280,7 +280,7 @@
       : '30만 원 이하 입문가 물건 중에서 고른 12점이에요. 위의 가격대·주제를 누르면 바뀌어요.';
     var cf = $('#clearFilter'); if (cf) cf.addEventListener('click', function () { filter.tier = filter.topic = null; renderNew(false); });
     $('#newGrid').innerHTML = r.list.length ? r.list.map(function (it) { return cardHTML(it); }).join('')
-      : '<div class="empty">이 조건에 맞는 물건이 샘플 목록에 없어요. 조건을 하나 지워 보세요.</div>';
+      : '<div class="empty">이 조건에 맞는 물건이 목록에 없어요. 조건을 하나 지워 보세요.</div>';
     if (scroll) {
       var top = $('#new').getBoundingClientRect().top;
       if (top > window.innerHeight * 0.6 || top < -200) $('#new').scrollIntoView({ behavior: 'smooth' });
@@ -375,8 +375,8 @@
           '<dt>크기</dt><dd>' + esc(clean(it.size) || '확인 중') + '</dd><dt>상태</dt><dd>' + esc(clean(it.cond) || '확인 중') + '</dd></dl>' +
         (it.desc ? '<p class="desc">' + esc(clean(it.desc)) + '</p>' : '') +
         '<div class="story"><h3>이야기 카드</h3><ol>' + st.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' +
-          '<p class="auto">시안용으로 목록 정보에서 자동으로 만든 문장이에요. 실제 카드는 수집가가 씁니다.</p></div>' +
-        '<div class="m-price"><span class="price"><small>예시 가격</small>' + priceText(it) + '</span><span class="price-note">가격은 시안용 예시입니다</span></div>' +
+          '<p class="auto">목록 정보에서 자동으로 만든 문장이에요. 실제 카드는 수집가가 씁니다.</p></div>' +
+        '<div class="m-price"><span class="price"><small>예시 가격</small>' + priceText(it) + '</span><span class="price-note">가격은 예시입니다</span></div>' +
         '<div class="m-actions"><button type="button" class="btn btn-ghost" id="mGift">선물 포장 추가</button><button type="button" class="btn btn-primary" id="mAdd">장바구니 담기</button></div>' +
       '</div>';
     $('#mGift').addEventListener('click', function () {
@@ -447,12 +447,12 @@
         (ask ? '<div class="row"><span>가격 문의 물건</span><span>' + ask + '점 (별도 안내)</span></div>' : '') +
         (gifts ? '<div class="row"><span>선물 포장</span><span>' + gifts + '점 (비용은 안내 예정)</span></div>' : '') +
         '<div class="row total"><span>소계</span><span>' + (sum ? '₩' + fmt(sum) + '~' : '가격 문의') + '</span></div>' +
-        '<p class="price-note" style="margin-top:8px">가격은 시안용 예시입니다</p></div>' +
+        '<p class="price-note" style="margin-top:8px">가격은 예시입니다</p></div>' +
       '<form class="order-form" id="orderForm" novalidate><h3>주문서 (계좌이체)</h3>' +
         '<label>이름<input name="name" required autocomplete="name" placeholder="홍길동"></label>' +
         '<label>연락처<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>' +
         '<label>입금자명<input name="payer" required placeholder="입금하실 분 이름"></label>' +
-        '<p class="fine">시안 화면이에요. 실제 주문·결제·전송은 이루어지지 않습니다.</p>' +
+        '<p class="fine">실제 주문·결제·전송은 이루어지지 않습니다.</p>' +
         '<button class="btn btn-primary" type="submit">주문서 보내기</button></form>';
     $$('[data-rm]', body).forEach(function (b) { b.addEventListener('click', function () { cart = cart.filter(function (c) { return c.no !== b.dataset.rm; }); save(); renderDrawer(); }); });
     $$('[data-gift]', body).forEach(function (b) { b.addEventListener('change', function () { setGift(b.dataset.gift, b.checked); }); });
@@ -466,10 +466,10 @@
       var id = 'TJ005-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + String(hash(cart.map(function (c) { return c.no; }).join() + d.getTime()) % 10000).padStart(4, '0');
       var n = cart.length, name = clean(f.name.value);
       cart = []; save();
-      renderDrawer('<div class="done"><div class="ok">✓</div><h3>주문서가 접수되었어요 (시안)</h3>' +
+      renderDrawer('<div class="done"><div class="ok">✓</div><h3>주문서 확인</h3>' +
         '<p>' + esc(name) + '님, 물건 ' + n + '점의 주문서를 받았어요.</p><p>주문 번호 <code>' + id + '</code></p>' +
         '<p>실제 서비스에서는 입금 계좌와 확정 금액을 문자로 안내해요.</p>' +
-        '<p class="price-note" style="margin-top:10px">시안: 실제 주문·결제는 이루어지지 않았습니다</p>' +
+        '<p class="price-note" style="margin-top:10px">실제 주문·결제는 이루어지지 않았습니다</p>' +
         '<p style="margin-top:16px"><button type="button" class="btn btn-ghost" id="doneClose">계속 둘러보기</button></p></div>');
       $('#doneClose').addEventListener('click', closeDrawer);
     });

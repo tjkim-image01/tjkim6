@@ -304,7 +304,7 @@
       try { localStorage.setItem('tj011_intake', JSON.stringify(rec)); } catch (x) { /* 저장 못 해도 화면은 보여 준다 */ }
       var r = $('#receipt');
       r.hidden = false;
-      r.innerHTML = '<div class="rc-head"><p class="rc-k">접수증 미리보기 <span class="ex">시안</span></p><p class="rc-no mono">' + no + '</p></div>' +
+      r.innerHTML = '<div class="rc-head"><p class="rc-k">접수증 미리보기 <span class="ex">예시</span></p><p class="rc-no mono">' + no + '</p></div>' +
         '<dl class="rc-dl">' +
         '<div><dt>물건</dt><dd>' + (KINDS[kind] ? KINDS[kind].name : '아직 모름') + (rec.size ? ' · ' + esc(rec.size) : '') + '</dd></div>' +
         '<div><dt>사진</dt><dd>' + files.length + '장 <span class="rc-thumbs">' + files.slice(0, 5).map(function (x) { return '<img src="' + x.url + '" alt="">'; }).join('') + '</span></dd></div>' +
@@ -312,7 +312,7 @@
         '<div><dt>요금</dt><dd>1만 원 <span class="ex">예시</span></dd></div>' +
         '<div><dt>답장</dt><dd>3일 안, 적어 주신 연락처로 <span class="ex">예시</span></dd></div>' +
         '</dl>' +
-        '<p class="rc-warn"><b>아무것도 전송되지 않았어요.</b> 시안이라 사진은 이 화면에만 있고, 접수 요약(사진 · 이름 · 연락처 제외)만 이 브라우저에 저장했어요.</p>' +
+        '<p class="rc-warn"><b>아무것도 전송되지 않았어요.</b> 사진은 이 화면에만 있고, 접수 요약(사진 · 이름 · 연락처 제외)만 이 브라우저에 저장했어요.</p>' +
         (asks.indexOf('sell') >= 0 ? '<p class="rc-next">팔 생각이 있다면 감정 뒤 <a href="../018/index.html">위탁 판매(018)</a>로 이어질 수 있어요.</p>' : '') +
         '<button type="button" class="btn btn-text" id="rcClear">저장한 기록 지우기</button>';
       $('#rcClear').addEventListener('click', function () { try { localStorage.removeItem('tj011_intake'); } catch (x) {} toast('저장한 접수 기록을 지웠어요.'); r.hidden = true; });
@@ -385,7 +385,7 @@
       '<button type="button" class="btn btn-primary btn-sm" id="bkSave">예약 요청 저장 (전송 안 됨)</button></div>';
     $('#bkSave').addEventListener('click', function () {
       try { localStorage.setItem('tj011_visit', JSON.stringify({ date: key(pick.date), slot: pick.slot, count: pick.count, place: home ? 'home' : 'studio' })); } catch (x) {}
-      toast('이 브라우저에만 저장했어요. 시안이라 실제 예약은 되지 않아요.');
+      toast('이 브라우저에만 저장했어요. 실제 예약은 되지 않아요.');
     });
   }
   function initCal() {

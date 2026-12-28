@@ -362,7 +362,7 @@
     var o = { plan: +val('plan'), start: +startSel.value, frames: +frameSel.value || 0, who: val('who'), savedAt: new Date().toISOString() };
     if (gift) { o.to = pForm.elements.to.value.trim(); o.from = pForm.elements.from.value.trim(); o.msg = pForm.elements.msg.value.trim(); }
     store('tj016.order', o);
-    $('#sumMsg').textContent = '이 기기에 저장했어요. 시안이라 전송·결제되지 않아요.';
+    $('#sumMsg').textContent = '이 기기에 저장했어요. 전송·결제되지 않아요.';
   });
   function goStart(i) {
     startSel.value = i; summary();

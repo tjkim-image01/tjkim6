@@ -19,7 +19,24 @@
 .monthly__link{display:inline-block;margin:12px 0 12px 16px;font-size:14px;text-underline-offset:5px}
 .monthly small{display:block;font-size:12px;margin-top:18px;color:#bcbab9}
 @media(max-width:760px){.monthly__in{grid-template-columns:1fr}.monthly__link{margin-left:8px}.monthly .btn{padding-inline:14px}}
-@media(min-width:861px) and (max-width:1140px){.hd__nav{gap:1.3vw;font-size:13px;white-space:nowrap}.hd__in{gap:14px}.hd__logo{font-size:16px}.hd__logo span{font-size:9px;letter-spacing:.14em}}
+/* 여섯 개의 바로가기와 기존 문의 버튼 */
+.hd__nav{white-space:nowrap;font-weight:500}
+.hd__nav a{opacity:.94}
+.hd__nav .hd__grp .hd__top[aria-current]{opacity:1;color:var(--brass-2);border-bottom-color:currentColor;font-weight:700}
+.hd--solid .hd__nav .hd__grp .hd__top[aria-current]{color:#755324}
+.ft__nav{grid-template-columns:repeat(2,max-content);column-gap:clamp(22px,4vw,64px)}
+@media(min-width:861px){
+  .hd__nav{gap:clamp(14px,2vw,32px);font-size:15px}
+  .hd__nav>a,.hd__nav .hd__top{transition:color .18s,border-color .18s}
+  .hd__nav>a:hover,.hd__nav .hd__grp:hover .hd__top{color:var(--brass-2)}
+  .hd--solid .hd__nav>a:hover,.hd--solid .hd__nav .hd__grp:hover .hd__top{color:#755324}
+}
+@media(min-width:861px) and (max-width:1120px){
+  .hd__nav{gap:1.55vw;font-size:clamp(13px,1.38vw,15px)}
+  .hd__in{gap:1.8vw;padding-inline:2.4vw}
+  .hd__logo{--kop-size:clamp(18px,2vw,22px)}
+  .hd .hd__cta{padding-inline:14px}
+}
 /* 펼침 메뉴는 머리 부분과 같은 바탕색을 쓴다 (어두울 때는 어둡게, 스크롤해서 밝아지면 밝게) */
 .hd__sub{background:var(--night);color:var(--ivory)}
 .hd--solid .hd__sub{background:var(--ivory);color:var(--ink)}
@@ -30,8 +47,25 @@
   .hd--solid .hd__nav .hd__sub a:hover{background:rgba(19,41,75,.07)}
 }
 @media(max-width:860px){
-  .hd__nav{background:var(--night);color:var(--ivory)}
+  .hd__nav{background:var(--night);color:var(--ivory);overscroll-behavior:contain}
+  .hd__nav a{padding-block:12px;line-height:1.5}
+  .hd__grp{display:contents}
+  .hd__sub{order:1}
+  .hd__sub::before{content:attr(aria-label) " 바로가기";grid-column:1/-1;font-size:12px;opacity:.7;padding:10px 0 4px}
+  .hd__sub,.hd__grp.is-shut .hd__sub{display:grid;grid-template-columns:1fr 1fr;padding:5px 0 10px;border-bottom:1px solid}
+  .hd__nav .hd__sub a{border:0;padding:10px 0;font-size:14px}
+  .hd__nav .hd__sub a::before{content:none}
+  .hd__nav .hd__sub{border-bottom-color:rgba(244,239,230,.14)}
+  .hd--solid .hd__nav .hd__sub{border-bottom-color:var(--line)}
   .hd__nav a,.hd__nav .hd__sub a{border-bottom-color:rgba(244,239,230,.14)}
   .hd--solid .hd__nav{background:var(--ivory);color:var(--ink)}
   .hd--solid .hd__nav a,.hd--solid .hd__nav .hd__sub a{border-bottom-color:var(--line)}
 }
+
+@media(max-width:860px) and (max-height:720px){
+  .hd__nav{padding-bottom:70px}
+  .hd__nav a{padding-block:10px}
+}
+
+.ask__form > .ask-agree {display:flex;gap:10px;align-items:flex-start;line-height:1.65}
+.ask-agree input {accent-color:var(--brass-2);width:16px;height:16px;flex:none;margin:3px 0 0}

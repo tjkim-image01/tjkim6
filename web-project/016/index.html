@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>월간 진품 상자 — TJKIM COLLECTION · 기획안 016 샘플</title>
+<title>월간 진품 상자 — TJKIM COLLECTION</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,11 +11,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="proto-banner">
-  <span><b>기획안 016 샘플</b> — 데이터·사진은 시안용, 가격·정원은 예시, 아무것도 전송되지 않아요</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
 
 <a class="skip" href="#main">본문 바로가기</a>
 
@@ -50,7 +45,7 @@
         <a class="btn btn-plum" href="#plans">구독 고르기</a>
         <a class="btn btn-line" href="#quiz">내 취향 주제 찾기</a>
       </div>
-      <ul class="hero-facts" id="heroFacts" aria-label="이 샘플의 데이터">
+      <ul class="hero-facts" id="heroFacts" aria-label="소장품 정보">
         <li><b id="factPool">—</b><span>주제 후보 진품<br>(A·B 등급, 사진 있음)</span></li>
         <li><b>12</b><span>달마다 바뀌는<br>주제</span></li>
         <li><b>1점</b><span>모두 한 점뿐인<br>실제 소장품</span></li>
@@ -62,7 +57,7 @@
         <div class="parcel-body"><span class="ribbon-v"></span><span class="parcel-label"><b id="heroMonth">1월</b><i id="heroTheme">이달의 주제</i></span></div>
         <div class="parcel-peek" id="heroPeek"></div>
       </div>
-      <p class="parcel-note">상자 그림 · 실제 포장 시안 아님</p>
+      <p class="parcel-note">상자 그림 · 실제 포장과 다를 수 있습니다</p>
     </div>
   </div>
 </section>
@@ -92,7 +87,7 @@
       <div>
         <p class="eyebrow">Twelve themes</p>
         <h2 id="calTitle">열두 달 주제 달력</h2>
-        <p class="sec-sub">각 칸의 숫자는 <b>샘플 데이터에서 실제로 센 후보 물건 수</b>입니다 (A·B 등급, 사진 있음, 영인본·복제·현대 판화 제외). 물건은 한 점뿐이라 <b>한 달 구독자 수는 후보 수를 넘을 수 없어요.</b></p>
+        <p class="sec-sub">각 칸의 숫자는 <b>목록에서 센 후보 물건 수</b>입니다 (A·B 등급, 사진 있음, 영인본·복제·현대 판화 제외). 물건은 한 점뿐이라 <b>한 달 구독자 수는 후보 수를 넘을 수 없어요.</b></p>
       </div>
       <div class="cap-ctl" role="group" aria-labelledby="capLbl">
         <span id="capLbl">한 달 정원 (예시)</span>
@@ -193,7 +188,7 @@
     <div class="sec-head">
       <p class="eyebrow">Plans &amp; gifts</p>
       <h2 id="plansTitle">구독 고르기</h2>
-      <p class="sec-sub">가격은 모두 <b>예시</b>입니다. 이 시안은 결제·전송을 하지 않고, 고른 내용만 이 기기에 저장해요.</p>
+      <p class="sec-sub">가격은 모두 <b>예시</b>입니다. 이 페이지는 결제·전송을 하지 않고, 고른 내용만 이 기기에 저장해요.</p>
     </div>
 
     <form id="planForm" class="plan-form" novalidate>
@@ -244,7 +239,7 @@
 
       <div class="gift-box" id="giftBox" hidden>
         <div class="gift-fields">
-          <p class="gift-note">선물 구독은 6·12개월을 한 번에 결제하는 방식(예시)입니다. 받는 분 주소·연락처는 이 시안에서 받지 않아요.</p>
+          <p class="gift-note">선물 구독은 6·12개월을 한 번에 결제하는 방식(예시)입니다. 받는 분 주소·연락처는 받지 않아요.</p>
           <label class="field"><span>받는 분 이름 (카드에 적힘)</span><input name="to" maxlength="20" autocomplete="off" placeholder="예: 엄마"></label>
           <label class="field"><span>보내는 사람</span><input name="from" maxlength="20" autocomplete="off" placeholder="예: 둘째 딸"></label>
           <label class="field"><span>메시지 (60자)</span><textarea name="msg" maxlength="60" rows="2" placeholder="매달 작은 옛날이 도착하길."></textarea></label>
@@ -262,7 +257,7 @@
       <div class="plan-sum" aria-live="polite">
         <div class="sum-lines" id="sumLines"></div>
         <div class="sum-total"><span>합계 (예시)</span><b id="sumTotal">—</b></div>
-        <button type="submit" class="btn btn-plum">이 구성으로 신청 (시안)</button>
+        <button type="submit" class="btn btn-plum">이 구성으로 신청</button>
         <p class="sum-msg" id="sumMsg"></p>
       </div>
     </form>
@@ -286,7 +281,7 @@
       <div>
         <p class="eyebrow">My collection album</p>
         <h2 id="albumTitle">내 컬렉션 앨범</h2>
-        <p class="sec-sub">받은 물건이 달 칸에 붙습니다. 이 시안에서는 <b>이 브라우저에만</b> 저장돼요.</p>
+        <p class="sec-sub">받은 물건이 달 칸에 붙습니다. <b>이 브라우저에만</b> 저장돼요.</p>
       </div>
       <div class="album-ctl">
         <p class="album-prog"><b id="albumN">0</b> / 12 칸</p>
@@ -313,7 +308,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><b>TJKIM COLLECTION · 월간 진품 상자</b> — 기획안 016 샘플. 물건 정보는 소장 기록(items-photo.js)에서 가져왔고, 가격·정원·구독자 수는 모두 예시입니다.</p>
+    <p><b>TJKIM COLLECTION · 월간 진품 상자</b>. 물건 정보는 소장 기록(items-photo.js)에서 가져왔고, 가격·정원·구독자 수는 모두 예시입니다.</p>
     <p class="muted">사진: 수집가 구글 드라이브. 사진이 안 뜨면 글자 카드로 바뀝니다.</p>
   </div>
 </footer>

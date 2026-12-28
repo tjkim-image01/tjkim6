@@ -12,15 +12,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/brand.css">
-<link rel="stylesheet" href="../assets/site-menu.css?v=3">
-<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1080px)">
 </head>
 <body>
-
-<div class="proto-bar">
-  <span>기획안 006 샘플 — 데이터·사진은 시안용</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
@@ -30,26 +25,19 @@
     </div>
     <nav class="tjm tjm--006" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
       <div class="tjm-grp is-here">
-        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">옛 지도</a>
-        <ul class="tjm-sub" aria-label="옛 지도">
+        <a class="tjm-top" href="../050/index.html" aria-haspopup="true" aria-current="location">지도 특별관</a>
+        <ul class="tjm-sub" aria-label="지도 특별관">
           <li><a href="#timeline">연대 슬라이더</a></li>
           <li><a href="#scenes">네 장면</a></li>
-          <li><a href="#compare">비교 보기</a></li>
           <li><a href="#drawer">지도 서랍</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
       <!-- site-menu:end -->
     </nav>
     <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
@@ -233,39 +221,7 @@
   </div>
 </section>
 
-<!-- 4. 비교 보기 -->
-<section class="cmp" id="compare" aria-labelledby="cmpTitle">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow">Before / After</p>
-      <h2 class="h2" id="cmpTitle">두 지도를 겹쳐 놓고, 가운데 막대를 밀어 보세요</h2>
-      <p class="lede">두 지도 모두 코레아 부분을 같은 크기로 맞춰 겹쳤습니다. 지도마다 축척과 방향이 달라 정확히 겹치지는 않습니다.</p>
-    </header>
-
-    <div class="cmp__controls">
-      <div class="cmp__presets" id="cmpPresets" role="group" aria-label="추천 비교"></div>
-      <div class="cmp__selects">
-        <label>왼쪽 <select id="cmpA"></select></label>
-        <label>오른쪽 <select id="cmpB"></select></label>
-      </div>
-    </div>
-
-    <div class="frame cmp__frame">
-      <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
-      <div class="cmp__view" id="cmpView">
-        <div class="fit cmp__layer cmp__layer--a" id="cmpLayerA"><img alt="" id="cmpImgA"></div>
-        <div class="fit cmp__layer cmp__layer--b" id="cmpLayerB"><img alt="" id="cmpImgB"></div>
-        <div class="cmp__label cmp__label--a" id="cmpLabA"></div>
-        <div class="cmp__label cmp__label--b" id="cmpLabB"></div>
-        <div class="cmp__bar" id="cmpBar"><span class="cmp__grip" aria-hidden="true">‹ ›</span></div>
-        <input class="cmp__range" id="cmpRange" type="range" min="0" max="100" step="1" value="50" aria-label="비교 막대 위치 (왼쪽·오른쪽 화살표)">
-      </div>
-    </div>
-    <p class="figcap" id="cmpCap"></p>
-  </div>
-</section>
-
-<!-- 5. 지도 서랍 -->
+<!-- 4. 지도 서랍 -->
 <section class="drawer" id="drawer" aria-labelledby="drTitle">
   <div class="wrap">
     <header class="sec-head">
@@ -291,21 +247,19 @@
   </div>
 </section>
 
-<!-- 6. 마무리 -->
+<!-- 5. 마무리 -->
 <section class="visit" id="visit">
   <div class="wrap">
     <h2 class="h2 visit__title">이 지도들을 직접 보고 싶다면</h2>
     <p class="lede">화면 속 지도는 대부분 실제로 서랍에 있습니다. 종이의 질감과 손으로 칠한 색은 직접 볼 때 가장 잘 보여요.</p>
     <div class="visit__grid">
-      <a class="visit__card" href="../001/index.html">
-        <span class="visit__no">001</span>
-        <strong>수집가를 만나는 집 — 방문 예약</strong>
-        <span>TJ Kim 의 전시장에서 원본을 직접 보고 이야기를 듣습니다.</span>
+      <a class="visit__card" href="../049/index.html#visit">
+        <strong>연희동 작은 박물관 — 방문 안내</strong>
+        <span>연희우체국 2층에서 원본을 직접 보고, 오디오 가이드로 이야기를 듣습니다.</span>
       </a>
-      <a class="visit__card" href="../004/index.html">
-        <span class="visit__no">004</span>
-        <strong>작품 대여 · 전시 패키지</strong>
-        <span>“섬에서 반도로” 지도 몇 점을 학교·도서관·카페 벽에 빌려 걸 수 있습니다.</span>
+      <a class="visit__card" href="../038/index.html">
+        <strong>월간 작품 대여</strong>
+        <span>마음에 드는 작품을 빌려 벽에 걸고, 달마다 바꿔 볼 수 있습니다.</span>
       </a>
     </div>
   </div>
@@ -330,7 +284,7 @@
 <script src="../assets/items-photo.js"></script>
 <script src="../assets/photo.js"></script>
 <script src="app.js"></script>
-<script src="../assets/site-menu.js"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

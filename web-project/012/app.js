@@ -524,7 +524,7 @@
         '<button type="button" data-r="1" aria-label="인쇄본 늘리기"' + (cal.prints >= cal.people ? ' disabled' : '') + '>+</button></div></div>' +
         '<p class="bk-total"><span>합계 <em>예시</em></span><b class="mono">' + won(total) + '</b></p>' +
         '<button type="button" class="btn btn-block" id="doBook"' + (left <= 0 ? ' disabled' : '') + '>이 회차 예약하기</button>' +
-        '<p class="bk-note">시안이라 결제 · 전송은 없어요. 예약은 이 브라우저에만 저장돼요.</p>' +
+        '<p class="bk-note">결제 · 전송은 없어요. 예약은 이 브라우저에만 저장돼요.</p>' +
         '</div>' + myList;
       $$('[data-p]', p).forEach(function (b) { b.addEventListener('click', function () { cal.people = Math.max(1, Math.min(maxP, cal.people + (+b.dataset.p))); cal.prints = Math.min(cal.prints, cal.people); drawPanel(); var again = $('[data-p="' + b.dataset.p + '"]', p); if (again && !again.disabled) again.focus(); }); });
       $$('[data-r]', p).forEach(function (b) { b.addEventListener('click', function () { cal.prints = Math.max(0, Math.min(cal.people, cal.prints + (+b.dataset.r))); drawPanel(); var again = $('[data-r="' + b.dataset.r + '"]', p); if (again && !again.disabled) again.focus(); }); });
@@ -532,7 +532,7 @@
         var list = myBookings();
         list.push({ code: c.code, date: cal.sel.date, time: cal.sel.time, people: cal.people, prints: cal.prints, at: new Date().toISOString() });
         save(BOOK_KEY, list);
-        toast(c.code + ' 코스 ' + fmtDate(cal.sel.date) + ' ' + cal.people + '명 예약됨 (시안 — 전송 안 됨)');
+        toast(c.code + ' 코스 ' + fmtDate(cal.sel.date) + ' ' + cal.people + '명 예약됨 (전송 안 됨)');
         cal.sel = null; drawCalendar();
       });
     }
@@ -563,7 +563,7 @@
       '<div class="g-intro"><h1 class="page-h">단체 문의</h1>' +
       '<p class="d-lead">학교 · 동호회 · 회사 전용 회차를 잡아 드려요. 코스 · 날짜 · 해설 수준을 맞춥니다.</p>' +
       '<ul class="g-points"><li>10~40명 (조를 나눠 해설사 2명 이상) <em>예시</em></li><li>학교: 학년별 활동지, 사전 수업 (<a href="../007/index.html">007</a> 연계)</li><li>회사: 조별 "옛 지명 찾기" 미션</li><li>참가비: 견적 (기본료 + 인원) <em>예시</em></li></ul>' +
-      '<p class="g-warn">여행업 등록 · 참가자 보험은 <b>확인 필요</b> (시안 단계). 확정 전에는 실제 모객을 하지 않아요.</p>' +
+      '<p class="g-warn">여행업 등록 · 참가자 보험은 <b>확인 필요</b> (준비 중). 확정 전에는 실제 모객을 하지 않아요.</p>' +
       '</div>' +
       '<form class="g-form" id="gForm" novalidate>' +
       '<fieldset class="g-types"><legend>어떤 단체인가요?</legend>' + GTYPES.map(function (t) {
@@ -588,7 +588,7 @@
       '</div>' +
       '<label class="f">하고 싶은 말<textarea name="memo" rows="3" placeholder="예: 휠체어 이용 학생이 있어요 / 비 오면 실내로 바꾸고 싶어요"></textarea></label>' +
       '<button type="submit" class="btn">문의 남기기</button>' +
-      '<p class="bk-note">시안이라 전송되지 않아요. 이 브라우저에만 저장돼요.</p>' +
+      '<p class="bk-note">전송되지 않아요. 이 브라우저에만 저장돼요.</p>' +
       '<div id="gDone" class="g-done" hidden></div>' +
       '</form></section>';
   }
@@ -620,7 +620,7 @@
       var t = GTYPES.filter(function (x) { return x[0] === v.type; })[0];
       var done = $('#gDone');
       done.hidden = false;
-      done.innerHTML = '<h3>문의가 접수된 것처럼 보여 드려요 (시안)</h3><dl>' +
+      done.innerHTML = '<h3>문의가 접수된 것처럼 보여 드려요</h3><dl>' +
         '<div><dt>단체</dt><dd>' + esc(t ? t[1] : '') + ' · ' + esc(v.org) + '</dd></div>' +
         '<div><dt>코스</dt><dd>' + esc(v.course ? v.course + ' · ' + BY_CODE[v.course].title : '추천 요청') + '</dd></div>' +
         '<div><dt>인원 · 날짜</dt><dd>' + n + '명 · ' + fmtDate(v.date) + ' ' + esc(v.slot) + '</dd></div></dl>' +
@@ -641,7 +641,7 @@
       '<div class="g-card"><h2>사진</h2><p>후기 사진에 얼굴이 나오는 분은 동의를 받은 경우에만 올려요.</p></div>' +
       '<div class="g-card"><h2>지도와 해설</h2><p>소장품 설명은 데이터에 있는 그대로만 써요. 옛 지도의 길과 지금 길의 대응은 현장 답사로 확인한 뒤 확정해요.</p></div>' +
       '</div>' +
-      '<div class="legal"><h2>운영 전에 확인할 것 <em class="ex">시안 단계</em></h2><ul>' +
+      '<div class="legal"><h2>운영 전에 확인할 것 <em class="ex">준비 중</em></h2><ul>' +
       '<li><b>여행업 등록</b> — 참가비를 받고 모객하는 형태에 국내여행업 등록이 필요한지: <span class="chk-tag">확인 필요</span></li>' +
       '<li><b>보험</b> — 참가자 상해보험 · 영업배상책임보험: <span class="chk-tag">확인 필요</span></li>' +
       '<li><b>통신판매업 신고 · 환불 규정</b> — 온라인 결제를 받을 때: <span class="chk-tag">확인 필요</span></li>' +

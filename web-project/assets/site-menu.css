@@ -10,7 +10,12 @@
 }
 .tjm a { color: inherit; text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; opacity: .86; }
 .tjm a:hover, .tjm a.on { opacity: 1; border-bottom-color: currentColor; }
-.tjm .is-here > .tjm-top { opacity: 1; font-weight: 700; }
+.tjm .is-here > .tjm-top { opacity: 1; font-weight: 700; color: var(--tjm-active, #e6c287); border-bottom-color: currentColor; }
+.tjm--007, .tjm--008, .tjm--046, .tjm--047, .tjm--049 { --tjm-active: #204ea2; }
+.tjm--046, .tjm--047, .tjm--049 { --tjm-panel: #fff; --tjm-size: 14px; --tjm-gap: clamp(14px, 1.5vw, 22px); }
+.hd--solid .tjm--038 { --tjm-active: #755324; }
+.tjm--048 { --tjm-active: var(--ink); }
+:is(.tjm--007,.tjm--025,.tjm--046) .tjm-grp::before { content: ""; height: 1em; border-left: 1px solid currentColor; opacity: .35; margin-right: var(--tjm-gap); }
 .tjm-grp { position: relative; align-self: stretch; display: flex; align-items: center; }
 .tjm .tjm-top { display: inline-flex; align-items: center; gap: 7px; }
 .tjm-top::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
@@ -35,7 +40,6 @@
 .tjm--008 { --tjm-size: 14px; --tjm-weight: 500; --tjm-gap: 20px; --tjm-panel: #fff; }
 .tjm--006 { --tjm-size: 14px; }
 .tjm--032 { --tjm-size: 14.5px; --tjm-gap: 22px; }
-.tjm--032 .is-here .tjm-sub { display: none; } /* 넓은 화면에서는 샵의 큰 분류표(#mega)가 대신 열린다 */
 .tjm--025 { --tjm-size: 16px; --tjm-gap: 22px; }
 
 /* 펼침 판은 그 사이트 머리 부분과 같은 바탕색을 쓴다 (007 · 008 은 흰 머리라 위에서 이미 흰색).

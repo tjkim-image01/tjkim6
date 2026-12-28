@@ -89,7 +89,7 @@
       ]
     },
     {
-      key: "BOOK", name: "책의 방", sub: "고서 · 도서", base: { img: "book2.jpg", w: 1400, h: 1120, alt: "마블 무늬 표지의 옛 책 (시안용 사진)", cls: "book" },
+      key: "BOOK", name: "책의 방", sub: "고서 · 도서", base: { img: "book2.jpg", w: 1400, h: 1120, alt: "마블 무늬 표지의 옛 책", cls: "book" },
       intro: "외국 사람들이 조선과 한국에 대해 쓴 여행기, 보고서, 연구서가 모인 방이에요. 그 시절 바깥에서 본 한국의 모습이 담겨 있어요.",
       picks: [
         { no: "ABKC210620087", short: "하멜 표류기 프랑스어판", note: "제주에 표류한 네덜란드 선원 하멜의 기록을 파리에서 프랑스어로 펴낸 책이에요." },
@@ -312,7 +312,7 @@
   }
   function mainSlot(it, id) {
     return '<div class="m-main" data-ph-group>' + photoSlot(it, id, { w: 1000, fb: "big", cls: "main-photo", eager: true }) +
-      '<p class="m-photo-note">사진을 불러오지 못했어요. 소장품 사진은 소장자 계정에서만 보여요 (시안).</p></div>';
+      '<p class="m-photo-note">사진을 불러오지 못했어요. 소장품 사진은 소장자 계정에서만 보여요.</p></div>';
   }
 
   function showItem(no, from) {
@@ -412,7 +412,7 @@
   var toast = document.getElementById("toast");
   Array.prototype.forEach.call(document.querySelectorAll(".js-sample"), function (b) {
     b.addEventListener("click", function () {
-      toast.textContent = "샘플 페이지예요. '" + b.textContent + "'는 실제 사이트에서 연결돼요.";
+      toast.textContent = "'" + b.textContent + "'는 실제 사이트에서 연결돼요.";
     });
   });
 

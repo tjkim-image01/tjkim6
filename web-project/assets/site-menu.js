@@ -17,9 +17,9 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   }
-  function closeAll(except) {
+  function closeAll() {
     Array.prototype.forEach.call(document.querySelectorAll('.tjm-open'), function (r) {
-      if (!except || !r.contains(except)) setOpen(r, false);
+      setOpen(r, false);
     });
   }
   function shut(grp) {
@@ -39,7 +39,7 @@
       if (grp) shut(grp);
       return;
     }
-    closeAll(t);
+    if (!t.closest('.tjm')) closeAll();
   });
 
   // 고른 뒤 닫아 둔 하위 메뉴는 마우스가 나갔다 오거나 다시 글쇠로 들어오면 풀린다

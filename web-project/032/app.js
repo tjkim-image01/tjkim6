@@ -1,5 +1,5 @@
 /* 기획안 032 · TJKIM SHOP (그림 쇼핑몰형) — 시안 스크립트
-   - 네트워크 요청 없음(fetch 안 씀), file:// 에서 동작. 데이터는 ../assets/*.js 를 <script> 로 읽는다.
+   - 008 소장품 목록과 공통 주문 서버 /__shop/ 을 사용한다.
    - 화면: #/ 홈 · #list?... 목록 · #item/품번 상세. 장바구니·찜은 localStorage.
    - 가격·순위·판매 상태·후기·공간 추천은 모두 "예시" 이다. */
 (function () {
@@ -34,10 +34,11 @@
     A: { short: 'A', label: '10만 원 이하' },
     B: { short: 'B', label: '10~60만 원' },
     C: { short: 'C', label: '60~250만 원' },
-    D: { short: 'D', label: '250만 원 이상·상담' }
+    D: { short: 'D', label: '250만 원 이상·상담' },
+    ask: { short: '', label: '가격 상담' }
   };
   var TIER_ORDER = { A: 0, B: 1, C: 2, D: 3 };
-  function tierKey(it) { return TIER[it.tier] ? it.tier : 'D'; }          // 등급 없음 → 상담(D 묶음)
+  function tierKey(it) { return TIER[it.tier] ? it.tier : 'ask'; }
   function priceLabel(it) { return TIER[it.tier] ? TIER[it.tier].label : '가격 상담'; }
   var FRAME = {
     none: { ko: '액자 없음', add: 0, note: '원본만 보내 드려요 (중성지 폴더 포함 · 예시)' },
@@ -116,26 +117,26 @@
   }
 
   /* ---------- 데이터 정리 ---------- */
-  var BYNO = {};
+  var BYNO = Object.create(null);
   RAW.forEach(function (it) {
     it.desc = it.desc || '';
     it._reg = regionsOf(it);
     it._era = eraOf(it);
     it._repro = /reproduction|복제|영인|facsimile|replica/i.test(it.title);
-    it._sold = hash(it.no) % 10 === 0;                // 지난 작품(판매 완료) — 시안용 예시 표시
+    it.nimg = it.img.length;
+    it._pending = !it.nimg || !!it.ambiguous;
+    it._sold = !it._pending && !it.added && hash(it.no) % 10 === 0;                // 지난 작품(판매 완료) — 예시 표시
     it._size = parseSize(it.size);
     it._hay = (it.title + ' ' + it.maker + ' ' + it.no).toLowerCase();
     it._rec = (it._reg[0] === 'KR' ? 3 : 0) + Math.min(it.nimg || 1, 4) * 0.5 + (it.tier === 'C' ? 1 : 0) + (hash('r' + it.no) % 100) / 100;
     if (!BYNO[it.no]) BYNO[it.no] = it;
   });
-  // 같은 제목은 한 번만 (한 화면에 한 상품 한 번)
-  var seenT = {};
-  var CATALOG = RAW.filter(function (it) {
-    var k = clean(it.title).toLowerCase();
-    if (seenT[k]) return false; seenT[k] = 1; return true;
-  });
+  // 제목이 같더라도 품번별로 보여 준다.
+  var CATALOG = Object.values(BYNO);
+  var BATCH = { recent: '12월 26일 신규 사진', added: '12월 27일 신규 품번', linked: '사진 연결됨', pending: '사진 연결 대기' };
   function kindOf(it) { return it._repro ? 'REPRO' : it.cat; }
   function badgeOf(it) {
+    if (it._pending) return { cls: 'b-sold', ko: it.ambiguous ? '품번 확인 중' : '사진 연결 대기' };
     if (it._sold) return { cls: 'b-sold', ko: '지난 작품' };
     if (it._repro) return { cls: 'b-repro', ko: '프린트(복제)' };
     return { cls: 'b-orig', ko: '원본' };
@@ -165,6 +166,7 @@
   }
   function addCart(no, frame) {
     var it = BYNO[no]; if (!it) return;
+    if (it._pending) { toast('사진과 품번을 확인 중입니다'); return; }
     if (it._sold) { toast('지난 작품(판매 완료 · 예시)은 담을 수 없어요'); return; }
     var c = cart.filter(function (x) { return x.no === no; })[0];
     if (c) { c.frame = frame || c.frame; toast('이미 담긴 작품이에요 · 액자 옵션을 바꿨어요'); }
@@ -181,10 +183,16 @@
     REPRO: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34"/><rect x="13" y="13" width="22" height="22"/><path d="M16 31l6-7 4 4 3-3 3 3"/></svg>',
     THEME: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M9 14h30v24H9z"/><path d="M14 9h20M18 20h12M18 26h12M18 32h7"/></svg>'
   };
+  // 검토한 008 미리보기는 로컬 파일이고 나머지는 Drive 사진 ID다.
+  function photoTag(id, opts) {
+    if (!id.startsWith('photos/')) return TP.tag(id, opts);
+    return '<img src="../008/' + esc(id) + '" alt="' + esc(opts.alt) + '" class="' + esc(opts.cls) +
+      '" loading="' + (opts.eager ? 'eager' : 'lazy') + '" decoding="async" onerror="TJPhoto.onMissing(this)">';
+  }
   function phBox(it, w, opts) {
     opts = opts || {};
     var id = it.img && it.img[opts.idx || 0];
-    var img = (TP && id) ? TP.tag(id, { w: w, alt: opts.alt != null ? opts.alt : '', cls: 'ph-img', eager: !!opts.eager }) : '';
+    var img = (TP && id) ? photoTag(id, { w: w, alt: opts.alt != null ? opts.alt : '', cls: 'ph-img', eager: !!opts.eager }) : '';
     // 사진이 안 뜨면 글자 카드: 아이콘 + 품번만 (제목은 카드 본문에 이미 있으므로 두 번 쓰지 않음)
     return '<div class="ph' + (img ? '' : ' no-photo') + (opts.cls ? ' ' + opts.cls : '') + '">' + img +
       '<div class="ph-fb" aria-hidden="true">' + ICON[kindOf(it)] + '<span>' + esc(CAT[kindOf(it)].ko) + '</span><small>' + esc(it.no) + '</small></div></div>';
@@ -193,7 +201,7 @@
     var rp = img.getAttribute('data-replica');
     if (rp) {                                    // 첫 화면 배너: 영인본 지도 이미지로 바꿔 끼움
       img.onerror = null; img.classList.remove('is-missing'); img.src = rp;
-      var cap = $('#heroCap'); if (cap) cap.textContent = '사진을 불러오지 못해 영인본 지도 이미지로 대신 보여 드려요 (시안용)';
+      var cap = $('#heroCap'); if (cap) cap.textContent = '사진을 불러오지 못해 영인본 지도 이미지로 대신 보여 드려요';
       return;
     }
     var box = img.closest('.ph'); if (box) box.classList.add('no-photo');
@@ -236,7 +244,7 @@
     { h: '고서 · 오브제', links: [['고서 전체', '#list?cat=BOOK'], ['오브제 전체', '#list?cat=OBJECT'], ['프린트 · 액자 (복제)', '#list?cat=REPRO']] },
     { h: '테마 · 기획전', links: THEMES.map(function (t) { return [t.title, '#list?theme=' + t.k]; }) },
     { h: '공간별', links: SPACES.map(function (s) { return [s.ko + ' 추천 예시', '#list?space=' + s.k]; }) },
-    { h: '가격대 (예시)', links: ['A', 'B', 'C', 'D'].map(function (k) { return [TIER[k].label, '#list?tier=' + k]; }) }
+    { h: '가격대 (예시)', links: Object.keys(TIER).map(function (k) { return [TIER[k].label, '#list?tier=' + k]; }) }
   ];
   function menuHTML() {
     return MENU.map(function (c) {
@@ -244,7 +252,7 @@
         c.links.map(function (l) { return '<li><a href="' + l[1] + '">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul></div>';
     }).join('');
   }
-  $('#megaGrid').innerHTML = menuHTML() + '<p class="mega-note">하나의 분류표(종류 × 테마)로 메뉴를 통일했어요. 가격대는 예시입니다.</p>';
+  $('#megaGrid').innerHTML = menuHTML() + '<p class="mega-note">가격대는 예시입니다.</p>';
   $('#navDrawerBody').innerHTML = MENU.map(function (c, i) {
     return '<details class="dr-sec"' + (i < 2 ? ' open' : '') + '><summary>' + esc(c.h) + '</summary><ul>' +
       c.links.map(function (l) { return '<li><a href="' + l[1] + '">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul></details>';
@@ -253,15 +261,11 @@
   var mega = $('#mega'), megaTimer = null;
   function showMega() { clearTimeout(megaTimer); mega.hidden = false; }
   function hideMega(now) { clearTimeout(megaTimer); if (now) { mega.hidden = true; return; } megaTimer = setTimeout(function () { mega.hidden = true; }, 160); }
-  // 큰 분류표는 공통 상단 메뉴의 "샵" 자리에 붙는다. 메뉴 단추가 보이는 좁은 화면에서는 띄우지 않는다.
-  var shopMenu = $('#siteMenu .is-here');
+  // 큰 분류표는 상단 메뉴의 "전체 분류"에 붙는다. 메뉴 단추가 보이는 좁은 화면에서는 분류 서랍이 대신 열린다.
   function wideMenu() { return getComputedStyle($('.tjm-btn')).display === 'none'; }
-  shopMenu.addEventListener('mouseenter', function () { if (wideMenu()) showMega(); });
-  shopMenu.addEventListener('mouseleave', function () { hideMega(); });
-  shopMenu.addEventListener('focusin', function () { if (wideMenu()) showMega(); });
   mega.addEventListener('mouseenter', showMega);
   mega.addEventListener('mouseleave', function () { hideMega(); });
-  mega.addEventListener('focusout', function (e) { if (!$('#hd').contains(e.relatedTarget)) hideMega(true); });
+  mega.addEventListener('focusout', function (e) { if (!mega.contains(e.relatedTarget)) hideMega(true); });
   mega.addEventListener('click', function (e) { if (e.target.closest('a')) hideMega(true); });
 
   /* ---------- 서랍 ---------- */
@@ -277,12 +281,17 @@
     $$('.side.open').forEach(function (s) { s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); });
     scrim.hidden = true; bagOpen = false; document.body.classList.remove('locked');
     if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
+    if (!silent && location.hash==='#checkout' && $('#editBag')) window.dispatchEvent(new Event('order-bag-closed'));
   }
   function openBag(tab) { bagTab = tab || bagTab; renderBag(); openSide($('#bag')); bagOpen = true; }
-  // 좁은 화면의 공통 메뉴에서 "샵 › 전체 분류"를 누르면 분류 서랍이 열린다
+  // "전체 분류"를 누르면 넓은 화면에서는 큰 분류표, 좁은 화면에서는 분류 서랍이 열린다
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('[data-open-menu]')) return;
-    e.preventDefault(); openSide($('#navDrawer'));
+    e.preventDefault();
+    if (wideMenu()) {
+      showMega();
+      mega.querySelector('a').focus({ preventScroll: true });
+    } else openSide($('#navDrawer'));
   });
   $('#cartOpen').addEventListener('click', function () { openBag('cart'); });
   $('#wishOpen').addEventListener('click', function () { openBag('wish'); });
@@ -314,9 +323,9 @@
           '<button class="link-btn" data-remove="' + esc(it.no) + '">빼기</button></div></li>';
       }).join('') + '</ul>';
       foot.innerHTML = '<div class="bag-sum"><span>작품 ' + cart.length + '점</span><span>액자 옵션 <b class="num">+' + frameSum + '만 원</b> <span class="ex">예시</span></span></div>' +
-        '<p class="bag-note">작품 가격은 가격대 예시라 합계를 내지 않아요. 확정 가격이 정해지면 계산됩니다.</p>' +
-        '<button class="btn btn-dark btn-block" id="checkout">주문하기</button><p class="bag-msg" id="checkoutMsg" role="status"></p>';
-      $('#checkout').addEventListener('click', function () { $('#checkoutMsg').textContent = '시안이라 결제되지 않아요.'; toast('시안이라 결제되지 않아요'); });
+        '<p class="bag-note">사이트에서는 결제하지 않습니다. 문의를 남기시면 재고와 액자 비용을 확인해 이메일로 답변드립니다.</p>' +
+        '<button class="btn btn-dark btn-block" id="checkout">주문 문의하기</button>';
+      $('#checkout').addEventListener('click', function () { if (location.hash === '#checkout' && $('#editBag')) closeSides(); else if (location.hash === '#checkout') route(); else location.hash = '#checkout'; });
     } else {
       if (!wish.length) { body.innerHTML = '<p class="empty">찜한 작품이 없어요.<br>카드의 ♡ 를 눌러 모아 보세요.</p>'; foot.innerHTML = ''; return; }
       body.innerHTML = '<ul class="bag-list">' + wish.map(function (no) {
@@ -324,7 +333,7 @@
         return '<li class="bag-item"><a href="#item/' + encodeURIComponent(it.no) + '" class="bag-ph">' + phBox(it, 160) + '</a>' +
           '<div class="bag-info"><a href="#item/' + encodeURIComponent(it.no) + '" class="bag-title">' + esc(it.title) + '</a>' +
           '<p class="bag-meta">' + esc(it.no) + ' · <span class="ex">예시</span> ' + esc(priceLabel(it)) + (it._sold ? ' · 지난 작품' : '') + '</p>' +
-          (it._sold ? '' : '<button class="link-btn" data-tocart="' + esc(it.no) + '">장바구니에 담기</button> ') +
+          (it._sold || it._pending ? '' : '<button class="link-btn" data-tocart="' + esc(it.no) + '">장바구니에 담기</button> ') +
           '<button class="link-btn" data-unwish="' + esc(it.no) + '">빼기</button></div></li>';
       }).join('') + '</ul>';
       foot.innerHTML = '<p class="bag-note">찜 목록은 이 브라우저에만 저장돼요 (localStorage).</p>';
@@ -370,13 +379,17 @@
       for (var i = 0; i < list.length && out.length < n; i++) { if (!used[list[i].no]) { used[list[i].no] = 1; out.push(list[i]); } }
       return out;
     }
-    var avail = CATALOG.filter(function (it) { return !it._sold; });
+    var avail = CATALOG.filter(function (it) { return !it._sold && !it._pending; });
+    var fresh = take(CATALOG.filter(function (it) { return it.recent; }), 4);
+    var addedCount = CATALOG.filter(function (it) { return it.added; }).length;
+    var linkedCount = CATALOG.filter(function (it) { return it.nimg; }).length;
+    var photoCount = CATALOG.reduce(function (n, it) { return n + it.nimg; }, 0);
 
     // 배너 1장 — 첫 기획전에서 사진 많은 지도
     var seaItems = avail.filter(THEMES[0].test).sort(function (a, b) { return (b.nimg || 0) - (a.nimg || 0) || a.yearNum - b.yearNum; });
     var hero = take(seaItems, 1)[0] || take(avail, 1)[0];
     var replica = MAPS[4] ? '../assets/img/' + MAPS[4].file : '';
-    var heroImg = TP ? TP.tag(hero.img[0], { w: 1400, alt: hero.title, cls: 'hero-img', eager: true }).replace('<img ', '<img data-replica="' + replica + '" ') : '';
+    var heroImg = TP ? photoTag(hero.img[0], { w: 1400, alt: hero.title, cls: 'hero-img', eager: true }).replace('<img ', '<img data-replica="' + replica + '" ') : '';
 
     // 실시간 베스트 10 (예시 순위)
     // 지도 6점 + 판화(우키요에·신문 화보) 4점, 추천 점수 순 — 순위는 예시
@@ -394,7 +407,7 @@
         var pa = t.cover && t.cover.test(a.title) ? 1 : 0, pb = t.cover && t.cover.test(b.title) ? 1 : 0;
         return pb - pa || (b.nimg || 0) - (a.nimg || 0);
       });
-      var all = CATALOG.filter(t.test).length;
+      var all = avail.filter(t.test).length;
       return { t: t, cover: take(list, 1)[0], count: all };
     });
 
@@ -402,12 +415,6 @@
     var spaces = SPACES.map(function (s) {
       return { s: s, items: take(avail.filter(s.test).sort(function (a, b) { return (hash(s.k + a.no) % 997) - (hash(s.k + b.no) % 997); }), 4) };
     });
-
-    // 새로 들어온 작품 (등록일 데이터가 없어 품번 순서로 고른 예시)
-    var byNoDesc = avail.slice().sort(function (a, b) { return a.no < b.no ? 1 : -1; });
-    var fresh = [];
-    ['MAP', 'PRINT', 'BOOK', 'OBJECT'].forEach(function (c) { fresh = fresh.concat(take(byNoDesc.filter(function (it) { return it.cat === c && !it._repro; }), 2)); });
-    fresh = [0, 2, 4, 6, 1, 3, 5, 7].map(function (i) { return fresh[i]; }).filter(Boolean);
 
     // 예시 설치 후기
     var revSrc = take(avail.filter(function (it) { return it.cat === 'MAP' && it._size && Math.max(it._size.w, it._size.h) >= 50; })
@@ -419,11 +426,11 @@
     ];
 
     var cats = [
-      ['MAP', '옛 지도', '#list?cat=MAP', CATALOG.filter(function (i) { return i.cat === 'MAP' && !i._repro; }).length],
-      ['PRINT', '판화·포스터', '#list?cat=PRINT', CATALOG.filter(function (i) { return i.cat === 'PRINT' && !i._repro; }).length],
-      ['BOOK', '고서', '#list?cat=BOOK', CATALOG.filter(function (i) { return i.cat === 'BOOK' && !i._repro; }).length],
-      ['REPRO', '프린트·액자', '#list?cat=REPRO', CATALOG.filter(function (i) { return i._repro; }).length],
-      ['OBJECT', '오브제', '#list?cat=OBJECT', CATALOG.filter(function (i) { return i.cat === 'OBJECT' && !i._repro; }).length],
+      ['MAP', '옛 지도', '#list?cat=MAP', avail.filter(function (i) { return i.cat === 'MAP' && !i._repro; }).length],
+      ['PRINT', '판화·포스터', '#list?cat=PRINT', avail.filter(function (i) { return i.cat === 'PRINT' && !i._repro; }).length],
+      ['BOOK', '고서', '#list?cat=BOOK', avail.filter(function (i) { return i.cat === 'BOOK' && !i._repro; }).length],
+      ['REPRO', '프린트·액자', '#list?cat=REPRO', avail.filter(function (i) { return i._repro; }).length],
+      ['OBJECT', '오브제', '#list?cat=OBJECT', avail.filter(function (i) { return i.cat === 'OBJECT' && !i._repro; }).length],
       ['THEME', '기획전', '#home/themes', THEMES.length]
     ];
 
@@ -433,7 +440,7 @@
         '<div class="hero-copy">' +
           '<p class="eyebrow">이달의 기획전 · ' + esc(THEMES[0].title) + '</p>' +
           '<h1>벽에 걸 수 있는<br>진짜 역사</h1>' +
-          '<p class="lead">옛 지도 · 판화 · 고서 원본을 공간별 · 주제별 · 가격대별로 골라 보세요. 사러 오면 살 수 있는 작품부터 보여 드려요.</p>' +
+          '<p class="lead">옛 지도와 판화, 고서를 공간과 주제에 맞춰 골라 보세요.<br><a href="#list?avail=0">전체 품번 ' + CATALOG.length.toLocaleString('ko-KR') + '개</a> · <a href="#list?batch=linked&avail=0">사진 연결 ' + linkedCount.toLocaleString('ko-KR') + '점</a> · 사진 ' + photoCount.toLocaleString('ko-KR') + '장</p>' +
           '<div class="hero-cta"><a class="btn btn-dark" href="#list?theme=sea">기획전 보기</a><a class="btn btn-line" href="#list?top=1">TOP 100</a></div>' +
         '</div>' +
         '<a class="hero-art" href="#item/' + encodeURIComponent(hero.no) + '">' +
@@ -442,6 +449,12 @@
         '</a>' +
       '</div>' +
     '</section>' +
+
+    '<section class="sec" id="new"><div class="wrap">' +
+      '<div class="sec-head"><div><p class="eyebrow">새로 들어온 작품</p><h2>12월에 새로 올린 사진</h2></div>' +
+        '<p class="sec-aside"><a href="#list?batch=recent&avail=0">신규 사진 보기</a> · <a href="#list?batch=added&avail=0">신규 품번 ' + addedCount + '개 보기 →</a></p></div>' +
+      '<div class="grid grid-4">' + fresh.map(function (it) { return card(it); }).join('') + '</div>' +
+    '</div></section>' +
 
     '<section class="sec cats-sec"><div class="wrap">' +
       '<ul class="cats">' + cats.map(function (c) {
@@ -484,12 +497,6 @@
       }).join('') +
     '</div></section>' +
 
-    '<section class="sec" id="new"><div class="wrap">' +
-      '<div class="sec-head"><div><p class="eyebrow">새로 들어온 작품</p><h2>이번에 걸린 8점</h2></div>' +
-        '<p class="sec-aside"><span class="ex">예시</span> 등록일 데이터가 없어 품번 순서로 골랐어요</p></div>' +
-      '<div class="grid grid-4">' + fresh.map(function (it) { return card(it); }).join('') + '</div>' +
-    '</div></section>' +
-
     '<section class="sec sec-paper" id="reviews"><div class="wrap">' +
       '<div class="sec-head"><div><p class="eyebrow">설치 후기</p><h2>걸어 두니 이렇게</h2></div>' +
         '<p class="sec-aside"><span class="ex">예시 후기</span> 실제 고객 후기가 아니에요</p></div>' +
@@ -502,9 +509,9 @@
 
     '<section class="sec"><div class="wrap service">' +
       '<div><h3>벽에 걸어 보기</h3><p>상품마다 소파 · 책상 옆에 실제 크기 비율로 걸어 볼 수 있어요.</p></div>' +
-      '<div><h3>진품 보증서</h3><p>원본에는 품번이 적힌 보증서가 함께 갑니다 (문구 확정 전 · 예시).</p></div>' +
+      '<div><h3>진품 보증서</h3><p>보증서 발급 여부는 작품별로 문의해 주세요.</p></div>' +
       '<div><h3>맞춤 액자</h3><p>뮤지엄 · 우드 프레임 중 고르면 맞춰서 보내 드려요 (가격 예시).</p></div>' +
-      '<div><h3>공간 · 기업 구매</h3><p>카페 · 사무실 여러 점 묶음 견적 상담 (2단계).</p></div>' +
+      '<div><h3>공간 · 기업 구매</h3><p>카페 · 사무실 여러 점 묶음 견적은 주문 문의에 적어 주세요.</p></div>' +
     '</div></section>';
 
     view.innerHTML = html;
@@ -548,11 +555,15 @@
     if (skip !== 'era' && f.era && it._era.k !== f.era) return false;
     if (skip !== 'region' && f.region && it._reg.indexOf(f.region) < 0) return false;
     if (skip !== 'tier' && f.tier && tierKey(it) !== f.tier) return false;
+    if (f.batch === 'added' && !it.added) return false;
+    if (f.batch === 'recent' && !it.recent) return false;
+    if (f.batch === 'linked' && !it.nimg) return false;
+    if (f.batch === 'pending' && !it._pending) return false;
     if (f.sub && SUB[f.sub] && !SUB[f.sub].re.test(it.title)) return false;
     if (f.theme && themeOf(f.theme) && !themeOf(f.theme).test(it)) return false;
     if (f.space && spaceOf(f.space) && !spaceOf(f.space).test(it)) return false;
     if (f.past === '1') { if (!it._sold) return false; }
-    else if (f.avail !== '0' && it._sold) return false;
+    else if (f.avail !== '0' && (it._sold || it._pending)) return false;
     if (f.q) {
       var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (it._hay.indexOf(words[i]) < 0) return false;
@@ -567,19 +578,24 @@
       low: function (a, b) { return TIER_ORDER[tierKey(a)] - TIER_ORDER[tierKey(b)] || b._rec - a._rec; },
       high: function (a, b) { return TIER_ORDER[tierKey(b)] - TIER_ORDER[tierKey(a)] || b._rec - a._rec; }
     }[s] || function (a, b) { return b._rec - a._rec; };
-    return list.slice().sort(by);
+    function rank(it) { return it.recent ? 0 : it._pending ? 2 : 1; }
+    return list.slice().sort(function (a, b) {
+      if (s === 'rec') return rank(a) - rank(b) || by(a, b);
+      if ((s === 'high' || s === 'low') && (!a.tier || !b.tier)) {
+        return Number(!a.tier) - Number(!b.tier) || b._rec - a._rec;
+      }
+      return by(a, b);
+    });
   }
 
   var listState = { key: '', shown: PAGE };
   function renderList(qs) {
     var f = parseQS(qs);
+    if (f.avail == null) f.avail = (!qs || f.q || f.batch) ? '0' : '1';
     var key = toQS(f);
     if (listState.key !== key) { listState = { key: key, shown: PAGE }; }
 
     var pool = CATALOG;
-    // 품번을 정확히 넣으면 같은 제목으로 묶인 작품도 찾을 수 있게
-    if (f.q && BYNO[f.q.toUpperCase()] && CATALOG.indexOf(BYNO[f.q.toUpperCase()]) < 0) pool = [BYNO[f.q.toUpperCase()]].concat(CATALOG);
-
     var list = pool.filter(function (it) { return passes(it, f); });
     var isTop = f.top === '1';
     var sort = f.sort || 'rec';
@@ -587,13 +603,14 @@
     if (isTop) list = list.slice(0, 100);
 
     var title = '전체 작품', lead = '';
+    if (BATCH[f.batch]) title = BATCH[f.batch];
     if (isTop) { title = 'TOP 100'; lead = '추천 순으로 고른 100점입니다. 순위는 예시예요 (실제 판매 데이터 아님).'; }
     if (f.cat) title = CAT[f.cat] ? CAT[f.cat].ko : title;
-    if (f.cat === 'REPRO') lead = '제목에 Reproduction · 영인 · 복제 표시가 있는 작품이에요. 굿즈형 복제 프린트는 009 기획안과 같은 상품으로 이어집니다.';
+    if (f.cat === 'REPRO') lead = '제목에 Reproduction · 영인 · 복제 표시가 있는 작품이에요. 굿즈 숍에서도 복제 프린트를 만날 수 있습니다.';
     if (f.sub && SUB[f.sub]) title = SUB[f.sub].ko;
     if (f.theme && themeOf(f.theme)) { title = '기획전 · ' + themeOf(f.theme).title; lead = themeOf(f.theme).lead; }
     if (f.space && spaceOf(f.space)) { title = spaceOf(f.space).ko + ' 추천'; lead = '추천 예시 — ' + spaceOf(f.space).hint + '. 크기·종류로 고른 것이라 실제 공간과 맞는지 꼭 확인해 주세요.'; }
-    if (f.past === '1') { title = '지난 작품'; lead = '판매가 끝난 작품이에요. 판매 상태는 시안용 예시입니다.'; }
+    if (f.past === '1') { title = '지난 작품'; lead = '판매가 끝난 작품이에요. 판매 상태는 예시입니다.'; }
     if (f.q) { title = '“' + f.q + '” 검색 결과'; lead = '제목 · 제작자 · 품번에서 찾았어요.'; }
 
     function link(patch) { var o = {}; Object.keys(f).forEach(function (k) { o[k] = f[k]; }); Object.keys(patch).forEach(function (k) { o[k] = patch[k]; }); delete o.top; return '#list?' + toQS(o); }
@@ -610,6 +627,7 @@
     function set(k, v) { var o = {}; o[k] = v; if (k === 'cat') o.sub = ''; return o; }
 
     var chips = [];
+    if (BATCH[f.batch]) chips.push(['batch', BATCH[f.batch]]);
     if (f.cat) chips.push(['cat', CAT[f.cat] ? CAT[f.cat].ko : f.cat]);
     if (f.sub && SUB[f.sub]) chips.push(['sub', SUB[f.sub].ko]);
     if (f.era) chips.push(['era', (ERA.filter(function (e) { return e.k === f.era; })[0] || {}).ko]);
@@ -627,14 +645,15 @@
       '<header class="list-head"><h1>' + esc(title) + '</h1>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</header>' +
       '<div class="tierbar" role="group" aria-label="가격대 (예시)"><span class="tierbar-l">가격대 <span class="ex">예시</span></span>' +
         '<a href="' + link({ tier: '' }) + '"' + (!f.tier ? ' aria-current="true"' : '') + '>전체</a>' +
-        ['A', 'B', 'C', 'D'].map(function (k) {
-          return '<a href="' + link({ tier: k }) + '"' + (f.tier === k ? ' aria-current="true"' : '') + '><b>' + k + '</b> ' + TIER[k].label + ' <small class="num">' + count('tier', k) + '</small></a>';
+        Object.keys(TIER).map(function (k) {
+          return '<a href="' + link({ tier: k }) + '"' + (f.tier === k ? ' aria-current="true"' : '') + '><b>' + TIER[k].short + '</b> ' + TIER[k].label + ' <small class="num">' + count('tier', k) + '</small></a>';
         }).join('') +
       '</div>' +
       '<div class="list-grid">' +
         '<aside class="filters" id="filters">' +
-          '<button class="btn btn-line filters-toggle only-m" id="filtersToggle" aria-expanded="false" aria-controls="filtersBody">종류 · 시대 · 지역 필터</button>' +
+          '<button class="btn btn-line filters-toggle only-m" id="filtersToggle" aria-expanded="false" aria-controls="filtersBody">자료 · 사진 · 종류 필터</button>' +
           '<div class="filters-body" id="filtersBody">' +
+            facet('batch', '자료와 사진', Object.keys(BATCH).map(function (k) { return [k, BATCH[k]]; })) +
             facet('cat', '종류', [['MAP', '옛 지도'], ['PRINT', '판화·포스터'], ['BOOK', '고서'], ['OBJECT', '오브제'], ['REPRO', '프린트(복제)']]) +
             facet('era', '시대', ERA.map(function (e) { return [e.k, e.ko]; })) +
             facet('region', '지역 <small>제목 기준</small>', REGION.map(function (r) { return [r.k, r.ko]; })) +
@@ -652,7 +671,7 @@
             '</div>' +
           '</div>' +
           (chips.length ? '<div class="chips">' + chips.map(function (c) { return '<a class="chip" href="' + link(set(c[0], '')) + '" aria-label="' + esc(c[1]) + ' 조건 지우기">' + esc(c[1]) + ' <span aria-hidden="true">×</span></a>'; }).join('') + '<a class="chip chip-clear" href="#list">모두 지우기</a></div>' : '') +
-          '<p class="status-note">판매 상태(살 수 있음 · 지난 작품)는 시안용 <span class="ex">예시</span>입니다. 같은 제목의 작품은 한 번만 보여요.</p>' +
+          '<p class="status-note">판매 상태(살 수 있음 · 지난 작품)는 <span class="ex">예시</span>입니다. 사진 연결을 기다리는 작품은 장바구니에 담을 수 없어요.</p>' +
           (list.length ? '<div class="grid grid-list" id="grid">' + shown.map(function (it, i) { return card(it, { rank: isTop ? i + 1 : 0, eager: i < 8 }); }).join('') + '</div>' :
             '<div class="empty-big"><p>조건에 맞는 작품이 없어요.</p><a class="btn btn-line" href="#list">조건 모두 지우기</a></div>') +
           (list.length > shown.length ? '<div class="more-wrap"><p class="num">' + shown.length + ' / ' + list.length + '</p><button class="btn btn-line" id="moreBtn">더 보기</button></div>' : '') +
@@ -661,8 +680,8 @@
     '</div>';
 
     var at = $('#availToggle');
-    if (at) at.addEventListener('change', function () { location.hash = link({ avail: at.checked ? '' : '0' }); });
-    $('#sortSel').addEventListener('change', function () { var o = parseQS(qs); o.sort = this.value === 'rec' ? '' : this.value; location.hash = '#list?' + toQS(o); });
+    if (at) at.addEventListener('change', function () { location.hash = link({ avail: at.checked ? '1' : '0' }); });
+    $('#sortSel').addEventListener('change', function () { var o = parseQS(qs); o.avail = f.avail; o.sort = this.value === 'rec' ? '' : this.value; location.hash = '#list?' + toQS(o); });
     var mb = $('#moreBtn');
     if (mb) mb.addEventListener('click', function () {
       var from = listState.shown; listState.shown += PAGE;
@@ -685,11 +704,11 @@
     if (!it) { view.innerHTML = '<div class="wrap empty-big"><h1>작품을 찾지 못했어요</h1><p>품번 ' + esc(no) + '</p><a class="btn btn-line" href="#list">목록으로</a></div>'; return; }
     var kind = kindOf(it), b = badgeOf(it);
     var frameOK = it.cat === 'MAP' || it.cat === 'PRINT';
-    var imgs = (it.img || []).slice(0, 4);
+    var imgs = it.img;
     var cc = cart.filter(function (c) { return c.no === it.no; })[0];
     var frameSel = cc ? cc.frame : 'none';
 
-    var rel = CATALOG.filter(function (x) { return x !== it && x.cat === it.cat && !x._sold && x._reg[0] === it._reg[0] && clean(x.title).toLowerCase() !== clean(it.title).toLowerCase(); })
+    var rel = CATALOG.filter(function (x) { return x !== it && !x._pending && x.cat === it.cat && !x._sold && x._reg[0] === it._reg[0] && clean(x.title).toLowerCase() !== clean(it.title).toLowerCase(); })
       .sort(function (a, c) { return Math.abs((a.yearNum || 0) - (it.yearNum || 0)) - Math.abs((c.yearNum || 0) - (it.yearNum || 0)); }).slice(0, 4);
 
     var meta = [
@@ -707,9 +726,10 @@
         '<div class="gallery">' +
           '<div class="gal-main" id="galMain">' + phBox(it, 1200, { eager: true, alt: it.title, cls: 'ph-main' }) + '</div>' +
           (imgs.length > 1 ? '<div class="thumbs" role="group" aria-label="사진 ' + imgs.length + '장">' + imgs.map(function (id, i) {
-            return '<button class="thumb" data-idx="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기" aria-pressed="' + (i === 0) + '">' + (TP ? TP.tag(id, { w: 200, alt: '' }) : '') + '</button>';
+            return '<button class="thumb" data-idx="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기" aria-pressed="' + (i === 0) + '">' + (TP ? photoTag(id, { w: 200, alt: '' }) : '') + '</button>';
           }).join('') + '</div>' : '') +
-          '<p class="gal-note">사진 ' + imgs.length + '장' + (it.nimg > imgs.length ? ' (소장 사진 ' + it.nimg + '장 중)' : '') + ' · 종이색 바탕 위에 원래 비율 그대로</p>' +
+          '<p class="gal-note">' + (it._pending ? (it.ambiguous ? '같은 품번에 여러 자료가 있어 사진을 확인하고 있습니다.' : '아직 연결된 사진이 없습니다.') :
+            (it.recent ? '12월 26일 신규 사진 ' : '10월 16일 기존 사진 ') + imgs.length + '장') + '</p>' +
         '</div>' +
         '<div class="info">' +
           '<div class="info-badges"><span class="badge static ' + b.cls + '">' + b.ko + '</span>' + (it._sold ? '<span class="badge static b-orig">' + (it._repro ? '프린트(복제)' : '원본') + '</span>' : '') +
@@ -717,24 +737,25 @@
           '<h1 class="item-title">' + esc(it.title) + '</h1>' +
           '<p class="item-maker">' + esc(clean(it.maker) || '제작자 미상') + '</p>' +
           '<div class="pricebox">' +
-            '<p class="pb-l">가격대 <b>' + esc(tierKey(it)) + '</b> <span class="ex">예시</span></p>' +
+            '<p class="pb-l">가격대 <b>' + esc(TIER[tierKey(it)].short) + '</b> <span class="ex">예시</span></p>' +
             '<p class="pb-v num">' + esc(priceLabel(it)) + '</p>' +
             '<p class="pb-n">실제 판매가는 품목별로 확정되면 표시돼요. 지금은 가격대 등급으로만 보여 드립니다.</p>' +
           '</div>' +
           (frameOK ? '<fieldset class="frames"><legend>액자 옵션 <span class="ex">가격 예시</span></legend>' + Object.keys(FRAME).map(function (k) {
-            return '<label class="frame-opt"><input type="radio" name="frame" value="' + k + '"' + (k === frameSel ? ' checked' : '') + (it._sold ? ' disabled' : '') + '>' +
+            return '<label class="frame-opt"><input type="radio" name="frame" value="' + k + '"' + (k === frameSel ? ' checked' : '') + (it._sold || it._pending ? ' disabled' : '') + '>' +
               '<span class="fo-sw fo-' + k + '" aria-hidden="true"></span><span class="fo-t"><b>' + FRAME[k].ko + '</b><small>' + FRAME[k].note + '</small></span></label>';
           }).join('') + '</fieldset>' : '<p class="frames-na">이 작품은 액자 옵션이 없어요 (지도 · 판화만 해당).</p>') +
           '<div class="buy">' +
-            (it._sold ? '<button class="btn btn-dark btn-block" disabled>지난 작품 · 판매 완료 (예시)</button>' :
+            (it._pending ? '<button class="btn btn-dark btn-block" disabled>' + b.ko + '</button>' :
+              it._sold ? '<button class="btn btn-dark btn-block" disabled>지난 작품 · 판매 완료 (예시)</button>' :
               '<button class="btn btn-dark btn-block" id="addCart">' + (cc ? '장바구니에 담김 · 옵션 바꾸기' : '장바구니 담기') + '</button>') +
             '<button class="btn btn-line wish-big" data-wish="' + esc(it.no) + '" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>찜</span></button>' +
           '</div>' +
           '<dl class="specs">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>' +
           '<div class="cert"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>' +
             '<div><b>진품 보증서 안내</b><p>' + (it._repro ? '이 작품은 복제(영인) 프린트예요. 진품 보증서 대신 원본 정보 카드가 함께 갑니다.' :
-              '원본에는 품번 <span class="num">' + esc(it.no) + '</span> 이 적힌 진품 보증서가 함께 갑니다. 감정 근거와 책임 범위 문구는 확정 전이에요 (예시).') + '</p>' +
-            '<p class="muted">반품: 받은 날부터 7일, 상태 그대로일 때 (예시 · 정할 것)</p></div></div>' +
+              '품번 <span class="num">' + esc(it.no) + '</span>을 알려 주시면 진품 보증서 발급 여부를 안내해 드립니다.') + '</p>' +
+            '<p class="muted">반품 조건과 절차는 구매 전 문의해 주세요.</p></div></div>' +
         '</div>' +
       '</div>' +
 
@@ -797,7 +818,7 @@
       // 사람 키 170cm 실루엣 (크기 감 잡기용)
       var person = '<svg viewBox="0 0 50 170" preserveAspectRatio="none" aria-hidden="true"><circle cx="25" cy="13" r="11" fill="#D9D2C5"/><path d="M8 34 Q8 27 16 27 H34 Q42 27 42 34 V95 H36 V170 H27 V100 H23 V170 H14 V95 H8z" fill="#D9D2C5"/></svg>';
       var art = '<div class="wv-art fr-' + fr + '" style="left:' + pc(artLeft, WW) + ';bottom:' + pc(artBottom, WH) + ';width:' + pc(ow, WW) + ';height:' + pc(oh, WH) + ';--pad-x:' + pc(pad, ow) + ';--pad-y:' + pc(pad, oh) + '">' +
-        '<div class="wv-in">' + (TP && it.img[0] ? TP.tag(it.img[0], { w: 800, alt: '' }) : '') + '<span class="wv-fb">' + ICON[kind] + '</span></div></div>';
+        '<div class="wv-in">' + (TP && it.img[0] ? photoTag(it.img[0], { w: 800, alt: '' }) : '') + '<span class="wv-fb">' + ICON[kind] + '</span></div></div>';
       box.innerHTML =
         '<div class="wall" style="aspect-ratio:' + WW + ' / ' + WH + ';width:min(100%,' + Math.round(600 * WW / WH) + 'px)">' +
           '<div class="wv-floor"></div>' +
@@ -819,13 +840,28 @@
     var h = location.hash || '#/';
     hideMega(true); closeSides(true);
     var m;
-    if ((m = h.match(/^#item\/(.+)$/))) { renderItem(decodeURIComponent(m[1])); window.scrollTo(0, 0); }
+    var privateView = /^#(checkout|account|signup)(?:\?|$)/.test(h);
+    document.body.classList.toggle('shop-private', privateView);
+    if (privateView) {
+      window.scrollTo(0, 0);
+      window.shopPage({view, esc, cart: cart.slice(), getCart: function () { return cart; }, catalog: BYNO, photo: phBox, frames: FRAME, openBag: function () { openBag('cart'); },
+        complete: function (ordered) {
+          cart = cart.filter(function (item) { return !ordered.some(function (x) { return x.no === item.no && x.frame === item.frame; }); });
+          saveBag();
+        }
+      });
+    }
+    else if ((m = h.match(/^#item\/(.+)$/))) { renderItem(decodeURIComponent(m[1])); window.scrollTo(0, 0); }
     else if ((m = h.match(/^#list\??(.*)$/))) { renderList(m[1]); window.scrollTo(0, 0); }
     else if ((m = h.match(/^#home\/(\w+)/))) { renderHome(m[1]); }
     else { renderHome(); window.scrollTo(0, 0); }
     if (!/^#list\?.*q=/.test(h)) $('#q').value = '';
     saveBag();
-    $$('#siteMenu .is-here .tjm-sub a:not([data-open-menu])').forEach(function (a) { a.classList.toggle('on', h !== '#/' && h.indexOf(a.getAttribute('href')) === 0); });
+    $$('#siteMenu .tjm-sub a:not([data-open-menu])').forEach(function (a) {
+      var on = h.indexOf(a.getAttribute('href')) === 0;
+      a.classList.toggle('on', on);
+      a.setAttribute('aria-current', on ? 'location' : 'false');
+    });
   }
   window.addEventListener('hashchange', route);
   route();

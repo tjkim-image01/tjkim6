@@ -3,25 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kim’s Old Prints · 수집인문학 교실 — 기획안 007 샘플</title>
-<meta name="description" content="진짜 옛 물건을 교실로 — 소장품 키트 대여와 출강 수업을 예약하는 수집인문학 교실 (기획안 007 샘플)">
+<title>Kim’s Old Prints · 수집인문학 교실</title>
+<meta name="description" content="진짜 옛 물건을 교실로 — 소장품 키트 대여와 출강 수업을 예약하는 수집인문학 교실">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=fixed6">
 <link rel="stylesheet" href="../assets/brand.css">
-<link rel="stylesheet" href="../assets/site-menu.css?v=3">
-<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1080px)">
 </head>
-<body>
+<body id="top">
 
-<div class="sample-bar">
-  <span>기획안 007 샘플 — 데이터·사진은 시안용</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
-
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-inner">
     <div class="brand">
       <a class="brand-mark" href="#top" tabindex="-1" aria-hidden="true">史</a>
@@ -32,6 +27,12 @@
     </div>
     <nav class="tjm tjm--007" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
       <div class="tjm-grp is-here">
         <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">교육</a>
         <ul class="tjm-sub" aria-label="교육">
@@ -42,18 +43,6 @@
           <li><a href="#library">자료실</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
       <!-- site-menu:end -->
     </nav>
     <a class="btn btn-yellow btn-sm" href="#booking">예약 문의</a>
@@ -148,7 +137,7 @@
       </div>
     </div>
     <div class="kit-grid" id="kitGrid"></div>
-    <p class="note">1단계 · 2단계 표시는 기획서 9장(단계)에 맞춘 제안입니다. 상자 속 자료 목록은 소장품 목록에서 주제어로 골라낸 시안이며, 실제 구성은 사장님 확인 뒤 정합니다.</p>
+    <p class="note">1단계 · 2단계 표시는 기획서 9장(단계)에 맞춘 제안입니다. 상자 속 자료 목록은 소장품 목록에서 주제어로 골라낸 예시이며, 실제 구성은 사장님 확인 뒤 정합니다.</p>
   </div>
 </section>
 
@@ -331,7 +320,7 @@
         <p class="f-error" id="fError" role="alert" hidden></p>
         <div class="f-submit">
           <button class="btn btn-green" type="submit">견적 · 예약 문의 보내기</button>
-          <p class="f-hint">시안에서는 아무 데도 전송되지 않습니다. 금액은 기관 견적으로만 안내합니다.</p>
+          <p class="f-hint">입력 내용은 아무 데도 전송되지 않습니다. 금액은 기관 견적으로만 안내합니다.</p>
         </div>
       </form>
     </div>
@@ -373,7 +362,7 @@
   <div class="wrap foot-inner">
     <div>
       <p class="foot-brand">수집인문학 교실 <span class="kop" style="--kop-size:15px;--kop-size-s:15px"><i>Kim’s</i> Old Prints</span></p>
-      <p>진짜 옛 물건을 교실로. 수집가 TJ Kim 의 소장품으로 만드는 교육 프로그램 (기획안 007 시안).</p>
+      <p>진짜 옛 물건을 교실로. 수집가 TJ Kim 의 소장품으로 만드는 교육 프로그램.</p>
     </div>
     <nav class="foot-nav" aria-label="바닥글 메뉴">
       <a href="#kits">키트</a><a href="#classes">수업</a><a href="#curriculum">커리큘럼</a><a href="#booking">예약</a><a href="#library">자료실</a>
@@ -397,7 +386,7 @@
 <script src="../assets/maps.js"></script>
 <script src="../assets/photo.js"></script>
 <script src="app.js"></script>
-<script src="../assets/site-menu.js"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

@@ -171,7 +171,7 @@
     return { ok: true, s: dnum(s) - T0, e: dnum(e) - T0, n: n };
   }
 
-  /* 가짜 예약 (시안용): 품번 해시로 정해서 늘 같게. 오늘부터 60일 안에 2~5일짜리 예약 1~3개 */
+  /* 가짜 예약: 품번 해시로 정해서 늘 같게. 오늘부터 60일 안에 2~5일짜리 예약 1~3개 */
   function booked(it) {
     if (it._bk) return it._bk;
     var r = rng(it._h), set = {}, k = 1 + Math.floor(r() * 3);
@@ -425,7 +425,7 @@
       '</section>' +
       clap() +
       '<section class="wrap sec">' +
-        '<div class="sec-h"><h2>자주 빌리는 소품 <small>' + EX + ' 실제 대여 순위가 아니라 시안용으로 고른 것</small></h2><a href="#list" class="more">전체 보기 →</a></div>' +
+        '<div class="sec-h"><h2>자주 빌리는 소품 <small>' + EX + ' 추천 소품 목록</small></h2><a href="#list" class="more">전체 보기 →</a></div>' +
         '<div class="grid">' + POPULAR.map(function (it) { return card(it, p); }).join('') + '</div>' +
       '</section>' +
       clap() +
@@ -450,7 +450,7 @@
   function renderSets() {
     var p = period();
     return '<section class="wrap page-h"><p class="crumb"><a href="#home">홈</a> / 세트</p><h1>장면별 세트</h1>' +
-      '<p class="lead">데이터의 낱말 · 종류 · 연도 규칙으로 묶은 세트입니다 (시안). 한 소품은 한 세트에만 들어갑니다. 세트로 담고 3점 이상 남아 있으면 그 품목 합계에서 15% 할인 ' + EX + '.</p></section>' +
+      '<p class="lead">데이터의 낱말 · 종류 · 연도 규칙으로 묶은 세트입니다. 한 소품은 한 세트에만 들어갑니다. 세트로 담고 3점 이상 남아 있으면 그 품목 합계에서 15% 할인 ' + EX + '.</p></section>' +
       '<section class="wrap sec"><div class="set-grid">' + SETS.map(function (s) { return setCard(s, p); }).join('') + '</div></section>';
   }
   var setSkip = {};   // 세트 화면에서 "빼기" 한 품목 (담기 전)
@@ -473,7 +473,7 @@
     var disc = cnt >= 3 ? Math.round(sum * SET_OFF) : 0;
     return '<section class="wrap page-h set-h"><p class="crumb"><a href="#home">홈</a> / <a href="#sets">세트</a> / ' + esc(s.name) + '</p>' +
       '<p class="set-en">' + esc(s.en) + '</p><h1>' + esc(s.name) + '</h1><p class="lead">' + esc(s.lead) + '</p>' +
-      '<details class="rule"><summary>이 세트를 묶은 규칙 (데이터 낱말)</summary><p>' + esc(s.rule) + '. 상담 대상(원본 C · D 오브제)은 넣지 않습니다. 세트 구성은 시안용 자동 묶음이라 사람이 다시 고를 것.</p></details></section>' +
+      '<details class="rule"><summary>이 세트를 묶은 규칙 (데이터 낱말)</summary><p>' + esc(s.rule) + '. 상담 대상(원본 C · D 오브제)은 넣지 않습니다. 세트 구성은 자동으로 묶은 뒤 담당자가 확인합니다.</p></details></section>' +
       '<section class="wrap set-layout">' +
         '<ol class="set-list">' + rows + '</ol>' +
         '<aside class="set-side"><div class="box">' +
@@ -644,7 +644,7 @@
       '<span class="cal-hint">' + (calPending ? '이제 <b>반납일</b>을 누르세요' : '날짜를 눌러 <b>받는 날</b> → <b>반납일</b> 순서로 고르기') + '</span>' +
       '<button type="button" class="link-btn" data-cal="1">다음 달 →</button></div>' +
       '<div class="cal-ms">' + month(base) + month(m2) + '</div>' +
-      '<p class="cal-leg"><span class="lg lg-bk"></span>예약됨 (시안용 가짜 예약) <span class="lg lg-sel"></span>선택한 기간 <span class="lg lg-ok"></span>가능</p></div>';
+      '<p class="cal-leg"><span class="lg lg-bk"></span>예약됨 (예시) <span class="lg lg-sel"></span>선택한 기간 <span class="lg lg-ok"></span>가능</p></div>';
   }
   var detailForm = {};   // 품번별로 고른 형태 · 액자 · 수량 (화면 안에서만)
   function renderItem(no) {
@@ -777,7 +777,7 @@
 
           '<h2 id="g-law">권리 · 민감 소재</h2>' +
           '<ul class="g-list"><li><b>권리 확인 필요</b>: 1900년 이후 포스터 · 사진 · 신문은 작가 · 사진가가 언제 사망했는지 확인합니다. 광고에 크게 나오면 저작권 · 초상권 문제가 될 수 있어요. 사진 파일 사용권은 <a class="ul" href="../008/">008</a>.</li>' +
-          '<li><b>맥락 설명 필요</b>: 선전 포스터 · 전쟁 화보 · 군국주의 상징이 있는 자료. 이 시안은 제목 · 설명의 낱말(전쟁 · 戰 · 선전 · 軍 · 천황 · 帝國 · propaganda · war)로만 표시하므로 사람이 다시 봐야 합니다.</li></ul>' +
+          '<li><b>맥락 설명 필요</b>: 선전 포스터 · 전쟁 화보 · 군국주의 상징이 있는 자료. 제목 · 설명의 낱말(전쟁 · 戰 · 선전 · 軍 · 천황 · 帝國 · propaganda · war)로만 표시하므로 사람이 다시 봐야 합니다.</li></ul>' +
 
           '<h2 id="g-faq">자주 묻는 질문</h2>' +
           '<div class="faq">' +
@@ -1015,7 +1015,7 @@
       var m = $('#formMsg');
       if (!r.ok) { formMsg = r.msg || '빨간 칸을 확인해 주세요.'; formMsgCls = 'bad'; m.className = 'form-msg bad'; m.textContent = formMsg; return; }
       formMsgCls = 'good';
-      formMsg = '시안이라 전송되지 않아요. 실제라면 ' + bagForm.co + ' ' + bagForm.who + '님께 ' + md(dates.start) + '–' + md(dates.end) + ' (' + r.p.n + '일) · ' + (r.t.lines.length) + '점 · 대여료 ' + won(r.t.total) + ' (예시) 요청이 접수됩니다.';
+      formMsg = '요청은 전송되지 않아요. 실제라면 ' + bagForm.co + ' ' + bagForm.who + '님께 ' + md(dates.start) + '–' + md(dates.end) + ' (' + r.p.n + '일) · ' + (r.t.lines.length) + '점 · 대여료 ' + won(r.t.total) + ' (예시) 요청이 접수됩니다.';
       m.className = 'form-msg good'; m.textContent = formMsg;
     }
   });

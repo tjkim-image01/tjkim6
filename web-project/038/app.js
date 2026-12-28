@@ -154,7 +154,7 @@
           <span class="pick__t">${w.code} · ${w.title}</span>
           <span class="pick__m">${w.year} · ${w.size}</span>
         </button>`).join('') +
-        `<p class="pick__note">${room}에 제안하는 작품 ${pick.length}점 · 액자는 색상 예시입니다.</p>`;
+        `<p class="pick__note">${room}에 제안하는 작품 ${pick.length}점 · 선택한 액자 색상으로 표시합니다.</p>`;
     };
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-k]');

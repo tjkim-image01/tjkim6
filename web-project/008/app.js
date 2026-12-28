@@ -1,6 +1,6 @@
 /* TJKIM COLLECTION · IMAGES — 기획안 008 샘플 (이미지 라이선스 아카이브)
-   Static, file:// safe. Data: ../assets/items-photo.js, ../assets/maps.js, ../assets/photo.js
-   Storage: localStorage (boards, cart, orders, quotes). No network calls of our own. */
+   Static, file:// safe. Data: catalog.js, ../assets/maps.js, ../assets/photo.js
+   Storage: localStorage (boards, cart). Inquiries and members: shop server DB through ../assets/account.js. */
 (function () {
   'use strict';
 
@@ -12,13 +12,13 @@
   const fmt = n => Number(n).toLocaleString('en-US');
   const won = n => '₩' + fmt(n);
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const newRequest = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
   const uid = p => p + '-' + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
   const store = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem('tj008.' + k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('tj008.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   };
 
-  const STATS = window.TJ_PHOTO_STATS || { total: 9136, withPhoto: 6245, photos: 20888 };
   const RAW = window.TJ_PHOTO_ITEMS || [];
   const MAPS = window.TMECCA_MAPS || [];
   const HAS_PHOTO = !!window.TJPhoto;
@@ -84,6 +84,7 @@
     return null;
   }
   function rightsOf(e) {
+    if (!e.nimg) return { ok: false, why: e.ambiguous ? '품번이 중복되어 사진을 확인하고 있습니다.' : '사진 연결 후 사용 가능 여부를 확인합니다.' };
     const text = e.title + ' ' + e.maker;
     for (const a of AUTHORS) {
       if (a.re.test(text)) {
@@ -130,7 +131,7 @@
     ENTRIES.push({
       no: it.no, cat: CAT[it.cat] ? it.cat : 'OBJECT', title: String(it.title || 'Untitled').trim(), maker: String(it.maker || '').trim(),
       year: String(it.year || '').trim(), yearNum: it.yearNum || null, size: it.size || '', cond: cleanCond(it.cond), desc: cleanDesc(it.desc),
-      kor: !!it.kor, img: Array.isArray(it.img) ? it.img : [], nimg: it.nimg || (it.img || []).length, tier: it.tier
+      recent: !!it.recent, added: !!it.added, ambiguous: !!it.ambiguous, kor: !!it.kor, img: Array.isArray(it.img) ? it.img : [], nimg: it.nimg || (it.img || []).length, tier: it.tier
     });
   });
   const BY_NO = new Map();
@@ -143,7 +144,12 @@
     if (!e.kor && /cor[eé]e|corea|korea|조선|한국/i.test(e.title)) e.kor = true;
     BY_NO.set(e.no, e);
   });
-  const COUNT = { cleared: ENTRIES.filter(e => e.r.ok).length };
+  const collection = ENTRIES.filter(e => !e.replica);
+  const recent = collection.filter(e => e.recent);
+  const added = collection.filter(e => e.added);
+  const photoCount = list => list.reduce((n, e) => n + e.img.length, 0);
+  const summary = `${fmt(collection.length)}개 품번 · 사진 연결 ${fmt(collection.filter(e => e.nimg).length)}점 · 사진 ${fmt(photoCount(collection))}장`;
+  $('#collectionStats').textContent = summary;
 
   // ---------- photos ----------
   const RATIO = new Map(); // learned aspect ratios (by Drive id / src)
@@ -156,7 +162,11 @@
   function imgHTML(e, idx, w, eager) {
     if (e.src) return `<img src="${esc(e.src)}" alt="${esc(e.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
     const id = e.img[idx || 0];
-    if (!id || !HAS_PHOTO) return '';
+    if (!id) return '';
+    if (id.startsWith('photos/')) {
+      return `<img src="${esc(id)}" alt="${esc(e.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" onerror="TJPhoto.onMissing(this)">`;
+    }
+    if (!HAS_PHOTO) return '';
     return TJPhoto.tag(id, { w: w || 480, alt: e.title, eager: !!eager });
   }
   function shortTitle(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; }
@@ -297,7 +307,7 @@
   let cart = loadCart();
 
   // ---------- search ----------
-  const S = { q: '', cat: new Set(), era: new Set(), rights: new Set(), kor: false, sort: 'best' };
+  const S = { q: '', cat: new Set(), era: new Set(), rights: new Set(), kor: false, photo: '', sort: 'best' };
   function parseQuery(q) {
     const toks = [];
     const re = /(?:"[^"]*"|[^\s"])+/g;
@@ -322,6 +332,10 @@
     return 0;
   }
   function passes(e, toks, skip) {
+    if (S.photo === 'recent' && !e.recent) return false;
+    if (S.photo === 'linked' && (e.replica || !e.nimg)) return false;
+    if (S.photo === 'added' && !e.added) return false;
+    if (S.photo === 'pending' && e.nimg) return false;
     if (skip !== 'cat' && S.cat.size && !S.cat.has(e.cat)) return false;
     if (skip !== 'era' && S.era.size && !S.era.has(e.era)) return false;
     if (skip !== 'rights' && S.rights.size && !S.rights.has(e.rk)) return false;
@@ -335,10 +349,11 @@
     for (const e of ENTRIES) if (passes(e, toks)) res.push(e);
     const score = e => toks.reduce((s, t) => s + matchTok(e, t), 0);
     const base = e => (e.r.ok ? 4 : 0) + (e.kor ? 2 : 0) + (e.replica ? 3 : 0) + Math.min(e.nimg, 6) * 0.3;
+    const priority = e => e.recent ? 2 : e.nimg ? 1 : 0;
     if (S.sort === 'old') res.sort((a, b) => (a.yearNum || 9999) - (b.yearNum || 9999));
     else if (S.sort === 'new') res.sort((a, b) => (b.yearNum || 0) - (a.yearNum || 0));
     else if (S.sort === 'photos') res.sort((a, b) => b.nimg - a.nimg);
-    else res.sort((a, b) => (score(b) * 2 + base(b)) - (score(a) * 2 + base(a)) || (hash(a.no) % 997) - (hash(b.no) % 997));
+    else res.sort((a, b) => priority(b) - priority(a) || (score(b) * 2 + base(b)) - (score(a) * 2 + base(a)) || (hash(a.no) % 997) - (hash(b.no) % 997));
     // facet counts (each group counted with the other groups applied)
     const fc = { cat: {}, era: {}, rights: {}, kor: 0 };
     for (const e of ENTRIES) {
@@ -355,6 +370,7 @@
     if (S.cat.size) p.set('cat', [...S.cat].join(','));
     if (S.era.size) p.set('era', [...S.era].join(','));
     if (S.rights.size) p.set('r', [...S.rights].join(','));
+    if (S.photo) p.set('photo', S.photo);
     if (S.kor) p.set('kor', '1');
     if (S.sort !== 'best') p.set('sort', S.sort);
     const s = p.toString();
@@ -366,6 +382,7 @@
     S.cat = new Set((p.get('cat') || '').split(',').filter(k => CAT[k]));
     S.era = new Set((p.get('era') || '').split(',').filter(k => ERAS.some(r => r.k === k)));
     S.rights = new Set((p.get('r') || '').split(',').filter(k => RIGHTS[k]));
+    S.photo = ['recent', 'linked', 'pending', 'added'].includes(p.get('photo')) ? p.get('photo') : '';
     S.kor = p.get('kor') === '1';
     S.sort = p.get('sort') || 'best';
   }
@@ -467,7 +484,7 @@
     return runSearch().res;
   }
 
-  // 구독 요금 안내 전용. 낱장 구매와 모의 결제 금액에는 적용하지 않는다.
+  // 구독 요금 안내 전용. 낱장 이미지 문의의 예시 금액에는 적용하지 않는다.
   const PLANS = [
     { name: 'Creator', fee: 50000, credit: 60000 },
     { name: 'Professional', fee: 150000, credit: 200000 },
@@ -495,7 +512,7 @@
       <div class="sec-head"><h2>Membership <span class="ko">월 구독</span></h2><a class="more" href="#/membership">구독 정책과 혜택 →</a></div>
       <p>매달 이미지 이용권을 모아 두었다가 책을 펴내거나 영상을 만들 때 한꺼번에 쓰세요.</p>
       ${planTable()}
-      <p class="small">비회원도 낱장 구매가 가능합니다. <a href="#/membership">6개월 선불 이용권과 기업·기관 연간 계약 안내 →</a></p>
+      <p class="small">비회원도 이미지를 낱장으로 문의할 수 있습니다. <a href="#/membership">6개월 선불 이용권과 기업·기관 연간 계약 안내 →</a></p>
     </div>`;
   }
 
@@ -547,13 +564,13 @@
         </section>
         <section>
           <h2>Other options <span class="ko">이용 방식과 문의</span></h2>
-          <p>비회원도 <a href="#/search">이미지를 낱장으로 구매</a>할 수 있습니다. 한 프로젝트에 집중할 때는 6개월 선불 이용권을, 여러 프로젝트를 진행하는 기업·기관은 연간 계약을 문의하세요.</p>
+          <p>비회원도 <a href="#/search">이미지를 골라 낱장으로 문의</a>할 수 있습니다. 한 프로젝트에 집중할 때는 6개월 선불 이용권을, 여러 프로젝트를 진행하는 기업·기관은 연간 계약을 문의하세요.</p>
           <div class="member-actions">
             <button type="button" class="btn ink" data-plan="월 구독">월 구독 문의</button>
             <button type="button" class="btn line" data-plan="6개월 선불 이용권">6개월 선불권 문의</button>
             <button type="button" class="btn line" data-plan="기업·기관 연간 계약">기업·기관 연간 계약 문의</button>
           </div>
-          <p class="small mute">정책 안내 시안입니다. 실제 결제, 이용권 지급 및 문의 전송은 이루어지지 않습니다.</p>
+          <p class="small mute">이 사이트에서는 결제하지 않습니다. 문의를 남기시면 이메일로 답변드립니다.</p>
         </section>
       </div>`;
     const choice = $('#planChoice'), months = $('#planMonths');
@@ -578,20 +595,29 @@
       return `<a class="topic" href="${topicHash(t)}"><span class="topic-img${t.cover ? '' : ' dark'}" data-ph><span class="fb"><span class="fb-big">${esc(t.ko)}</span></span>${cover}</span>` +
         `<span class="topic-txt"><b>${esc(t.en)}</b><span class="ko">${esc(t.ko)}</span><span class="num mute">${fmt(res.length)} images</span></span></a>`;
     }).join('');
-    S.q = ''; S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false;
+    S.q = ''; S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false; S.photo = '';
     view.innerHTML = `
       <section class="hero">
         <div class="hero-in">
-          <p class="eyebrow">Image licensing for publishers, broadcasters, textbooks & design · 사진 사용권</p>
+          <p class="eyebrow">Image licensing for researchers, publishers, broadcasters &amp; museums · 사진 사용권</p>
           <h1>Old images of Korea, <span class="nowrap">ready to license.</span></h1>
-          <p class="hero-ko">한국을 그린 옛 이미지 6,000점에서 찾기</p>
+          <p class="hero-ko">한국을 그린 옛 지도와 판화, 책 속 이미지 찾기</p>
+          <div class="hero-academic">
+            <span class="acad-badge">학술용 무료 · FREE</span>
+            <p>논문 · 학회 발표 · 학술서 등 <b>학술 목적은 출처만 표기하면 무료</b>로 이용하실 수 있습니다. <a href="#/guide" data-jump="g-policy">안내 보기 →</a></p>
+          </div>
           <form class="big-search" id="heroSearch" role="search" autocomplete="off">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input id="heroQ" type="search" placeholder="Try “Corea 1700s”, “삐라”, “Quelpaert”, “Seoul postcard”" aria-label="Search images">
             <button type="submit" class="btn ink">Search</button>
           </form>
-          <p class="hero-stats num">${fmt(STATS.withPhoto)} items photographed · ${fmt(STATS.photos)} photos · ${fmt(ENTRIES.length)} in this sample · ${fmt(COUNT.cleared)} cleared for licensing</p>
+          <p class="hero-stats num">${summary}</p>
         </div>
+      </section>
+      <section class="wrap">
+        <div class="sec-head"><h2>New photos <span class="ko">새로 올린 사진</span></h2><a class="more" href="#/search?photo=recent">신규 사진 보기 →</a></div>
+        <p class="note">12월 26일 폴더에서 확인한 소장품 ${recent.length}점의 사진 ${photoCount(recent)}장입니다. <a href="#/search?photo=added">12월 27일 목록에 추가된 품번 ${added.length}개 보기 →</a></p>
+        <div id="gRecent"></div>
       </section>
       <section class="wrap">
         <div class="sec-head"><h2>Popular topics <span class="ko">인기 주제</span></h2></div>
@@ -600,11 +626,6 @@
       <section class="wrap">
         <div class="sec-head"><h2>Featured plates <span class="ko">대표 도판</span></h2><a class="more" href="#/search?q=repl">All 16 →</a></div>
         <div id="gFeat"></div>
-      </section>
-      <section class="wrap">
-        <div class="sec-head"><h2>Recently photographed <span class="ko">새로 찍은 사진</span></h2><a class="more" href="#/search?r=ok&kor=1">Browse cleared Korea images →</a></div>
-        <p class="note">Collection photos live on the owner's Google Drive and appear only in a signed-in browser; elsewhere each one shows as a text card of the same size. 소장품 사진은 드라이브 권한이 있는 브라우저에서만 보입니다.</p>
-        <div id="gRecent"></div>
       </section>
       <section class="wrap who">
         <div class="sec-head"><h2>Who licenses here <span class="ko">누가 쓰나</span></h2></div>
@@ -618,23 +639,22 @@
       <section class="wrap fees">
         <div class="sec-head"><h2>Fees <span class="ko">요금</span></h2><a class="more" href="#/guide" data-jump="g-policy">Pricing policy 요금 정책 →</a></div>
         <div class="fee-strip num">
-          <div><span>Academic 학술</span><b>${FREE_LABEL}</b><em>With credit · 출처 표기 시</em></div>
+          <div class="fee-free"><span>Academic 학술</span><b>${FREE_LABEL}</b><em>논문 · 학회 · 학술서 · 출처 표기 시 전액 무료</em></div>
           <div><span>Book interior 책 본문</span><b>from ${won(MIN_FEE)}</b><em>Korea ${won(BASE)} · world ${won(BASE * 2)}</em></div>
           <div><span>Book cover 책 표지</span><b>${won(BASE * 2.5)}</b><em>Korea, standard rarity · 국내 · 보통 등급</em></div>
           <div><span>Volume 묶음</span><b>${Math.round(VOLUME[1][1] * 100)}–${Math.round(VOLUME[0][1] * 100)}% off</b><em>${VOLUME[1][0]}+ images · 장 이상</em></div>
         </div>
-        <p class="small mute">Example fees for the proposal, VAT excluded — the fee follows use, territory and the rarity of the image. 예시 요금 · VAT 별도.</p>
+        <p class="small mute">Example fees, VAT excluded — the fee follows use, territory and the rarity of the image. 예시 요금 · VAT 별도.</p>
         ${membershipSummary()}
       </section>`;
     makeGrid($('#gFeat'), ENTRIES.filter(e => e.replica), { page: 16, rowH: W => W < 560 ? 150 : 240 });
-    const recent = ENTRIES.filter(e => !e.replica && e.r.ok && e.kor && e.nimg >= 3).sort((a, b) => hash(a.no) - hash(b.no)).slice(0, 24);
-    makeGrid($('#gRecent'), recent, { page: 24 });
+    makeGrid($('#gRecent'), recent, { page: 8, rowH: W => W < 560 ? 160 : 270 });
     if (window.innerWidth < 560) $('#heroQ').placeholder = 'Corea 1700s, 삐라, Seoul…';
     $('#heroSearch').addEventListener('submit', ev => { ev.preventDefault(); goSearch($('#heroQ').value); });
   }
 
   function goSearch(q) {
-    S.q = (q || '').trim(); S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false; S.sort = 'best';
+    S.q = (q || '').trim(); S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false; S.photo = ''; S.sort = 'best';
     location.hash = searchHash();
   }
 
@@ -642,6 +662,14 @@
     const chk = (group, k, label, ko, n, on) =>
       `<label class="fopt${n ? '' : ' zero'}"><input type="checkbox" data-f="${group}" value="${k}"${on ? ' checked' : ''}><span>${label}${ko ? ` <em>${ko}</em>` : ''}</span><i class="num">${fmt(n || 0)}</i></label>`;
     return `
+      <div class="fgroup"><h3>Photos <span class="ko">사진 연결</span></h3>
+        <select id="photoFilter" aria-label="사진 연결 상태">
+          <option value="">전체 소장품과 영인본</option>
+          <option value="added">12월 27일 신규 품번</option>
+          <option value="recent">12월 26일 신규 사진</option>
+          <option value="linked">사진 연결됨 (영인본 제외)</option>
+          <option value="pending">사진 연결 대기</option>
+        </select></div>
       <div class="fgroup"><h3>Type <span class="ko">종류</span></h3>${Object.keys(CAT).map(k => chk('cat', k, CAT[k].en, CAT[k].ko, fc.cat[k], S.cat.has(k))).join('')}</div>
       <div class="fgroup"><h3>Period <span class="ko">시대</span></h3>${ERAS.map(r => chk('era', r.k, r.en, r.ko, fc.era[r.k], S.era.has(r.k))).join('')}</div>
       <div class="fgroup"><h3>Usage rights <span class="ko">사용 가능 범위</span></h3>
@@ -693,7 +721,9 @@
     $('#resSearch').addEventListener('submit', ev => { ev.preventDefault(); S.q = $('#resQ').value; refreshSearch(true); $('#resQ').blur(); });
     $('#sortSel').addEventListener('change', () => { S.sort = $('#sortSel').value; refreshSearch(true); });
     $('#filters').addEventListener('change', ev => {
-      const i = ev.target; if (!i.dataset.f) return;
+      const i = ev.target;
+      if (i.id === 'photoFilter') { S.photo = i.value; refreshSearch(true); return; }
+      if (!i.dataset.f) return;
       if (i.dataset.f === 'kor') S.kor = i.checked;
       else { const set = S[i.dataset.f]; i.checked ? set.add(i.value) : set.delete(i.value); }
       refreshSearch(true);
@@ -705,15 +735,17 @@
     const { res, fc } = runSearch();
     curRes = res;
     $('#facets').innerHTML = facetHTML(fc);
+    $('#photoFilter').value = S.photo;
     const ok = res.filter(e => e.r.ok).length;
-    $('#resCount').innerHTML = `<b class="num">${fmt(res.length)}</b> ${res.length === 1 ? 'image' : 'images'}${S.q ? ` for “${esc(S.q)}”` : ''} <span class="mute">· <span class="num">${fmt(ok)}</span> cleared 사용 가능 · <span class="num">${fmt(res.length - ok)}</span> rights check</span>`;
+    $('#resCount').innerHTML = `<b class="num">${fmt(res.length)}</b> ${res.length === 1 ? 'item' : 'items'}${S.q ? ` for “${esc(S.q)}”` : ''} <span class="mute">· <span class="num">${fmt(ok)}</span> cleared 사용 가능 · <span class="num">${fmt(res.length - ok)}</span> rights check</span>`;
     const chips = [];
     if (S.q) chips.push(['q', '', `“${S.q}”`]);
     S.cat.forEach(k => chips.push(['cat', k, CAT[k].en]));
     S.era.forEach(k => chips.push(['era', k, ERAS.find(r => r.k === k).en]));
     S.rights.forEach(k => chips.push(['rights', k, RIGHTS[k].en]));
+    if (S.photo) chips.push(['photo', '', $('#photoFilter').selectedOptions[0].textContent]);
     if (S.kor) chips.push(['kor', '', 'Korea-related']);
-    const nf = S.cat.size + S.era.size + S.rights.size + (S.kor ? 1 : 0);
+    const nf = S.cat.size + S.era.size + S.rights.size + (S.kor ? 1 : 0) + (S.photo ? 1 : 0);
     $('#fN').textContent = nf ? '(' + nf + ')' : '';
     $('#chips').innerHTML = chips.map(c => `<button type="button" class="chip" data-chip="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])} <span aria-hidden="true">×</span></button>`).join('') +
       (S.q && synOf(norm(S.q.trim())) ? `<span class="syn-note">Also searching: ${esc(synOf(norm(S.q.trim())).join(' · '))}</span>` : '');
@@ -747,12 +779,12 @@
     setNav('item');
     SEL = newSel();
     const thumbs = e.src ? [`<button type="button" class="thumb on" data-ph data-idx="0"><span class="fb"><span class="fb-meta">1</span></span><img src="${esc(e.src)}" alt="" loading="lazy"></button>`]
-      : e.img.map((id, i) => `<button type="button" class="thumb${i ? '' : ' on'}" data-ph data-idx="${i}" aria-label="Photo ${i + 1}"><span class="fb"><span class="fb-meta num">${i + 1}</span></span>${TJPhoto.tag(id, { w: 200, alt: '' })}</button>`);
-    const extra = !e.src && e.nimg > e.img.length ? `<span class="thumb-more num">+${e.nimg - e.img.length} more in ledger</span>` : '';
+      : e.img.map((id, i) => `<button type="button" class="thumb${i ? '' : ' on'}" data-ph data-idx="${i}" aria-label="Photo ${i + 1}"><span class="fb"><span class="fb-meta num">${i + 1}</span></span>${imgHTML(e, i, 200)}</button>`);
+    const extra = !e.replica && e.nimg ? `<span class="thumb-more num">${e.recent ? '12월 26일 신규 사진' : '10월 16일 기존 사진'}</span>` : '';
     const rk = e.r.ok ? 'ok' : 'check';
     const back = curRes.length ? searchHash() : '#/search';
-    const desc = e.desc ? esc(e.desc) : '<span class="mute">No description in the sample ledger. 설명 없음.</span>';
-    const similar = ENTRIES.filter(x => x !== e && x.cat === e.cat && x.era === e.era && x.kor === e.kor).sort((a, b) => (hash(a.no + no) % 1000) - (hash(b.no + no) % 1000)).slice(0, 12);
+    const desc = e.desc ? esc(e.desc) : '<span class="mute">No description available. 설명 없음.</span>';
+    const similar = ENTRIES.filter(x => x.nimg && x !== e && x.cat === e.cat && x.era === e.era && x.kor === e.kor).sort((a, b) => (hash(a.no + no) % 1000) - (hash(b.no + no) % 1000)).slice(0, 12);
     view.innerHTML = `
       <div class="wrap detail">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="${back}">← Results</a><span>/</span><a href="#/search?cat=${e.cat}">${esc(CAT[e.cat].en)}</a><span>/</span><span class="num">${esc(e.no)}</span></nav>
@@ -760,13 +792,13 @@
           <section class="d-left">
             <div class="preview${e.src || e.img.length ? '' : ' nophoto'}" data-ph id="preview">
               <span class="fb pv-fb"><span class="fb-cat">${esc(CAT[e.cat].en)} · ${esc(CAT[e.cat].ko)}</span><span class="fb-title">${esc(shortTitle(e.title, 140))}</span>
-                <span class="fb-note">Preview photo is on the collection's Google Drive and shows only in a signed-in browser. 미리보기 사진은 소장자 드라이브 권한이 있는 브라우저에서만 보입니다.</span></span>
+                <span class="fb-note">${e.nimg ? '사진을 불러오지 못했습니다. 드라이브 접근 권한을 확인해 주세요.' : e.ambiguous ? '같은 품번에 여러 자료가 있어 사진을 연결하지 않았습니다.' : '아직 연결된 사진이 없습니다.'}</span></span>
               <div class="pv-img" id="pvImg">${imgHTML(e, 0, 1600, true)}</div>
               ${wmHTML()}
-              <span class="pv-tag">Watermarked preview · 미리보기</span>
+              ${e.nimg ? '<span class="pv-tag">Watermarked preview · 미리보기</span>' : ''}
             </div>
             <div class="thumbs" id="thumbs">${thumbs.join('')}${extra}</div>
-            <p class="small mute">Screen preview up to 1,600 px with watermark. Licensed files are delivered without watermark at the size of the chosen licence (downloads in stage 3).</p>
+            ${e.nimg ? '<p class="small mute">Watermarked preview · 미리보기용 사진입니다.</p>' : ''}
           </section>
           <aside class="d-right">
             <p class="itemno num">Item No. <b>${esc(e.no)}</b></p>
@@ -797,7 +829,7 @@
           <div id="gSim"></div>
         </section>
       </div>`;
-    renderLic(e);
+    if (e.nimg) renderLic(e);
     if (similar.length) makeGrid($('#gSim'), similar, { page: 12 });
     const pv = $('#preview');
     pv.addEventListener('contextmenu', ev => { ev.preventDefault(); toast('Preview is watermarked — license the image for the clean file. 미리보기는 저장할 수 없습니다.'); });
@@ -823,6 +855,7 @@
       : pr.steps.map(s => `${esc(s[0])} <span class="mute">${esc(s[1])}</span>`).join(' ') + ` · ≈ US$${fmt(Math.round(pr.total / 1400))}`;
     $('#lic').innerHTML = `
       <h2 class="lic-h">Choose a licence <span class="ko">사용권 선택</span></h2>
+      <p class="lic-free-note"><span class="acad-badge">학술용 무료</span> 논문 · 학회 발표 · 학술서 등 학술 목적은 출처 표기 시 무료로 이용하실 수 있습니다.</p>
       <div class="lic-types" role="radiogroup" aria-label="Licence type">
         ${LIC_ORDER.map(k => `<label class="ltype${SEL.type === k ? ' on' : ''}"><input type="radio" name="ltype" value="${k}"${SEL.type === k ? ' checked' : ''}>
           <b>${LIC[k].en}</b><span class="ko">${LIC[k].ko}${k === 'academic' ? ' · 학술용 출처 표기 시 무료' : ''}</span><span class="lt-res num">${LIC[k].res}</span></label>`).join('')}
@@ -836,12 +869,12 @@
         <label>Term 기간<select data-sel="period"${L.fixedPeriod ? ' disabled' : ''}>${L.fixedPeriod ? '<option>No time limit 기간 제한 없음</option>' : opt(PERIOD, SEL.period)}</select></label>
         ${P.u ? `<label>Use 사용 회차<select data-sel="use">${opt(USE, SEL.use)}</select></label>` : ''}
       </div>
-      ${L.flat || L.quote ? '' : `<p class="rar"><span class="rar-b r${rk}">Rarity ${rk} · ${R.ko}</span><span>${esc(R.note)} <b class="num">× ${R.x}</b> <span class="mute">(sample: estimated from the ledger 장부 기준 추정)</span></span></p>`}
+      ${L.flat || L.quote ? '' : `<p class="rar"><span class="rar-b r${rk}">Rarity ${rk} · ${R.ko}</span><span>${esc(R.note)} <b class="num">× ${R.x}</b> <span class="mute">(estimated from the ledger 장부 기준 추정)</span></span></p>`}
       <div class="price">
         <div class="price-top"><span>Example fee <b class="ko">요금 예시</b></span><span class="price-val num">${blocked && pr.free ? '권리 확인 필요' : pr.quote ? 'By quote 견적' : pr.free ? FREE_LABEL : won(pr.total)}</span></div>
         <p class="price-calc num">${calc}</p>
         ${pr.floored ? `<p class="price-calc">Minimum fee per image ${won(MIN_FEE)}. 1건 최저 요금.</p>` : ''}
-        <p class="price-warn">${pr.free ? (blocked ? '' : '아래에서 이 이미지의 출처를 복사하세요.') : '예시 금액 — 확정 요금이 아닙니다. Sample pricing for the proposal only, VAT excluded.'} <a href="#/guide" data-jump="g-policy">How fees work 요금 정책 →</a> · <a href="#/membership">월 구독 안내 →</a></p>
+        <p class="price-warn">${pr.free ? (blocked ? '' : '아래에서 이 이미지의 출처를 복사하세요.') : '예시 금액 — 확정 요금이 아닙니다. Estimated fees exclude VAT.'} <a href="#/guide" data-jump="g-policy">How fees work 요금 정책 →</a> · <a href="#/membership">월 구독 안내 →</a></p>
       </div>
       <div class="buy">
         <button type="button" class="btn blue" id="addCart"${blocked || pr.quote ? ' disabled aria-describedby="buyWhy"' : ''}>Add to cart <span class="ko">장바구니</span></button>
@@ -900,8 +933,8 @@
     }).join('');
     const t = cartTotals();
     foot.innerHTML = `${totalsHTML(t)}
-      <a class="btn blue wide" href="#/checkout" data-close-cart>${t.total ? 'Checkout 결제하기' : 'Free licence 무료 이용'}</a>
-      <p class="small mute">Sample only — no payment is taken. 시안: 실제 결제 없음.</p>`;
+      <a class="btn blue wide" href="#/checkout" data-close-cart>${t.total ? 'Purchase inquiry 구매 문의하기' : 'Free use inquiry 무료 이용 문의하기'}</a>
+      <p class="small mute">사이트에서는 결제하지 않습니다. 문의를 남기시면 이메일로 답변드립니다. No payment is taken here.</p>`;
   }
   function fallbackMini(e) { return `<span class="fb"><span class="fb-meta">${esc(CAT[e.cat].ko)}</span></span>`; }
   function openCart() { renderCart(); $('#cart').classList.add('open'); $('#cart').setAttribute('aria-hidden', 'false'); $('#scrim').hidden = false; }
@@ -913,81 +946,123 @@
     const t = cartTotals();
     view.innerHTML = `
       <div class="wrap checkout">
-        <h1 class="page-h">${t.total ? 'Checkout 결제' : 'Academic use 학술용 무료 이용'}</h1>
-        <p class="note">${t.total ? 'Mock checkout for the proposal — nothing is sent or charged. 시안용 모의 결제입니다.' : 'No payment needed. 출처를 표시해 주세요. 시안에서는 신청 정보가 전송되지 않습니다.'}</p>
+        <h1 class="page-h">${t.total ? 'Purchase inquiry 이미지 구매 문의' : 'Academic use 학술용 무료 이용 문의'}</h1>
+        <p class="note">${t.total ? '문의를 남기시면 사용 권리와 최종 금액을 확인해 이메일로 답변드립니다. 이 사이트에서는 결제하지 않습니다. No payment is taken here.' : '출처를 표시하면 무료로 쓰실 수 있습니다. 문의를 남기시면 이메일로 답변드립니다. No payment needed.'}</p>
+        <div class="co-member" id="coMember"></div>
         <div class="co-grid">
           <form class="co-form" id="coForm" novalidate>
             <fieldset><legend>Licensee 사용자</legend>
-              <label>Full name 이름 *<input name="name" required autocomplete="name"></label>
-              <label>Organisation 회사·기관<input name="org" autocomplete="organization"></label>
-              <label>Email 이메일 *<input name="email" type="email" required autocomplete="email"></label>
+              <label>Full name 이름 *<input name="name" required autocomplete="name" maxlength="60"></label>
+              <label>Organisation 회사·기관<input name="org" autocomplete="organization" maxlength="120"></label>
+              <label>Email 이메일 *<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+              <label>Phone 전화번호<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
               <label>Country 국가<select name="country"><option>Korea 대한민국</option><option>Japan</option><option>United States</option><option>United Kingdom</option><option>France</option><option>Germany</option><option>Other</option></select></label>
             </fieldset>
             <fieldset><legend>Project 사용처</legend>
-              <label>Project / publication title 프로젝트명 *<input name="project" required placeholder="e.g. Middle-school history textbook, ch. 4"></label>
-              <label>Notes 메모<textarea name="notes" rows="3" placeholder="Page size, crop, broadcast date…"></textarea></label>
+              <label>Project / publication title 프로젝트명 *<input name="project" required maxlength="200" placeholder="e.g. Middle-school history textbook, ch. 4"></label>
+              <label>Requests 요청 사항<textarea name="notes" rows="8" maxlength="3000" placeholder="필요한 내용을 자유롭게 적어 주세요.&#10;예) 실을 크기와 위치, 잘라 쓸 부분, 필요한 파일 크기, 받아야 하는 날짜, 방송 · 출간 일정, 세금계산서"></textarea></label>
             </fieldset>
-            ${t.total ? `<fieldset><legend>Payment 결제 방식</legend>
-              <label class="radio"><input type="radio" name="pay" value="card" checked> Card — mock 카드 (시안)</label>
-              <label class="radio"><input type="radio" name="pay" value="invoice"> Invoice / tax bill 세금계산서</label>
-              <p class="small mute">No card details are collected in this sample. Stage 2 would hand over to a payment provider.</p>
-            </fieldset>` : ''}
             <label class="radio agree"><input type="checkbox" name="agree" required> I agree to the licence terms and will credit <code>© TJKIM COLLECTION (Item No.)</code> *</label>
+            <label class="radio agree"><input type="checkbox" name="privacy" required> 문의 확인과 답변을 위해 위에 적은 정보를 매장에서 저장하고 담당자에게 이메일로 전달하는 데 동의합니다. *</label>
             <p class="form-err" id="coErr" role="alert"></p>
-            <button type="submit" class="btn blue wide">${t.total ? 'Place mock order 모의 주문' : 'Confirm 무료 이용 확인 (시안)'} · <span class="num">${won(t.total)}</span></button>
+            <button type="submit" class="btn blue wide">${t.total ? 'Send inquiry 구매 문의하기' : 'Send inquiry 무료 이용 문의하기'}</button>
           </form>
           <aside class="co-sum">
-            <h2>Order summary <span class="ko">주문 내역</span></h2>
+            <h2>Selected images <span class="ko">선택한 이미지</span></h2>
             ${cart.map(l => `<div class="sum-line"><div><b>${esc(shortTitle(l.title, 60))}</b><span class="small mute num">${esc(l.no)} · ${esc(l.lic)}</span><span class="small mute">${esc(l.media)} · ${esc(l.qty)} · ${esc(l.period)}</span></div><span class="num">${won(l.price)}</span></div>`).join('')}
             ${totalsHTML(t)}
           </aside>
         </div>
       </div>`;
-    $('#coForm').addEventListener('submit', ev => {
+    paintMember();
+    $('#coForm').addEventListener('submit', async ev => {
       ev.preventDefault();
-      const f = ev.target, err = [];
+      const f = ev.target, err = [], submit = $('button[type=submit]', f);
+      if (submit.disabled) return;
       $$('.invalid', f).forEach(x => x.classList.remove('invalid'));
       ['name', 'email', 'project'].forEach(n => { if (!f[n].value.trim()) { err.push(n); f[n].classList.add('invalid'); } });
       if (f.email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { err.push('email'); f.email.classList.add('invalid'); }
-      if (!f.agree.checked) err.push('agree');
-      if (err.length) { $('#coErr').textContent = 'Please fill the required fields' + (err.includes('agree') ? ' and accept the licence terms' : '') + '. 필수 항목을 확인해 주세요.'; return; }
-      const order = { id: 'TJL-' + new Date().getFullYear() + '-' + String(hash(Date.now() + f.email.value) % 100000).padStart(5, '0'), date: new Date().toISOString().slice(0, 10),
-        buyer: { name: f.name.value.trim(), org: f.org.value.trim(), email: f.email.value.trim(), country: f.country.value, project: f.project.value.trim(), pay: t.total ? f.pay.value : 'free' },
-        lines: cart.slice(), totals: t };
-      const orders = store.get('orders', []); orders.push(order); store.set('orders', orders);
-      cart = []; saveCart();
-      location.hash = '#/order/' + order.id;
+      if (!f.agree.checked || !f.privacy.checked) err.push('agree');
+      if (err.length) { $('#coErr').textContent = '필수 항목' + (err.includes('agree') ? '과 동의 칸' : '') + '을 확인해 주세요. Please fill the required fields' + (err.includes('agree') ? ' and tick both boxes' : '') + '.'; return; }
+      $('#coErr').textContent = '';
+      submit.disabled = true;
+      // 같은 문의를 두 번 눌러도 한 번만 접수되도록, 접수가 끝날 때까지 같은 번호를 쓴다.
+      requestId = requestId || newRequest();
+      const sent = cart.slice(), totals = cartTotals();
+      try {
+        const { number } = await window.TJAccount.api('orders', {
+          shop: '008', request: requestId, agree: true, name: f.name.value, email: f.email.value, phone: f.phone.value, org: f.org.value, country: f.country.value,
+          project: f.project.value, note: f.notes.value, total: totals.total,
+          items: sent.map(l => ({ no: l.no, option: [l.lic, l.media, l.qty, l.period].join(' · '), price: l.price }))
+        });
+        receipt = { number, created: new Date().toISOString(), status: '접수', member: !!window.TJAccount.state.user, email: f.email.value.trim(), note: f.notes.value.trim(),
+          items: sent.map(l => ({ no: l.no, title: l.title, frame: [l.lic, l.media, l.qty, l.period].join(' · '), price: l.price })),
+          extra: [['문의 종류', totals.total ? '이미지 구매 문의' : '학술용 무료 이용 문의'], ['사용처', f.project.value.trim()], ['회사 · 기관', f.org.value.trim()], ['화면에 표시된 예시 금액', totals.total ? won(totals.total) + ' (부가세 포함)' : '무료']].filter(r => r[1]) };
+        requestId = '';
+        cart = cart.filter(l => !sent.includes(l)); saveCart();
+        window.TJAccount.refresh();
+        if (f.isConnected) location.hash = '#/order/' + number;
+      } catch (e) {
+        // 접수 내용을 고친 뒤 다시 보내는 경우에는 새 번호로 접수한다.
+        if (/이미 접수한/.test(e.message)) requestId = '';
+        $('#coErr').textContent = e.message;
+        submit.disabled = false;
+      }
     });
+  }
+  let requestId = '', receipt = null;
+
+  // 구매 문의 화면의 회원 안내. 로그인하면 이름 · 이메일을 채우고 이메일을 잠근다.
+  function paintMember() {
+    const box = $('#coMember'), f = $('#coForm');
+    if (!box || !f) return;
+    const { ready, available, user } = window.TJAccount.state;
+    box.hidden = !ready;
+    if (!ready) return;
+    if (!available) box.innerHTML = '<p>지금은 문의를 접수할 수 없습니다. 잠시 후 다시 열어 주세요. Inquiries are unavailable right now.</p>';
+    else if (user) box.innerHTML = `<p><b>${esc(user.name)}</b> 님으로 문의합니다. 문의 내역은 회원 메뉴에서 볼 수 있습니다.</p><button type="button" class="btn line sm" data-account="orders">내 문의</button>`;
+    else box.innerHTML = '<p>로그인하면 이름과 이메일이 자동으로 채워지고 문의 내역을 다시 볼 수 있습니다. 비회원도 문의할 수 있습니다.</p><span><button type="button" class="btn ink sm" data-account="login">로그인</button> <button type="button" class="btn line sm" data-account="signup">회원가입</button></span>';
+    if (user) { f.name.value = f.name.value || user.name; f.phone.value = f.phone.value || user.phone || ''; f.email.value = user.email; }
+    f.email.readOnly = !!user;
   }
 
   function renderOrder(id) {
     setNav('checkout');
-    const o = store.get('orders', []).find(x => x.id === id);
-    if (!o) { view.innerHTML = `<div class="wrap narrow empty"><b>Order not found.</b></div>`; return; }
+    const account = window.TJAccount.state;
+    const o = receipt && receipt.number === id ? receipt : account.orders.find(x => x.number === id);
+    if (!o) {
+      view.innerHTML = account.ready
+        ? `<div class="wrap narrow empty"><b>문의 내역을 볼 수 없습니다.</b><p>회원으로 접수한 문의는 로그인하면 볼 수 있습니다. 비회원 문의는 문의번호로 매장에 문의해 주세요.</p>${account.available && !account.user ? '<button type="button" class="btn ink" data-account="login">로그인</button>' : '<a class="btn line" href="#/search">이미지 찾기</a>'}</div>`
+        : '<div class="wrap narrow empty" role="status">불러오는 중…</div>';
+      return;
+    }
+    const member = o.member || (account.user && o !== receipt);
     view.innerHTML = `
       <div class="wrap narrow order">
         <div class="ok-mark" aria-hidden="true">✓</div>
-        <h1 class="page-h">Order received <span class="ko">주문 완료 (모의)</span></h1>
-        <p>Thank you, ${esc(o.buyer.name)}. Order <b class="num">${esc(o.id)}</b> · ${esc(o.date)} · ${o.buyer.pay === 'free' ? 'Free academic use 학술용 무료' : o.buyer.pay === 'invoice' ? 'invoice to follow' : 'mock card payment'}. Nothing was charged — this is a proposal sample.</p>
-        ${o.lines.map(l => `
+        <h1 class="page-h">Inquiry received <span class="ko">문의가 접수되었습니다</span></h1>
+        <p>문의번호 <b class="num">${esc(o.number)}</b> · ${new Date(o.created).toLocaleDateString('ko-KR')} · ${esc(o.status)}</p>
+        <p>사용 권리와 최종 금액을 확인한 뒤 이메일로 직접 답변드립니다.${member ? '' : ' 비회원 문의는 이 화면을 닫으면 다시 볼 수 없으니 문의번호를 보관해 주세요.'}</p>
+        ${o.items.map(l => `
           <article class="cert">
-            <header><span>LICENCE CERTIFICATE · 사용권 증서</span><span class="num">${esc(o.id)}</span></header>
+            <header><span>IMAGE INQUIRY · 이미지 문의</span><span class="num">${esc(o.number)}</span></header>
             <dl>
-              <div><dt>Licensee 사용자</dt><dd>${esc(o.buyer.name)}${o.buyer.org ? ' · ' + esc(o.buyer.org) : ''}</dd></div>
-              <div><dt>Project 사용처</dt><dd>${esc(o.buyer.project)}</dd></div>
               <div><dt>Image 이미지</dt><dd><span class="num">${esc(l.no)}</span> — ${esc(shortTitle(l.title, 90))}</dd></div>
-              <div><dt>Licence 사용권</dt><dd>${esc(l.lic)} · ${esc(l.media)}</dd></div>
-              <div><dt>Scope 범위</dt><dd>${esc(l.qty)} · ${esc(l.period)} · file ${esc(l.res)}</dd></div>
+              <div><dt>Licence 사용 조건</dt><dd>${esc(l.frame)}</dd></div>
               <div><dt>Fee 요금 (예시)</dt><dd class="num">${l.price ? won(l.price) + ' + VAT' : FREE_LABEL}</dd></div>
               <div><dt>Credit line 출처</dt><dd><code>© TJKIM COLLECTION (${esc(l.no)})</code></dd></div>
             </dl>
-            <footer><button type="button" class="btn line sm" disabled title="Stage 3">Download original — stage 3</button><button type="button" class="btn line sm" disabled title="Stage 3">Certificate PDF — stage 3</button></footer>
           </article>`).join('')}
-        <p class="total-line num">${o.totals.disc ? `Volume discount ${Math.round(o.totals.rate * 100)}%: − ${won(o.totals.disc)} · ` : ''}${o.totals.total ? `Total paid (example): <b>${won(o.totals.total)}</b> incl. VAT` : ACADEMIC_POLICY}</p>
-        <p class="small mute">Stage 3 adds the download link to the Drive original and a PDF certificate (plan §6). 원본 내려받기는 3단계에서 지원합니다.</p>
-        <p><a class="btn ink" href="#/search">Continue browsing</a> <button type="button" class="btn line" onclick="window.print()">Print</button></p>
+        <article class="cert"><dl>${o.extra.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${o.note ? `<div><dt>요청 사항</dt><dd>${esc(o.note)}</dd></div>` : ''}</dl></article>
+        <p>${member ? '<button type="button" class="btn ink" data-account="orders">내 문의 보기</button> ' : ''}<a class="btn line" href="#/search">Continue browsing 더 둘러보기</a> <button type="button" class="btn line" onclick="window.print()">Print</button></p>
       </div>`;
   }
+  document.addEventListener('tj-account', () => {
+    paintMember();
+    const id = location.hash.match(/^#\/order\/(.+)$/);
+    if (id && !$('.order', view)) renderOrder(decodeURIComponent(id[1]));
+  });
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-account]'); if (b) window.TJAccount.open(b.dataset.account); });
 
   // ---------- lightbox boards ----------
   function boardMosaic(b) {
@@ -1094,27 +1169,40 @@
       box => box.querySelector('#mYes').addEventListener('click', () => { closeModal(); yes(); }));
   }
   function openQuote(e, bulk, membership = '') {
-    const lb = e ? selLabels(SEL) : null;
+    const lb = e ? selLabels(SEL) : null, user = window.TJAccount.state.user;
     openModal(`
       <div class="m-head"><h2 id="modalTitle">${membership ? esc(membership) + ' 문의' : bulk ? 'Volume & contract inquiry <span class="ko">대량 계약 문의</span>' : 'Request a quote <span class="ko">견적 요청</span>'}</h2><button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button></div>
       ${e ? `<div class="q-item"><span class="num">${esc(e.no)}</span> — ${esc(shortTitle(e.title, 80))}<br><span class="small mute">${esc(lb.lic)} · ${esc(lb.media)} · ${esc(lb.qty)} · ${esc(lb.period)}</span>
         ${e.r.ok ? '' : `<br><span class="badge check">Rights check · 권리 확인 필요</span> <span class="small mute">We confirm the rights holder before quoting.</span>`}</div>` : ''}
       <form id="mQuote" class="stack" novalidate>
-        <label>Name 이름 *<input name="name" required></label>
-        <label>Email 이메일 *<input name="email" type="email" required></label>
-        <label>Organisation 회사·기관<input name="org"></label>
-        <label>Tell us about the use 사용 내용<textarea name="msg" rows="3" placeholder="${membership ? '필요한 자료와 사용 일정 등을 알려 주세요.' : bulk ? 'Number of images, territory, term…' : 'Print run, placement, deadline…'}"></textarea></label>
+        <label>Name 이름 *<input name="name" required autocomplete="name" maxlength="60" value="${esc(user && user.name)}"></label>
+        <label>Email 이메일 *<input name="email" type="email" required autocomplete="email" maxlength="254" value="${esc(user && user.email)}"${user ? ' readonly' : ''}></label>
+        <label>Phone 전화번호<input name="phone" type="tel" autocomplete="tel" maxlength="30" value="${esc(user && user.phone)}"></label>
+        <label>Organisation 회사·기관<input name="org" autocomplete="organization" maxlength="120"></label>
+        <label>Requests 요청 사항<textarea name="msg" rows="7" maxlength="3000" placeholder="필요한 내용을 자유롭게 적어 주세요.&#10;${membership ? '예) 필요한 자료의 주제와 시대, 한 달에 쓸 이미지 수, 시작하고 싶은 날짜' : bulk ? '예) 이미지 수, 쓸 지역과 기간, 책이나 프로그램 이름, 일정' : '예) 부수, 실을 크기와 위치, 필요한 파일 크기, 받아야 하는 날짜'}"></textarea></label>
+        <label class="radio agree"><input type="checkbox" name="privacy" required> 문의 확인과 답변을 위해 위에 적은 정보를 매장에서 저장하고 담당자에게 이메일로 전달하는 데 동의합니다. *</label>
         <p class="form-err" id="qErr" role="alert"></p>
-        <div class="m-foot"><span class="small mute">Sample — nothing is sent. 시안: 전송되지 않습니다.</span><button class="btn ink" type="submit">Send request</button></div>
+        <div class="m-foot"><span class="small mute">이메일로 답변드립니다. We reply by email.</span><button class="btn ink" type="submit">Send 문의 보내기</button></div>
       </form>`, box => {
-      box.querySelector('#mQuote').addEventListener('submit', ev => {
-        ev.preventDefault(); const f = ev.target;
-        if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { box.querySelector('#qErr').textContent = 'Name and a valid email are required. 이름과 이메일을 확인해 주세요.'; return; }
-        const q = { id: 'Q-' + String(hash(Date.now() + f.email.value) % 100000).padStart(5, '0'), date: today(), no: e ? e.no : null, sel: lb, name: f.name.value.trim(), email: f.email.value.trim(), org: f.org.value.trim(), msg: f.msg.value.trim(), membership, bulk: !!bulk };
-        const qs = store.get('quotes', []); qs.push(q); store.set('quotes', qs);
-        box.innerHTML = `<div class="m-head"><h2 id="modalTitle">Request saved <span class="ko">요청 접수 (모의)</span></h2><button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button></div>
-          <p>Reference <b class="num">${q.id}</b>. In the live site the licensing desk replies within 1 business day${e && !e.r.ok ? ', after confirming the rights holder' : ''}. 실제 사이트에서는 1영업일 안에 답장합니다.</p>
-          <div class="m-foot"><button type="button" class="btn ink" data-close-modal>Close</button></div>`;
+      const request = newRequest();
+      box.querySelector('#mQuote').addEventListener('submit', async ev => {
+        ev.preventDefault(); const f = ev.target, error = box.querySelector('#qErr'), send = f.querySelector('[type=submit]');
+        if (send.disabled) return;
+        if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { error.textContent = '이름과 이메일을 확인해 주세요. Name and a valid email are required.'; return; }
+        if (!f.privacy.checked) { error.textContent = '정보 저장과 전달에 동의해 주세요. Please tick the consent box.'; return; }
+        error.textContent = ''; send.disabled = true;
+        try {
+          const { number } = await window.TJAccount.api('orders', {
+            shop: '008', request, agree: true, topic: membership ? membership + ' 문의' : bulk ? '대량 계약 문의' : '이미지 견적 문의',
+            name: f.name.value, email: f.email.value, phone: f.phone.value, org: f.org.value, note: f.msg.value,
+            items: e ? [{ no: e.no, option: [lb.lic, lb.media, lb.qty, lb.period].join(' · ') }] : []
+          });
+          window.TJAccount.refresh();
+          if (!f.isConnected) return;
+          box.innerHTML = `<div class="m-head"><h2 id="modalTitle">Inquiry received <span class="ko">문의가 접수되었습니다</span></h2><button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button></div>
+            <p>문의번호 <b class="num">${esc(number)}</b></p><p>내용을 확인한 뒤 남겨 주신 이메일로 직접 답변드립니다.</p>
+            <div class="m-foot"><button type="button" class="btn ink" data-close-modal>Close 닫기</button></div>`;
+        } catch (err) { error.textContent = err.message; send.disabled = false; }
       });
     });
   }
@@ -1161,7 +1249,7 @@
             <div><h3>6 · Volume <span class="ko">묶음 할인</span></h3>
               <p>${VOLUME.slice().reverse().map(v => `${v[0]}+ paid images ${Math.round(v[1] * 100)}% off`).join(' · ')} in one order. 50+ images a year: an annual contract with a fixed fee. 유료 이미지 10장 이상 15%, 30장 이상 25%, 연 50장 이상은 연간 계약.</p></div>
           </div>
-          <p class="small mute">Rates are set at the level of research-library reproduction fees (2026 survey) and are examples for the proposal. 요금은 해외 연구 도서관 수준에 맞춘 예시이며 확정이 아닙니다. In this sample the rarity grade is estimated from the ledger's object price tier; the live site sets it by hand.</p>
+          <p class="small mute">Rates are set at the level of research-library reproduction fees (2026 survey) and are estimates. 요금은 해외 연구 도서관 수준에 맞춘 예시이며 확정이 아닙니다. The rarity grade is estimated from the ledger's object price tier; the live site sets it by hand.</p>
           ${membershipSummary()}
         </section>
         <section id="g-fee"><h2>How the fee is worked out <span class="ko">요금 계산</span></h2>
@@ -1191,7 +1279,7 @@
             <div class="rights ok"><span class="badge ok">Cleared · 사용 가능</span><p>The original was made before about 1950 and its author died more than 70 years ago (Korean and EU rule). Old maps, opening-era woodblock prints, 19th-century illustrated papers. Only photographs taken by the collection itself are sold — dealer or auction photos are excluded.</p></div>
             <div class="rights check"><span class="badge check">Rights check · 권리 확인 필요</span><p>Author prints whose artist died less than 70 years ago (e.g. Paul Jacoulet, d. 1960), 1988 Olympic art posters, living artists, and anything made in 1950 or later. These cannot be bought online; request a quote and we confirm the rights holder first.</p></div>
           </div>
-          <p class="small mute">In this sample the status is estimated automatically from the year and maker in the ledger. The live site uses the ledger's own rights column (만료 / 확인 필요 / 남음, plan §7).</p>
+          <p class="small mute">The status is estimated automatically from the year and maker in the ledger. The live site uses the ledger's own rights column (만료 / 확인 필요 / 남음, plan §7).</p>
         </section>
         <section id="g-credit"><h2>Credit line <span class="ko">출처 표기법</span></h2>
           <p>Every use carries the credit line next to the image or in the picture credits:</p>
@@ -1200,7 +1288,7 @@
         </section>
         <section id="g-faq"><h2>FAQ <span class="ko">자주 묻는 질문</span></h2>
           <details><summary>Can I crop or colour-correct the image? 잘라 써도 되나요?</summary><p>Yes — crops, detail enlargements and colour correction are allowed for every licence. Do not add elements that misrepresent the original object.</p></details>
-          <details><summary>What file do I receive? 어떤 파일을 받나요?</summary><p>A JPEG without watermark at the licence size (2,000 px, 3,000 px or the original capture), plus a licence certificate. Downloads will be available in stage 3; until then files are sent by the licensing desk.</p></details>
+          <details><summary>What file do I receive? 어떤 파일을 받나요?</summary><p>A JPEG without watermark at the licence size (2,000 px, 3,000 px or the original capture), plus a licence certificate. We send the files by email after confirming your inquiry. 문의 내용을 확정한 뒤 이메일로 보내 드립니다.</p></details>
           <details><summary>Is the licence exclusive? 독점인가요?</summary><p>No, unless you choose Extended & exclusive. Exclusivity is per category and term, priced by quote.</p></details>
           <details><summary>Why can't I buy a Jacoulet print? 자쿨레 판화는 왜 살 수 없나요?</summary><p>The collection owns the print, not its copyright. Paul Jacoulet died in 1960, so his work is protected until the end of 2030. We can help you contact the rights holder.</p></details>
           <details><summary>Can you photograph an item for me? 새로 찍어 줄 수 있나요?</summary><p>Yes, for items without a usable photo — new photography is quoted separately.</p></details>
@@ -1261,10 +1349,10 @@
     if (t.closest('[data-close-cart]')) { closeCart(); return; }
     if (t.closest('[data-close-filters]')) { document.body.classList.remove('filters-open'); return; }
     if ((el = t.closest('[data-rm-line]'))) { cart.splice(+el.dataset.rmLine, 1); saveCart(); renderCart(); return; }
-    if (t.closest('[data-reset]')) { S.q = ''; S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false; const q = $('#resQ'); if (q) q.value = ''; refreshSearch(true); return; }
+    if (t.closest('[data-reset]')) { S.q = ''; S.cat.clear(); S.era.clear(); S.rights.clear(); S.kor = false; S.photo = ''; const q = $('#resQ'); if (q) q.value = ''; refreshSearch(true); return; }
     if ((el = t.closest('[data-chip]'))) {
       const k = el.dataset.chip, v = el.dataset.v;
-      if (k === 'q') { S.q = ''; $('#resQ').value = ''; } else if (k === 'kor') S.kor = false; else S[k].delete(v);
+      if (k === 'q') { S.q = ''; $('#resQ').value = ''; } else if (k === 'photo') S.photo = ''; else if (k === 'kor') S.kor = false; else S[k].delete(v);
       refreshSearch(true); return;
     }
   });

@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
-  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/app.css?v=fixed6" />
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1259px)">
+<script defer src="../assets/site-menu.js?v=fixed6"></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,11 +22,24 @@
         <span class="brand-title">수집인문학 아카데미</span>
       </a>
 
-      <nav class="main-nav" aria-label="주요 메뉴">
-        <a class="nav-link" data-nav="home" href="#/">강의실</a>
-        <a class="nav-link" data-nav="archive" href="#/archive">소장품 도감</a>
-        <a class="nav-link" data-nav="game" href="#/game">수집가 게임</a>
-      </nav>
+      <nav class="tjm tjm--046" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#/" aria-haspopup="true" aria-current="page">아카데미</a>
+        <ul class="tjm-sub" aria-label="아카데미">
+          <li><a href="#/" class="nav-link" data-nav="home">강의실</a></li>
+          <li><a href="#/archive" class="nav-link" data-nav="archive">소장품 도감</a></li>
+          <li><a href="#/game" class="nav-link" data-nav="game">수집가 게임</a></li>
+        </ul>
+      </div>
+      <!-- site-menu:end -->
+    </nav>
 
       <div class="header-actions">
         <label class="search-box" aria-label="강의 및 소장품 검색">
@@ -35,6 +51,7 @@
           <span>나의 학습 <strong id="progress-count">0/31</strong></span>
         </a>
       </div>
+      <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
     </div>
   </header>
 

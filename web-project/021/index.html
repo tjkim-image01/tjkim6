@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>연희우체국 2층, 오래된 물건의 방 — 기획안 021 샘플</title>
-<meta name="description" content="홍대·연남동에서 한 걸음 더, 연희우체국 2층에 있는 고지도·고서·판화의 방. Kim’s Old Prints 매장 소개 (기획안 021 샘플).">
+<title>연희우체국 2층, 오래된 물건의 방</title>
+<meta name="description" content="홍대·연남동에서 한 걸음 더, 연희우체국 2층에 있는 고지도·고서·판화의 방. Kim’s Old Prints 매장 소개.">
 <meta property="og:title" content="연희우체국 2층, 오래된 물건의 방 — Kim’s Old Prints">
 <meta property="og:image" content="media/posters/hero.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -14,15 +14,11 @@
 <link rel="stylesheet" href="style.css?v=audio-guide1">
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="birth.css?v=20261213-4">
-<link rel="stylesheet" href="../assets/site-menu.css?v=3">
-<link rel="stylesheet" href="../assets/site-menu-compact.css" media="(max-width: 1080px)">
+<link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+<link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1080px)">
+  <link rel="stylesheet" href="../assets/offices.css">
 </head>
 <body>
-
-<div class="proto-banner">
-  <span><b>기획안 021 샘플</b> — 매장 소개 시안. 영상은 실제 매장, 시간·요금·계정은 아직 정하지 않았어요</span>
-  <a href="../index.html">← 기획안 목록</a>
-</div>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
@@ -32,9 +28,10 @@
     </a>
     <nav class="tjm tjm--021" id="siteMenu" aria-label="주 메뉴">
       <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
       <div class="tjm-grp is-here">
-        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">매장</a>
-        <ul class="tjm-sub" aria-label="매장">
+        <a class="tjm-top" href="../049/index.html" aria-haspopup="true" aria-current="location">연희동 작은 박물관</a>
+        <ul class="tjm-sub" aria-label="연희동 작은 박물관">
           <li><a href="#zones">구역</a></li>
           <li><a href="#do">할 수 있는 것</a></li>
           <li><a href="#gallery">사진</a></li>
@@ -43,18 +40,10 @@
           <li><a href="#contact">오시는 길</a></li>
         </ul>
       </div>
-      <a href="../042/index.html">수집가 이야기</a>
-      <a href="../047/index.html">연희동 작은 박물관</a>
-      <div class="tjm-grp">
-        <a class="tjm-top" href="../032/index.html" aria-haspopup="true">사업 소개</a>
-        <ul class="tjm-sub" aria-label="사업 소개">
-          <li><a href="../032/index.html">샵</a></li>
-          <li><a href="../038/index.html">월간 작품 대여</a></li>
-          <li><a href="../008/index.html">이미지 찾기</a></li>
-          <li><a href="https://tjkim-image01.github.io/tjsites/site001-bira/#/">삐라 상점</a></li>
-        </ul>
-      </div>
-      <a href="../006/index.html">옛 지도</a>
+      <a href="../050/index.html">지도 특별관</a>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
       <!-- site-menu:end -->
     </nav>
     <a class="audio-guide" href="../044/tour/?g=default" aria-label="오디오 가이드" title="오디오 가이드">
@@ -179,7 +168,7 @@
 
       <div class="finder-result-head">
         <p id="finderNote" class="finder-note" aria-live="polite"></p>
-        <p class="price-note">가격은 시안용 예시입니다</p>
+        <p class="price-note">가격은 예시입니다</p>
       </div>
       <div class="card-grid finder-grid" id="finderGrid"></div>
     </div>
@@ -237,7 +226,7 @@
       <p class="eyebrow">방문 예약</p>
       <h2 id="bookTitle" class="h2">올라오기 전에<br>한 줄 남겨 주세요</h2>
       <p>작은 방이라 한 번에 들어올 수 있는 인원이 적어요. 예약제 여부 · 영업시간은 아직 <span class="tbd">정할 것</span></p>
-      <p class="fine"><b>시안이라 아무 데도 전송되지 않아요.</b> 적은 내용은 이 브라우저(localStorage)에만 저장됩니다.</p>
+      <p class="fine"><b>아무 데도 전송되지 않아요.</b> 적은 내용은 이 브라우저(localStorage)에만 저장됩니다.</p>
       <div class="my-bookings" id="myBookings" hidden>
         <h3 class="h3">내가 남긴 예약 요청</h3>
         <ul id="bookList"></ul>
@@ -334,9 +323,34 @@
   <div class="wrap foot-inner">
     <span class="logo-main kop" style="--kop-size:20px"><i>Kim’s</i> Old Prints</span>
     <span class="mono">YEONHUI · 2F</span>
-    <span>매장 이름 <span class="tbd tbd--light">정할 것</span> · 영상 속 음악 없음(무음)</span>
-    <a href="../index.html">← 기획안 목록</a>
   </div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
 </footer>
 
 <!-- 1분 둘러보기 대화상자 -->
@@ -369,7 +383,7 @@
 <script src="../assets/photo.js"></script>
 <script src="stories.js?v=20261215-8"></script>
 <script src="app.js?v=20261214-1"></script>
-<script src="../assets/site-menu.js"></script>
+<script src="../assets/site-menu.js?v=fixed6"></script>
 <script src="../../tools/feedback/widget.js" defer data-tj-feedback></script>
 </body>
 </html>

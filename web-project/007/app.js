@@ -476,7 +476,7 @@
     var isKit = /^KIT/.test(f.want.value);
     var done = document.createElement('div');
     done.className = 'book-done'; done.id = 'bookDone';
-    done.innerHTML = '<span class="done-stamp">접수</span><p class="eyebrow">문의가 접수되었습니다 (시안)</p>' +
+    done.innerHTML = '<span class="done-stamp">접수</span><p class="eyebrow">문의 내용 확인</p>' +
       '<h3>' + esc(f.orgName.value) + ' · ' + esc(f.person.value) + ' 님</h3>' +
       '<dl><div><dt>접수 번호</dt><dd>' + no + '</dd></div>' +
       '<div><dt>기관 유형</dt><dd>' + esc(f.org.value) + '</dd></div>' +
@@ -484,7 +484,7 @@
       '<div><dt>원하는 것</dt><dd>' + esc(f.want.value) + '</dd></div>' +
       '<div><dt>학년 · 인원</dt><dd>' + esc(f.size.value) + '</dd></div>' +
       '<div><dt>회신</dt><dd>' + esc(f.email.value) + ' 로 2일 안에 기관 견적</dd></div></dl>' +
-      '<p class="f-hint">시안이므로 실제로 전송되거나 저장되지 않았습니다. 실제 사이트에서는 구글 폼 → 구글 시트로 접수합니다 (기획서 8장).</p>' +
+      '<p class="f-hint">실제로 전송되거나 저장되지 않았습니다. 실제 사이트에서는 구글 폼 → 구글 시트로 접수합니다 (기획서 8장).</p>' +
       '<button type="button" class="btn btn-chalk-dark" id="bookAgain">새 문의 쓰기</button>';
     f.hidden = true;
     f.parentNode.appendChild(done);

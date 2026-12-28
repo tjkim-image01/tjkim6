@@ -31,14 +31,6 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
 
-/* 시안 띠 */
-.proto-bar {
-  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
-  padding: 7px 16px; background: #3A1610; color: #F3D9D0; font-size: 13px; text-align: center;
-}
-.proto-bar a { color: #F3C9BD; text-decoration: none; font-weight: 600; }
-.proto-bar a:hover { text-decoration: underline; }
-
 /* 상단 */
 .nav {
   position: sticky; top: 0; z-index: 30; height: var(--nav-h);
@@ -259,27 +251,7 @@ button, input, select { font: inherit; color: inherit; }
 .seanames strong { display: block; font-size: 13.5px; font-weight: 600; }
 .seanames q { display: block; font-size: 13px; color: var(--muted); quotes: "“" "”"; line-height: 1.55; margin-top: 2px; }
 
-/* 4. 비교 */
-.cmp { padding: clamp(80px, 12vh, 140px) 0; border-top: 1px solid var(--line); background: var(--bg-2); }
-.cmp__controls { display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; margin-bottom: 18px; }
-.cmp__presets { display: flex; flex-wrap: wrap; gap: 8px; }
-.cmp__selects { display: flex; gap: 14px; flex-wrap: wrap; }
-.cmp__selects label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.cmp__selects select { background: var(--surface); border: 1px solid var(--line-2); color: var(--paper); min-height: 38px; padding: 0 10px; border-radius: 2px; max-width: 230px; }
-.cmp__frame { max-width: 1040px; margin: 0 auto; }
-.cmp__view { position: relative; height: clamp(360px, 68vh, 680px); overflow: hidden; background: #080C12; touch-action: pan-y; cursor: ew-resize; user-select: none; }
-.cmp__layer { position: absolute; inset: 0; }
-.cmp__layer--b { clip-path: inset(0 0 0 var(--cut, 50%)); }
-.cmp__bar { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; margin-left: -1px; background: var(--paper); box-shadow: 0 0 12px rgba(0,0,0,.8); z-index: 3; pointer-events: none; }
-.cmp__grip { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--bg); border: 2px solid var(--paper); display: grid; place-items: center; font-size: 18px; letter-spacing: 2px; color: var(--paper); }
-.cmp__range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.cmp__range:focus-visible ~ .cmp__bar .cmp__grip, .cmp__view:focus-within .cmp__grip { box-shadow: 0 0 0 4px rgba(236,231,220,.35); }
-.cmp__label { position: absolute; top: 14px; z-index: 4; max-width: 44%; padding: 8px 12px; background: rgba(11,16,24,.82); border: 1px solid var(--line); font-size: 13px; line-height: 1.4; pointer-events: none; }
-.cmp__label .yr { font-size: 22px; display: block; line-height: 1; margin-bottom: 3px; }
-.cmp__label--a { left: 14px; }
-.cmp__label--b { right: 14px; text-align: right; }
-
-/* 5. 지도 서랍 */
+/* 4. 지도 서랍 */
 .drawer { padding: clamp(80px, 12vh, 140px) 0; border-top: 1px solid var(--line); }
 .dr__filters { display: grid; gap: 14px; margin-bottom: 18px; }
 .dr__group { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -294,7 +266,7 @@ button, input, select { font: inherit; color: inherit; }
 .dr__morewrap { text-align: center; margin-top: 36px; }
 .dr__morewrap[hidden] { display: none; }
 
-/* 6. 마무리 */
+/* 5. 마무리 */
 .visit { padding: clamp(80px, 12vh, 140px) 0; border-top: 1px solid var(--line); text-align: center; background: radial-gradient(800px 400px at 50% 0%, rgba(64,86,120,.18), transparent 70%); }
 .visit__title { font-size: clamp(28px, 4vw, 48px); }
 .visit .lede { margin: 0 auto; }
@@ -388,15 +360,6 @@ button, input, select { font: inherit; color: inherit; }
   .chapter { min-height: 0; padding: 40px 0 70px; }
   .chapter h3 { font-size: 22px; }
 
-  .cmp__view { height: 108vw; max-height: 620px; }
-  .cmp__controls { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .cmp__presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-  .cmp__selects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .cmp__selects label { display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; }
-  .cmp__selects select { width: 100%; min-width: 0; max-width: none; }
-  .cmp__label { font-size: 11.5px; padding: 6px 8px; top: 8px; }
-  .cmp__label--a { left: 8px; } .cmp__label--b { right: 8px; }
-  .cmp__label .yr { font-size: 18px; }
 
   .dr__group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .dr__label { padding-top: 0; }

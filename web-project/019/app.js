@@ -592,7 +592,7 @@
   function fmt(d) { return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
   function timeline() {
     var q = qtyNow(), ship = ($('#qform [name=ship]:checked') || {}).value, bx = optOf('box', S.pack.box);
-    var st = [{ l: '상담 · 제안', d: 5 }, { l: '시안 확인', d: 3 }, { l: '액자 · 각인 제작', d: 10 }];
+    var st = [{ l: '상담 · 제안', d: 5 }, { l: '디자인 확인', d: 3 }, { l: '액자 · 각인 제작', d: 10 }];
     if (bx.days) st.push({ l: bx.label, d: bx.days });
     if (q >= 200) st.push({ l: '대량 제작 (200점+)', d: 10 }); else if (q >= 50) st.push({ l: '대량 제작 (50점+)', d: 5 });
     if (ship === 'each') st.push({ l: '수령인별 발송', d: 3 });
@@ -655,9 +655,9 @@
       var tl = timeline();
       var done = $('#qdone');
       done.innerHTML = '<div class="done-in"><p class="kicker">SAVED · NOT SENT</p><h3>견적 요청이 이 브라우저에 저장됐어요</h3>' +
-        '<p>요청 번호 <b class="mono">' + esc(id) + '</b> <i class="ex">시안</i></p>' +
+        '<p>요청 번호 <b class="mono">' + esc(id) + '</b> <i class="ex">예시</i></p>' +
         '<p>' + esc(rec.org) + ' · ' + esc(OCCK[rec.occ].label) + ' · ' + rec.qty + '점 · 견적함 ' + rec.items.length + '점 · 가장 빠른 납품 ' + fmt(tl.earliest) + '</p>' +
-        '<p class="muted">시안이라 실제로 전송되지 않아요. 실제 서비스에서는 담당자가 2영업일 안에 견적서와 구성안을 보내는 흐름이에요 (예시).</p>' +
+        '<p class="muted">실제로 전송되지 않아요. 실제 서비스에서는 담당자가 2영업일 안에 견적서와 구성안을 보내는 흐름이에요 (예시).</p>' +
         '<div class="done-act"><button type="button" class="btn btn-gold btn-sm" data-new>새로 쓰기</button><button type="button" class="btn btn-line btn-sm" data-wipe>저장한 요청 지우기 (' + all.length + '건)</button></div></div>';
       done.hidden = false; done.focus();
     });

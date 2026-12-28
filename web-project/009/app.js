@@ -1,7 +1,7 @@
 /* 기획안 009 · 아트프린트 · 굿즈 숍 — 샘플 동작
    데이터: ../assets/maps.js (영인본 16종, 이미지 항상 있음)
            ../assets/items-photo.js (드라이브 사진 소장품 — 1900년 이전 지도·판화만 2차 후보로)
-   가격은 모두 시안용 예시. 네트워크 전송 없음. */
+   가격은 모두 예시. 네트워크 전송 없음. */
 (function () {
   'use strict';
 
@@ -470,7 +470,7 @@
     { tag: '기업 기념품', title: '이름을 넣은 대량 선물', text: '행사 답례품, 해외 파트너 선물, 직원 기념품. 수량과 납기를 알려 주시면 견적을 드립니다.', b2b: true, cta: '기관 주문 견적' }
   ];
   $('#giftGrid').innerHTML = GIFTS.map(function (g) {
-    var vis = g.b2b ? '<div class="setv corp"><span class="cb c1"></span><span class="cb c2"></span><span class="cb c3"></span><span class="cb-card">기관 이름 띠지 (시안)</span></div>' : setVisual(BY_ID[g.id]);
+    var vis = g.b2b ? '<div class="setv corp"><span class="cb c1"></span><span class="cb c2"></span><span class="cb c3"></span><span class="cb-card">기관 이름 띠지</span></div>' : setVisual(BY_ID[g.id]);
     var price = g.b2b ? '수량별 견적' : won(BY_ID[g.id].price) + ' <em>예시</em>';
     return '<article class="gift-card"><div class="gift-vis">' + vis + '</div><div class="gift-body"><span class="g-tag">' + g.tag + '</span>' +
       '<h3>' + g.title + '</h3><p>' + g.text + '</p><div class="g-foot"><b>' + price + '</b>' +
@@ -634,10 +634,10 @@
     var body = $('#cartBody'), t = totals();
     if (step === 'done' && lastOrder) {
       $('#cartTitle').textContent = '주문 완료';
-      body.innerHTML = '<div class="done"><div class="done-mark">✓</div><h4>주문이 접수되었습니다</h4>' +
+      body.innerHTML = '<div class="done"><div class="done-mark">✓</div><h4>주문 내용 확인</h4>' +
         '<p>주문 번호 <b>' + lastOrder.no + '</b></p><p class="muted">' + esc(lastOrder.name) + ' 님 · ' + lastOrder.count + '개 상품 · 결제 예정 ' + won(lastOrder.total) + ' (예시)</p>' +
         '<ul class="done-list">' + lastOrder.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<p class="muted small">프린트는 주문형 제작이라 인쇄 후 발송합니다. 샘플 화면이라 실제 주문·결제는 되지 않았습니다.</p>' +
+        '<p class="muted small">프린트는 주문형 제작이라 인쇄 후 발송합니다. 실제 주문·결제는 되지 않았습니다.</p>' +
         '<button type="button" class="btn btn-navy btn-block" data-close-cart>계속 둘러보기</button></div>';
       return;
     }
@@ -731,7 +731,7 @@
     '<span class="sv-mark" style="background-image:url(\'' + M(14) + '\')"><i></i></span>' +
     '<span class="sv-sticker" style="background-image:url(\'' + M(15) + '\')"></span>' +
     '<span class="sv-sticker t2" style="background-image:url(\'' + M(12) + '\')"></span></div>' +
-    '<p class="sv-cap">박물관 숍 납품용 기념품 세트 · 엽서 + 책갈피 + 스티커 <em>(도매 · 시안)</em></p>';
+    '<p class="sv-cap">박물관 숍 납품용 기념품 세트 · 엽서 + 책갈피 + 스티커 <em>(도매)</em></p>';
   var bf = $('#b2bForm');
   var today = new Date(2026, 11, 12);
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
@@ -773,7 +773,7 @@
     var no = 'Q-' + ymd(today).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
     var box = document.createElement('div');
     box.className = 'b2b-done';
-    box.innerHTML = '<div class="done-mark">✓</div><h3>견적 요청이 접수되었습니다</h3><p>접수 번호 <b>' + no + '</b></p>' +
+    box.innerHTML = '<div class="done-mark">✓</div><h3>견적 요청 내용 확인</h3><p>접수 번호 <b>' + no + '</b></p>' +
       '<dl><dt>기관</dt><dd>' + esc(bf.org.value) + ' · ' + esc(bf.name.value) + '</dd><dt>상품</dt><dd>' + esc(est.b.label) + '</dd>' +
       '<dt>수량</dt><dd>' + est.q.toLocaleString('ko-KR') + '개</dd><dt>납기</dt><dd>' + esc(bf.due.value) + '</dd>' +
       '<dt>예상 합계</dt><dd>' + won(est.total) + ' <em>예시 · 부가세 별도</em></dd></dl>' +

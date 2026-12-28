@@ -2,7 +2,7 @@
 // 글을 적으면 지금 보는 화면(주소, 제목, 보고 있는 꼭지, 스크롤 위치, 짚은 곳)이 함께 저장된다.
 (function () {
   'use strict'
-  if (window.__tjFeedback) return
+  if (window.__tjFeedback || document.querySelector('script[data-tj-inquiry]')) return
   window.__tjFeedback = true
   // 런처처럼 다른 화면 안에 띄워진 경우에는 바깥 화면의 대화창 하나만 쓴다
   try { if (window.top !== window && window.top.location.origin === location.origin) return } catch (e) { /* 바깥이 다른 사이트면 그대로 띄운다 */ }
@@ -29,11 +29,11 @@
     ':host{all:initial}',
     '@media print{:host{display:none}}',
     '*{box-sizing:border-box;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:0}',
-    '.fab{position:fixed;left:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:1.5px solid #CDAE7B;background:#13294B;color:#F4EFE6;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(10,16,28,.32);padding:0}',
+    '.fab{position:fixed;left:18px;bottom:calc(18px + var(--tj-fab-lift,0px));width:52px;height:52px;border-radius:50%;border:1.5px solid #CDAE7B;background:#13294B;color:#F4EFE6;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(10,16,28,.32);padding:0}',
     '.fab:hover{background:#0E1626}.fab:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible,.tab:focus-visible,.link:focus-visible{outline:2px solid #B08D57;outline-offset:2px}',
     '.fab svg{width:24px;height:24px}',
     '.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#C8452D;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}',
-    '.panel{position:fixed;left:18px;bottom:82px;width:372px;max-width:calc(100vw - 24px);max-height:min(680px,calc(100vh - 100px));background:#FAF7F0;color:#141414;border:1px solid #D9D0BF;border-radius:14px;box-shadow:0 18px 48px rgba(10,16,28,.34);display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.5}',
+    '.panel{position:fixed;left:18px;bottom:calc(82px + var(--tj-fab-lift,0px));width:372px;max-width:calc(100vw - 24px);max-height:min(680px,calc(100vh - 100px - var(--tj-fab-lift,0px)));background:#FAF7F0;color:#141414;border:1px solid #D9D0BF;border-radius:14px;box-shadow:0 18px 48px rgba(10,16,28,.34);display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.5}',
     '.fab[hidden],.panel[hidden],.badge[hidden],.pickbar[hidden],.picked[hidden],.note[hidden]{display:none}',
     '.head{background:#13294B;color:#F4EFE6;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}.head div{min-width:0}',
     '.head b{font-size:16px;font-weight:700;display:block}.head span{font-size:12.5px;color:#CDAE7B;display:block;word-break:break-all}',
@@ -65,7 +65,7 @@
     '.empty{color:#6B6459;font-size:14px;padding:16px 0;text-align:center}',
     '.pickbar{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#13294B;color:#F4EFE6;border:1px solid #CDAE7B;border-radius:999px;padding:8px 10px 8px 16px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(10,16,28,.35);max-width:calc(100vw - 24px)}',
     '.pickbar button{border:0;border-radius:999px;background:#F4EFE6;color:#13294B;font-size:13px;font-weight:700;padding:4px 12px;cursor:pointer}',
-    '@media (max-width:520px){.panel{left:8px;right:8px;width:auto;bottom:76px;max-height:calc(100vh - 92px)}.fab{left:12px;bottom:12px}}',
+    '@media (max-width:520px){.panel{left:8px;right:8px;width:auto;bottom:calc(76px + var(--tj-fab-lift,0px));max-height:calc(100vh - 92px - var(--tj-fab-lift,0px))}.fab{left:12px;bottom:calc(12px + var(--tj-fab-lift,0px))}}',
     '</style>',
     '<button class="fab" type="button" aria-label="고칠 것 적기" aria-expanded="false">',
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg>',

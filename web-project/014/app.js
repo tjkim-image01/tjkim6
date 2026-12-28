@@ -153,7 +153,7 @@
 
     // 영상
     html += '<section class="video" id="video" aria-labelledby="vidHead"><div class="wrap">' +
-      '<div class="sec-head on-dark"><h2 id="vidHead" class="sec-title">영상</h2><p class="sec-sub">유튜브 · 쇼츠 자리 — <b>시안이라 실제 영상은 없어요.</b> 썸네일 모양만 보여 줍니다.</p></div>' +
+      '<div class="sec-head on-dark"><h2 id="vidHead" class="sec-title">영상</h2><p class="sec-sub">유튜브 · 쇼츠 자리 — <b>실제 영상은 없어요.</b> 썸네일 모양만 보여 줍니다.</p></div>' +
       '<div class="vid-grid">' +
         videoHTML(ISSUES[0], 'long') +
         '<div class="shorts">' + [0, 1, 2].map(function (i) { return videoHTML(ISSUES[i], 'short'); }).join('') + '</div>' +
@@ -180,7 +180,7 @@
           '<button type="button" class="btn ' + (t.hot ? 'btn-mustard' : 'btn-line') + ' tier-btn" data-tier="' + t.id + '" aria-pressed="' + on + '">' + (on ? '고른 등급 ✓' : t.cta) + '</button>' +
         '</article>';
       }).join('') + '</div>' +
-      '<p class="legal-note"><span class="tag-check">확인 필요</span> 유료 구독 약관 — 정기 결제 사전 고지, 자동 갱신 안내, 중도 해지 · 환불 규정, 디지털 콘텐츠 청약 철회 (전자상거래법). 시안의 "고르기"는 이 브라우저에 기억만 하고 결제하지 않아요.</p>' +
+      '<p class="legal-note"><span class="tag-check">확인 필요</span> 유료 구독 약관 — 정기 결제 사전 고지, 자동 갱신 안내, 중도 해지 · 환불 규정, 디지털 콘텐츠 청약 철회 (전자상거래법). "고르기"는 이 브라우저에 기억만 하고 결제하지 않아요.</p>' +
     '</div></section>';
 
     // 구독
@@ -200,7 +200,7 @@
         '<label class="chk"><input type="checkbox" name="agree" required> (필수) 뉴스레터 발송을 위해 이메일을 받는 데 동의합니다. <em class="tag-check">동의 문구 · 보관 기간 확인 필요</em></label>' +
         '<div class="sub-actions"><button type="submit" class="btn btn-ink">무료 구독 신청</button><button type="button" class="btn btn-ghost" id="subClear" hidden>저장한 신청 지우기</button></div>' +
         '<p class="form-msg" id="subMsg" role="status" aria-live="polite"></p>' +
-        '<p class="fine">시안이라 전송되지 않아요. 입력한 내용은 이 브라우저(localStorage)에만 저장됩니다. 구독자 수는 공개하지 않습니다.</p>' +
+        '<p class="fine">전송되지 않아요. 입력한 내용은 이 브라우저(localStorage)에만 저장됩니다. 구독자 수는 공개하지 않습니다.</p>' +
       '</form>' +
     '</div></section>';
 
@@ -229,7 +229,7 @@
   function videoHTML(s, kind) {
     var it = s.item, long = kind === 'long';
     var idx = long ? 0 : Math.min(1, (it.img || []).length - 1);
-    return '<button type="button" class="vid ' + (long ? 'vid-long' : 'vid-short') + '" data-vid="' + s.n + '" aria-label="영상 자리: No.' + s.n + ' ' + esc(s.head) + ' (시안, 재생되지 않음)">' +
+    return '<button type="button" class="vid ' + (long ? 'vid-long' : 'vid-short') + '" data-vid="' + s.n + '" aria-label="영상 자리: No.' + s.n + ' ' + esc(s.head) + ' (재생되지 않음)">' +
       photo(it, { w: long ? 960 : 420, idx: Math.max(0, idx), cls: 'ph-vid' }) +
       '<span class="vid-shade"></span>' +
       '<span class="vid-play">' + ICON.tri + '</span>' +
@@ -271,7 +271,7 @@
           if (x.dataset.tier !== 'free') x.textContent = on ? '고른 등급 ✓' : '이 등급 고르기';
         });
         b.closest('.tier').classList.add('picked');
-        toast('고른 등급을 이 브라우저에 기억했어요. 결제는 되지 않아요 (시안).');
+        toast('고른 등급을 이 브라우저에 기억했어요. 결제는 되지 않아요.');
       });
     });
     var f = $('#subForm', v);
@@ -309,7 +309,7 @@
       $$('input[name=cat]', f).forEach(function (x) { x.checked = d.cats.indexOf(x.value) > -1; });
       $$('input[name=ch]', f).forEach(function (x) { x.checked = d.ch.indexOf(x.value) > -1; });
       msg.className = 'form-msg ok';
-      msg.textContent = (d.name ? d.name + '님, ' : '') + '구독 신청이 저장되어 있어요 (' + fmtDate(new Date(d.at)) + ', 이 브라우저에만). 다음 목요일부터 받는다고 가정한 시안이에요.';
+      msg.textContent = (d.name ? d.name + '님, ' : '') + '구독 신청이 저장되어 있어요 (' + fmtDate(new Date(d.at)) + ', 이 브라우저에만). 다음 목요일부터 받는다고 가정한 예시예요.';
     }
   }
 
@@ -359,7 +359,7 @@
           '<div class="side-cta">' +
             '<button type="button" class="btn btn-ink btn-block" data-ask="' + esc(it.no) + '">이 물건 문의하기</button>' +
             '<button type="button" class="btn btn-line btn-block" id="toSimilar">비슷한 것 보기</button>' +
-            '<p class="fine">가격은 싣지 않아요. 문의는 시안이라 전송되지 않고 이 브라우저에만 저장돼요.</p>' +
+            '<p class="fine">가격은 싣지 않아요. 문의는 전송되지 않고 이 브라우저에만 저장돼요.</p>' +
           '</div>' +
           '<div class="member-peek"><p><b>후원 회원</b>은 다음 주 물건을 48시간 먼저 봅니다 <span class="ex">예시</span></p><a href="#/" data-go="member">멤버십 보기 →</a></div>' +
         '</aside>' +
@@ -432,7 +432,7 @@
     var list = load(LS.ask, []);
     list.push({ no: askNo, name: askForm.name.value.trim(), email: askForm.email.value.trim(), msg: askForm.msg.value.trim(), at: new Date().toISOString() });
     save(LS.ask, list);
-    m.textContent = '문의를 이 브라우저에 저장했어요 (시안이라 전송되지 않음). 저장된 문의 ' + list.length + '건.';
+    m.textContent = '문의를 이 브라우저에 저장했어요 (전송되지 않음). 저장된 문의 ' + list.length + '건.';
     m.className = 'form-msg ok';
   });
 
@@ -451,7 +451,7 @@
     var a = e.target.closest('[data-ask]');
     if (a) { openAsk(a.dataset.ask); return; }
     var vbtn = e.target.closest('[data-vid]');
-    if (vbtn) { toast('영상 자리예요. 시안이라 실제 영상은 넣지 않았어요.'); }
+    if (vbtn) { toast('영상 자리예요. 실제 영상은 넣지 않았어요.'); }
   });
 
   function route() {
@@ -463,11 +463,11 @@
       renderIssue(+m[1]);
       window.scrollTo(0, 0);
       var hd = $('#issHead'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
-      document.title = (BY_N[+m[1]] ? 'No.' + m[1] + ' ' + BY_N[+m[1]].head + ' — ' : '') + '한 점의 이야기 · 기획안 014 샘플';
+      document.title = (BY_N[+m[1]] ? 'No.' + m[1] + ' ' + BY_N[+m[1]].head + ' — ' : '') + '한 점의 이야기';
     } else {
       iss.hidden = true; home.hidden = false;
       if (!home.firstChild) renderHome(); else restoreSub();
-      document.title = '한 점의 이야기 — TJKIM COLLECTION 기획안 014 샘플';
+      document.title = '한 점의 이야기 — TJKIM COLLECTION';
       if (pendingGo) { var id = pendingGo; pendingGo = null; setTimeout(function () { go(id); }, 30); }
       else window.scrollTo(0, 0);
     }

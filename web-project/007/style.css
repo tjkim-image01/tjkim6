@@ -663,3 +663,9 @@ p { margin: 0; }
   body.print-sheet .worksheet { transform: none; box-shadow: none; max-width: none; background-image: none; }
   body.print-sheet .ws-sample { display: none; }
 }
+
+@media (max-width: 360px) {
+  .header-inner { gap: 6px; }
+  .header-inner > .btn { white-space: nowrap; padding-inline: 8px; font-size: 13px; }
+  .header-inner .brand { gap: 6px; }
+}

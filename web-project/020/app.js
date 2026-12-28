@@ -133,7 +133,7 @@
       indicative: '참고용', andUp: '이상', onRequest: '문의',
       inquire: '이 물건 문의하기', add: '문의 목록에 담기', added: '문의 목록에 있음', remove: '빼기',
       inquiryOnly: '문의 전용', showMore: '더 보기', browseAll: '소장품 둘러보기', howShip: '배송 안내 보기',
-      tbc: '확인 필요', send: '문의 저장 (시안 — 전송되지 않음)', results: '점',
+      tbc: '확인 필요', send: '문의 저장 (전송되지 않음)', results: '점',
       footNote: '모든 가격은 내부 가격 등급에 따른 참고용 범위이며 판매 제안이 아닙니다. 환율은 예시 고정값입니다. 국외 반출·결제·관세·부가세는 판매 전 <b>확인 필요</b>합니다.'
     }
   };
@@ -457,7 +457,7 @@
         '<div class="lib"><p>We can prepare pro-forma invoices, accept purchase orders and ship by fine-art carrier (terms to be confirmed). Lists by theme or period — for example “Western accounts of Korea before 1910” — can be put together for acquisition committees. Example client: <i>“a university East Asian library (example)”</i>.</p>' +
         '<a class="btn btn-blue" href="#/inquire?type=library">Start an institutional inquiry</a></div></section>' +
       '<section class="band faq"><div class="sec-head"><h2>Questions</h2></div>' +
-        '<details><summary>Can I pay online now?</summary><p>Not on this sample. Every sale starts with an inquiry; payment details are sent once the export check is done.</p></details>' +
+        '<details><summary>Can I pay online now?</summary><p>Online payments are unavailable. Every sale starts with an inquiry; payment details are sent once the export check is done.</p></details>' +
         '<details><summary>Why do you show ranges instead of prices?</summary><p>Prices depend on condition and on export clearance. Ranges come from our internal price tiers and are indicative only.</p></details>' +
         '<details><summary>Do you ship to every country?</summary><p>We aim to, but some destinations may restrict imports. Tell us where you are and we will check.</p></details>' +
       '</section>';
@@ -552,7 +552,7 @@
     if (!keepScroll && key !== lastRoute && location.hash.indexOf('#export') < 0) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
     lastRoute = key;
     var h1 = view.querySelector('h1');
-    document.title = (h1 && nav !== 'home' ? h1.textContent + ' — ' : '') + 'Korea Abroad · TJKIM COLLECTION (plan 020 sample)';
+    document.title = (h1 && nav !== 'home' ? h1.textContent + ' — ' : '') + 'Korea Abroad · TJKIM COLLECTION';
     applyStatic();
   }
   window.addEventListener('hashchange', function () { route(false); });

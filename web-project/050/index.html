@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>지도 위의 코레아 · Kim’s Old Prints</title>
+  <meta name="description" content="섬으로 그린 조선부터 동해의 옛 이름까지. 김태진이 수집한 옛 지도 60점을 확대하고 비교하며 한국의 흔적을 찾아보세요.">
+  <meta name="theme-color" content="#0e1626">
+  <link rel="icon" href="../048/icon.svg">
+  <link rel="preload" as="image" href="../048/assets/m/1652-z.webp">
+  <link rel="preload" as="font" href="assets/serif.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/brand.css">
+  <link rel="stylesheet" href="../assets/site-menu.css?v=fixed6">
+  <link rel="stylesheet" href="../assets/site-menu-compact.css?v=fixed6" media="(max-width: 1080px)">
+  <link rel="stylesheet" href="../assets/offices.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/site-menu.js?v=fixed6" defer></script>
+  <script src="../048/drawer.js" defer></script>
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="../assets/account.css?v=1">
+<script src="../assets/account.js?v=1" defer></script>
+</head>
+<body id="top">
+<header class="mast">
+  <div class="wrap">
+    <a class="kop" href="../042/index.html" aria-label="Kim’s Old Prints 홈페이지"><i>Kim’s</i> Old Prints</a>
+    <nav class="tjm" id="siteMenu" aria-label="주 메뉴">
+      <!-- site-menu:start (tools/site-menu/apply.mjs 가 042 메뉴에서 만든다. 여기는 직접 고치지 않는다) -->
+      <a href="../042/index.html">수집가 이야기</a>
+      <a href="../049/index.html">연희동 작은 박물관</a>
+      <div class="tjm-grp is-here">
+        <a class="tjm-top" href="#top" aria-haspopup="true" aria-current="page">지도 특별관</a>
+        <ul class="tjm-sub" aria-label="지도 특별관">
+          <li><a href="#collection">대표 소장 지도</a></li>
+          <li><a href="#listen">해설 듣기</a></li>
+          <li><a href="#archive">지도 서랍</a></li>
+          <li><a href="#visit">방문과 문의</a></li>
+        </ul>
+      </div>
+      <a href="../008/index.html">학술 이미지숍</a>
+      <a href="../032/index.html">소장품 판매</a>
+      <a href="../038/index.html">작품 대여</a>
+      <!-- site-menu:end -->
+    </nav>
+    <a href="#visit" class="contact">소장품 문의 <svg><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
+    <button type="button" class="tjm-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-body wrap">
+      <div class="copy">
+        <p class="kicker" lang="en">Antique Map Collection</p>
+        <h1 id="heroTitle">옛 지도 속<br><em>한국</em>을 찾다</h1>
+        <p class="lead">섬으로 그려진 조선부터 ‘한국해’라 적힌 바다까지.<br>수집가 김태진의 옛 지도에서 우리 땅의 흔적을 읽습니다.</p>
+        <div class="actions">
+          <a class="btn" href="#collection">소장 지도 둘러보기 <svg><use href="assets/icons.svg#ArrowRight"/></svg></a>
+          <a class="listen-link" href="#listen"><svg><use href="assets/icons.svg#Headphones"/></svg>해설 듣기</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="vitrine">
+          <span class="vitrine-id" id="stageId" aria-hidden="true">AM20130215018</span>
+          <span class="vitrine-hint" aria-hidden="true">크게 보기 <svg><use href="assets/icons.svg#ArrowsOutSimple"/></svg></span>
+          <div class="plates" id="plates"></div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="controls">
+          <button class="round" id="prev" aria-label="이전 대표 지도"><svg><use href="assets/icons.svg#ArrowLeft"/></svg></button>
+          <button class="round" id="next" aria-label="다음 대표 지도"><svg><use href="assets/icons.svg#ArrowRight"/></svg></button>
+          <button class="round" id="toggleAuto" aria-label="자동 넘김 일시 정지"><svg><use href="assets/icons.svg#Pause"/></svg></button>
+          <span class="counter"><b id="current">01</b><span class="line"></span>04</span>
+        </div>
+        <button id="caption" aria-live="polite"><span></span><svg><use href="assets/icons.svg#ArrowsOutSimple"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="collection" aria-labelledby="selectedTitle">
+    <div class="row">
+      <div><p class="kicker">Selected Maps</p><h2 id="selectedTitle">대표 소장 지도</h2></div>
+      <a class="more" href="#archive">전체 <span id="count"></span>점 보기 <svg><use href="assets/icons.svg#ArrowRight"/></svg></a>
+    </div>
+    <div class="works" id="picks"></div>
+  </section>
+
+  <section class="section dark" id="listen" aria-labelledby="audioTitle">
+    <div class="wrap split">
+      <button id="recordArt" aria-label="해설 지도 크게 보기"><img loading="lazy" alt=""><span class="round"><svg><use href="assets/icons.svg#ArrowsOutSimple"/></svg></span></button>
+      <div>
+        <p class="kicker">Audio Guide</p>
+        <h2 id="audioTitle">귀로 듣는 옛 지도</h2>
+        <div id="tracks"></div>
+        <audio controls preload="metadata" aria-label="한국어 지도 해설"></audio>
+        <p id="soundStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="archive" aria-labelledby="archiveTitle">
+    <div class="row">
+      <div><p class="kicker">Map Archive</p><h2 id="archiveTitle">지도 서랍</h2></div>
+      <label class="search"><svg><use href="assets/icons.svg#MagnifyingGlass"/></svg><input type="search" aria-label="소장 지도 검색" placeholder="지도명, 제작자, 연도 검색"></label>
+    </div>
+    <div class="toolbar">
+      <div id="centuries" role="group" aria-label="시대별 지도">
+        <button aria-pressed="true">전체</button><button>17세기</button><button>18세기</button><button>19세기</button><button>20세기</button>
+      </div>
+      <span id="results" aria-live="polite"></span>
+    </div>
+    <div id="gallery" class="works"></div>
+    <p id="empty" hidden>조건에 맞는 지도가 없습니다. <button>검색 초기화</button></p>
+    <button id="more" class="btn">지도 더 보기 <svg><use href="assets/icons.svg#Plus"/></svg></button>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visitTitle">
+    <img src="../040/resources/art/store-maps.webp" alt="연희동 매장의 옛 지도와 지구본" loading="lazy">
+    <div class="wrap">
+      <p class="kicker">Visit &amp; Enquiries</p>
+      <h2 id="visitTitle">지도를 직접 만나보세요</h2>
+      <p>보고 싶은 지도의 제목이나 소장 번호를 알려 주세요.<br>방문 열람과 구입, 전시 대여 가능 여부를 안내해 드립니다.</p>
+      <p>서울 서대문구 증가로 12, 연희우체국 2층<br><a href="tel:025819962">02-581-9962</a>　<a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a></p>
+      <div class="actions"><a class="btn" href="mailto:tjkim@tmecca.com?subject=옛%20지도%20소장품%20문의">소장품 문의 <svg><use href="assets/icons.svg#EnvelopeSimple"/></svg></a><a class="more" href="../049/index.html">연희동 작은 박물관 <svg><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap row"><a class="kop" href="../042/index.html"><i>Kim’s</i> Old Prints</a><a class="more" href="#top">맨 위로 <svg><use href="assets/icons.svg#ArrowUp"/></svg></a></div>
+  <!-- offices:start -->
+  <div class="wrap kop-offices" lang="en">
+    <address>
+      <strong>USA</strong>
+      TJ KIM,<br>
+      Tmecca, Inc. (USA)<br>
+      32 Roberts CT.<br>
+      Tenafly, NJ 07670<br>
+      MP: <a href="tel:+18186403396">1-818-640-3396</a><br>
+      <a href="mailto:tjkim@tmecca.com">tjkim@tmecca.com</a>
+    </address>
+    <address>
+      <strong>Korea</strong>
+      TJ KIM<br>
+      Tmecca Korea, Inc.<br>
+      12 Jeungga-Ro, 2nd Floor<br>
+      Seodaemoon-Gu, Seoul, 03698<br>
+      Tel: <a href="tel:+8225819962">+82-(0)2-581-9962</a><br>
+      Mobile: <a href="tel:+821090650362">+82-10-9065-0362</a>
+    </address>
+    <div class="kop-members">
+      <strong>Memberships</strong>
+      A Member of IMCoS (International Map Collector’s Society)<br>
+      A Member of ILAB
+    </div>
+  </div>
+  <!-- offices:end -->
+</footer>
+
+<dialog id="viewer" aria-labelledby="workTitle">
+  <div class="viewer-bar">
+    <h2 id="workTitle"></h2>
+    <button id="close" class="round" autofocus aria-label="닫기"><svg><use href="assets/icons.svg#X"/></svg></button>
+  </div>
+  <div id="canvas" tabindex="0" aria-label="지도 확대 영역. 더하기, 빼기 키로 확대와 축소, 방향키로 이동">
+    <img id="large" draggable="false" alt="">
+    <span id="loading" role="status"></span>
+  </div>
+  <div class="zoom">
+    <button id="out" aria-label="축소"><svg><use href="assets/icons.svg#Minus"/></svg></button>
+    <button id="reset" aria-label="전체 지도에 맞추기">100%</button>
+    <button id="in" aria-label="확대"><svg><use href="assets/icons.svg#Plus"/></svg></button>
+  </div>
+  <div class="info">
+    <div><p id="byline"></p><p id="detail"></p><p id="inventory"></p></div>
+    <a class="btn" id="ask">이 지도 문의 <svg><use href="assets/icons.svg#EnvelopeSimple"/></svg></a>
+  </div>
+</dialog>
+<script src="../assets/inquiry.js?v=1" defer data-tj-inquiry="050"></script>
+</body>
+</html>
