@@ -29,3 +29,6 @@ __pycache__/
 
 # DB 에 닿지 않을 때 이 PC 에 잠시 보관하는 요구사항 글
 /tools/feedback/outbox.jsonl
+
+# 335MB 영상을 가리키는 바로가기. 깃페이지 배포가 멈추므로 이 Mac에만 둔다
+/web-project/046/03-resources/media/01-1.mp4
